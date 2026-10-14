@@ -1,0 +1,12 @@
+flowchart LR
+    START((START)) --> classify[classify]
+    classify -->|alert_explanation| explain[answer_alert_explanation]
+    classify -->|severity_analysis| severity[answer_severity_analysis]
+    classify -->|alert_statistics| statistics[answer_alert_statistics]
+    classify -->|investigation| investigation[answer_investigation]
+    classify -->|general| general[answer_general]
+    explain --> END((END))
+    severity --> END
+    statistics --> END
+    investigation --> END
+    general --> END

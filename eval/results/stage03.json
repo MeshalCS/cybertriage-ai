@@ -1,0 +1,16 @@
+{
+  "stage": "stage-03",
+  "experiment_id": "intent-routing-original-vs-revised-descriptions",
+  "run_status": "BLOCKED",
+  "blocker": "OPENAI_API_KEY is not configured; no classifier predictions were made.",
+  "model_name": "gpt-4.1-mini (default; environment override supported)",
+  "timestamp_utc": "2026-10-14T20:54:34Z",
+  "dataset": "eval/routing.jsonl",
+  "case_count": 20,
+  "label_review": "All labels are assistant-drafted and require student confirmation before reporting as manually annotated.",
+  "comparisons": {
+    "original": {"accuracy": null, "confusion_matrix": null, "predictions": []},
+    "revised": {"accuracy": null, "confusion_matrix": null, "predictions": []}
+  },
+  "note": "No accuracy or confusion table is claimed. Run the original and revised classifier descriptions on the same confirmed cases after configuring credentials."
+}
