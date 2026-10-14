@@ -1,60 +1,74 @@
-# mai580-agent
+# CyberTriage AI
 
-Starter repository for the MAI 580 course project. You grow this one project through 16 stages.
-The full instructions are in the tutorial: open `tutorial/index.html` in your browser.
+CyberTriage AI is a terminal-first LangGraph project for investigating **synthetic** cybersecurity alerts. It grows through the course tutorial's Stages 1–5: a single model call, a sequential workflow, structured routing, one-round tool use, and a bounded ReAct loop. It does not connect to real SIEM/XDR systems, endpoints, or threat-intelligence services.
 
-## Layout
+Every record in `data/alerts.json` is fictional training data. Addresses use documentation-reserved ranges. The Pydantic schema and loader in `app/tools.py` validate fields, identifiers, timestamps, severities, statuses, dataset labeling, and IP ranges.
 
-```
-mai580-agent/
-├── app/
-│   ├── llm.py         # the model, created once
-│   ├── state.py       # ONE state class that grows stage by stage
-│   ├── nodes.py       # node functions
-│   ├── graph.py       # build_graph(): all the wiring lives here (you write it)
-│   ├── tools.py       # tools (Stage 4+)
-│   ├── rag.py         # retrieval (Stage 8+)
-│   ├── planning.py    # planner and executor (Stage 9+)
-│   ├── monitor.py     # tracing and run logs (Stage 12+)
-│   ├── guards.py      # security guards (Stage 14+)
-│   └── reflection.py  # output evaluator and retry (Stage 15+)
-├── data/              # catalogue.json, policies/, your use-case data
-├── eval/              # test set, attack set, results (Stage 13+)
-├── improve/           # improvement proposals and log.jsonl (Stage 16)
-├── notes/             # progress notes and experiment tables, one note per milestone
-├── tests/             # pytest, one file per stage (test_stage01.py, ...)
-├── tutorial/          # index.html: the stage-by-stage tutorial
-├── run.py             # command-line chat loop
-├── .env.example       # copy to .env and add your key
-└── requirements.txt
-```
+## Install
 
-## Start
-
-Create a Python environment with **one** of the two options below.
-
-**Option A: conda** (Anaconda or Miniconda)
+Python 3.11 is recommended; Python 3.10 is supported by the starter and works with these pinned dependencies.
 
 ```bash
-conda create -n mai580 python=3.11 -y   # create the environment once
-conda activate mai580                   # run this every time you open a new terminal
-pip install -r requirements.txt
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
 ```
 
-**Option B: venv** (built into Python 3.10 or newer)
+Set `OPENAI_API_KEY` in `.env` for live model requests. `OPENAI_MODEL` defaults to `gpt-4.1-mini`. Do not commit `.env`. Graph compilation and deterministic tests work without credentials; live experiments do not.
+
+## Run
+
+Run an interactive Stage 5 session:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate               # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Then:
-
-```bash
-cp .env.example .env        # then add your OPENAI_API_KEY
-pytest                      # fails until you write build_graph() in app/graph.py
 python run.py
 ```
 
-After each stage: `git tag stage-NN && git push --tags`.
+Select a stage and provide one request:
+
+```bash
+python run.py --stage 1 --question "Explain alert ALT-001"
+python run.py --stage 2 --stream --question "What does a suspicious PowerShell alert mean?"
+python run.py --stage 3 --question "How many critical alerts exist?"
+python run.py --stage 4 --question "What is the severity of ALT-002?"
+python run.py --stage 5 --question "Investigate ALT-001 and find related alerts"
+```
+
+Print compiled Mermaid diagrams with `python run.py --stage 4 --diagram`. The prebuilt comparison can be run with `python run.py --stage 5 --prebuilt --question "Explain ALT-001"`; its diagram can be printed with `--diagram --prebuilt`.
+
+## Tests and experiments
+
+```bash
+python -m pytest -v
+python scripts/validate_m1.py
+```
+
+After configuring credentials, run one live experiment at a time:
+
+```bash
+python scripts/run_experiments.py --stage 1
+```
+
+Use stages `1` through `5`. Raw live runs are written to timestamped JSON files in `eval/results/`. Stage 3 scoring requires manually reviewing every request label and changing its `label_status` to `confirmed`. Subjective quality/task-success fields remain for student review. No results are inferred when usage metadata is missing.
+
+## Stage history
+
+Each stage tag points to its own implementation commit:
+
+```bash
+git tag --list
+git show stage-04:app/graph.py
+```
+
+Architecture diagrams are in `diagrams/`; the handwritten Stage 5 graph is separate from `diagrams/stage05_prebuilt.mmd`, which shows the `create_agent` comparison. Stage builders remain in `app/graph.py` so earlier workflows can be tested independently.
+
+## Current evidence and limits
+
+- The deterministic suite currently covers graph routing, state updates, tools, sequential tool rounds, recursion failure, and prebuilt-agent compilation.
+- Live model experiments are blocked until `OPENAI_API_KEY` is configured. Existing result manifests explicitly record this; they contain no fabricated responses or scores.
+- Routing labels are draft annotations pending student confirmation. Reflections and AI-use disclosure also require student review.
+- Stage 4 executes one tool round. Stage 5 can loop, but only up to its configured recursion limit.
+- This clone's `origin` is the public tutorial repository. A private submission repository and instructor access have not been configured; do not push to the starter remote.
+
+The official stage instructions are in `tutorial/index.html`. Course policy and project rubric are linked in `notes/requirements_audit.md`.

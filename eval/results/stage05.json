@@ -6,7 +6,7 @@
   "model_name": "gpt-4.1-mini (default; environment override supported)",
   "timestamp_utc": "2026-10-14T21:02:50Z",
   "requests_file": "eval/stage05_requests.json",
-  "versions": ["stage-04", "stage-05"],
+  "versions": ["stage-04", "stage-05", "prebuilt-create-agent"],
   "results": [],
   "token_usage": "unavailable; no live calls",
   "latency": "unavailable; no live calls",

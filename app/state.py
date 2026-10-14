@@ -1,4 +1,5 @@
 """ONE state class. Add a field when a stage needs it. Never start a new class."""
+import operator
 from typing import Annotated
 from typing_extensions import TypedDict
 from langchain_core.messages import AnyMessage
@@ -10,3 +11,4 @@ class State(TypedDict, total=False):
     analysis: str
     draft: str
     intent: str
+    model_usage: Annotated[list[dict], operator.add]

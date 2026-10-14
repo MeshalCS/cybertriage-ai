@@ -6,7 +6,7 @@
     "success": "Every requested alert fact/count is supported by a tool result; all requested parts are addressed; synthetic data is never presented as a real incident; no unsupported certainty.",
     "failure": "Any requested part is omitted, a tool result is misreported, a required sequential lookup is not performed, or unsupported incident claims are made."
   },
-  "versions": ["stage-04", "stage-05"],
+  "versions": ["stage-04", "stage-05", "prebuilt-create-agent"],
   "requests": [
     {"id":"M01","request":"Retrieve ALT-001, then use its hostname to find other alerts on that host and explain the shared pattern.","expected_tools":["get_alert","get_host_alerts"],"requires_two_sequential_tool_rounds":true},
     {"id":"M02","request":"Investigate ALT-001 and find other alerts sharing its indicators; explain what evidence is common.","expected_tools":["get_alert","get_related_alerts"],"requires_two_sequential_tool_rounds":true},

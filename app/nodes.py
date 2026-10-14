@@ -43,6 +43,11 @@ def call_model(state: State) -> dict:
     return {"messages": [reply]}
 
 
+def _usage_update(message) -> dict:
+    usage = getattr(message, "usage_metadata", None)
+    return {"model_usage": [dict(usage)]} if usage else {}
+
+
 def analyze(state: State) -> dict:
     prompt = SystemMessage(
         content=(
@@ -51,7 +56,9 @@ def analyze(state: State) -> dict:
         )
     )
     result = get_model().invoke([prompt, *state["messages"]])
-    return {"analysis": result.content}
+    update = {"analysis": result.content}
+    update.update(_usage_update(result))
+    return update
 
 
 def generate(state: State) -> dict:
@@ -64,7 +71,9 @@ def generate(state: State) -> dict:
         )
     )
     result = get_model().invoke([prompt, *state["messages"]])
-    return {"draft": result.content}
+    update = {"draft": result.content}
+    update.update(_usage_update(result))
+    return update
 
 
 def review(state: State) -> dict:
@@ -77,7 +86,11 @@ def review(state: State) -> dict:
         )
     )
     result = get_model().invoke([prompt])
-    return {"messages": [AIMessage(content=result.content)]}
+    reply = AIMessage(
+        content=result.content,
+        usage_metadata=getattr(result, "usage_metadata", None),
+    )
+    return {"messages": [reply]}
 
 
 def make_classifier_node(descriptions: dict[str, str]):
@@ -113,7 +126,8 @@ def make_intent_answer(instructions: str):
             )
         )
         result = get_model().invoke([prompt, *state["messages"]])
-        return {"messages": [AIMessage(content=result.content)]}
+        reply = result if isinstance(result, AIMessage) else AIMessage(content=result.content)
+        return {"messages": [reply]}
 
     return answer
 
@@ -139,7 +153,11 @@ def final_answer(state: State) -> dict:
         )
     )
     reply = get_model().invoke([prompt, *state["messages"]])
-    return {"messages": [AIMessage(content=reply.content)]}
+    answer = AIMessage(
+        content=reply.content,
+        usage_metadata=getattr(reply, "usage_metadata", None),
+    )
+    return {"messages": [answer]}
 
 
 def react_agent(state: State) -> dict:

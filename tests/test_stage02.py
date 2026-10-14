@@ -8,7 +8,10 @@ class FakeModel:
         self.responses = iter(("request analysis", "draft answer", "reviewed answer"))
 
     def invoke(self, messages):
-        return AIMessage(content=next(self.responses))
+        return AIMessage(
+            content=next(self.responses),
+            usage_metadata={"input_tokens": 2, "output_tokens": 1, "total_tokens": 3},
+        )
 
 
 def test_workflow_propagates_state_and_returns_review(monkeypatch):
@@ -22,6 +25,8 @@ def test_workflow_propagates_state_and_returns_review(monkeypatch):
     assert result["analysis"] == "request analysis"
     assert result["draft"] == "draft answer"
     assert result["messages"][-1].content == "reviewed answer"
+    assert len(result["model_usage"]) == 2
+    assert result["messages"][-1].usage_metadata["total_tokens"] == 3
 
 
 def test_workflow_streams_nodes_in_order(monkeypatch):
