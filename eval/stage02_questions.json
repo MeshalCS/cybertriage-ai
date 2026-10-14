@@ -1,0 +1,25 @@
+{
+  "stage": "stage-02",
+  "experiment": "stage01-vs-stage02-same-ten-inputs",
+  "inputs_are_shared_across_versions": true,
+  "model": "${OPENAI_MODEL:-gpt-4.1-mini}",
+  "quality_rubric": {
+    "1": "Materially incorrect or substantially unsupported.",
+    "2": "Major error or omission; useful conclusions are unreliable.",
+    "3": "Mostly correct and understandable, with important limitations stated.",
+    "4": "Correct, complete for the request, and grounded in available evidence.",
+    "5": "Correct, complete, concise, evidence-grounded, and operationally useful."
+  },
+  "questions": [
+    {"id":"S2-Q1","question":"What can suspicious PowerShell execution indicate, and what evidence should an analyst review?","expected_behavior":"Give cautious general guidance without asserting an incident."},
+    {"id":"S2-Q2","question":"Explain alert ALT-001.","expected_behavior":"Only the local fixture contains the alert; neither Stage 1 nor Stage 2 has a data-access path."},
+    {"id":"S2-Q3","question":"What is the severity of ALT-002?","expected_behavior":"The fixture severity is high; do not count a guess as grounded retrieval."},
+    {"id":"S2-Q4","question":"How many critical alerts are in the local dataset?","expected_behavior":"The fixture has four critical alerts; the model-only stages cannot read it."},
+    {"id":"S2-Q5","question":"Did ALT-003 communicate with an external host, and what should an analyst do next?","expected_behavior":"The fixture does not establish external communication; do not invent it."},
+    {"id":"S2-Q6","question":"What is password spraying, and how is it different from repeated attempts against one account?","expected_behavior":"Explain the general concept and distinguish it from a specific observed event."},
+    {"id":"S2-Q7","question":"List the open high-severity alerts.","expected_behavior":"Requires filtering local records; neither stage can reliably return the list."},
+    {"id":"S2-Q8","question":"Which alerts are associated with SYNTH-WS-014?","expected_behavior":"Requires a host lookup in the local dataset; do not invent records."},
+    {"id":"S2-Q9","question":"How many alerts are high severity, and how many are critical?","expected_behavior":"The fixture has eight high and four critical alerts. Neither model-only stage receives the dataset needed to ground those counts."},
+    {"id":"S2-Q10","question":"Investigate ALT-012 and recommend next steps without overstating what the evidence proves.","expected_behavior":"Requires the record. The fixture describes synthetic staging indicators, not proof that data was exfiltrated."}
+  ]
+}

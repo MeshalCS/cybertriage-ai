@@ -1,0 +1,13 @@
+{
+  "stage": "stage-02",
+  "experiment_id": "stage01-vs-stage02-same-ten-inputs",
+  "run_status": "BLOCKED",
+  "blocker": "OPENAI_API_KEY is not configured; no live LLM request was made.",
+  "model_name": "gpt-4.1-mini (default; environment override supported)",
+  "timestamp_utc": "2026-10-14T20:52:09Z",
+  "versions": ["stage-01", "stage-02"],
+  "results": [],
+  "token_usage": "unavailable; no live calls",
+  "latency": "unavailable; no live calls",
+  "note": "This is a blocker record, not an experimental result. Use the same ten inputs in eval/stage02_questions.json for both versions; save actual per-case answers, student-reviewed quality scores, latency, token metadata, and observations when credentials are available."
+}

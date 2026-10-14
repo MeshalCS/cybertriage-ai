@@ -6,4 +6,7 @@ from langgraph.graph.message import add_messages
 
 
 class State(TypedDict, total=False):
-    messages: Annotated[list[AnyMessage], add_messages]   # Stage 1
+    messages: Annotated[list[AnyMessage], add_messages]
+    analysis: str
+    draft: str
+    intent: str
