@@ -1,0 +1,5 @@
+flowchart LR
+    START((START)) --> model[create_agent model]
+    model -->|tool calls| tools[ToolNode]
+    tools --> model
+    model -->|no tool calls| END((END))

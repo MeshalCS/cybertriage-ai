@@ -1,0 +1,15 @@
+{
+  "stage": "stage-05",
+  "experiment_id": "stage04-vs-stage05-ten-investigations",
+  "run_status": "BLOCKED",
+  "blocker": "OPENAI_API_KEY is not configured; no live model/task-success experiment was run.",
+  "model_name": "gpt-4.1-mini (default; environment override supported)",
+  "timestamp_utc": "2026-10-14T21:02:50Z",
+  "requests_file": "eval/stage05_requests.json",
+  "versions": ["stage-04", "stage-05"],
+  "results": [],
+  "token_usage": "unavailable; no live calls",
+  "latency": "unavailable; no live calls",
+  "unnecessary_tool_calls": "not assessed; no live model runs",
+  "note": "The deterministic Stage 5 test covers two sequential tool rounds and controlled recursion exhaustion. It is not a live task-success result."
+}

@@ -13,7 +13,7 @@
       "hostname": "SYNTH-WS-001",
       "timestamp": "2026-10-14T08:15:00Z",
       "status": "open",
-      "indicators": ["encoded PowerShell argument", "parent process: winword.exe"],
+      "indicators": ["encoded PowerShell argument", "parent process: winword.exe", "pattern: suspicious PowerShell execution"],
       "recommended_actions": ["Review the process tree in this synthetic scenario", "Confirm whether the command is authorized", "Preserve relevant evidence before containment"]
     },
     {
@@ -27,7 +27,7 @@
       "hostname": "SYNTH-ID-001",
       "timestamp": "2026-10-14T08:22:00Z",
       "status": "investigating",
-      "indicators": ["18 failed logins in 4 minutes", "single synthetic source address"],
+      "indicators": ["18 failed logins in 4 minutes", "single synthetic source address", "pattern: repeated authentication failures"],
       "recommended_actions": ["Check authentication history for the synthetic account", "Review rate-limit and lockout settings", "Do not disable real accounts based on this fixture"]
     },
     {
@@ -125,7 +125,7 @@
       "hostname": "SYNTH-ID-003",
       "timestamp": "2026-10-14T10:04:00Z",
       "status": "investigating",
-      "indicators": ["7 test accounts targeted", "2 attempts per account", "no successful login in fixture"],
+      "indicators": ["7 test accounts targeted", "2 attempts per account", "no successful login in fixture", "pattern: repeated authentication failures"],
       "recommended_actions": ["Check for successful authentication events", "Review conditional-access training policies", "Keep the conclusion scoped to synthetic evidence"]
     },
     {
@@ -223,7 +223,7 @@
       "hostname": "SYNTH-WS-016",
       "timestamp": "2026-10-14T11:42:00Z",
       "status": "investigating",
-      "indicators": ["parent: wscript.exe", "child: powershell.exe", "network argument present"],
+      "indicators": ["parent: wscript.exe", "child: powershell.exe", "network argument present", "pattern: suspicious PowerShell execution"],
       "recommended_actions": ["Review command-line details available in the fixture", "Correlate with the synthetic user session", "Escalate for analyst review if the process is unauthorized"]
     },
     {

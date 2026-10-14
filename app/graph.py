@@ -4,6 +4,7 @@ from langgraph.errors import GraphRecursionError
 from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode, tools_condition
 
+from app.llm import get_model
 from app.nodes import (
     ORIGINAL_INTENT_DESCRIPTIONS,
     REVISED_INTENT_DESCRIPTIONS,
@@ -110,3 +111,66 @@ def build_stage04_graph(descriptions=None):
     builder.add_edge("final_answer", END)
     builder.add_edge("answer_general", END)
     return builder.compile()
+
+
+def build_stage05_graph(descriptions=None):
+    intent_descriptions = descriptions or REVISED_INTENT_DESCRIPTIONS
+    builder = StateGraph(State)
+    builder.add_node("classify", make_classifier_node(intent_descriptions))
+    builder.add_node("agent", react_agent)
+    builder.add_node("tools", ToolNode(TOOLS))
+    builder.add_node(
+        "answer_general",
+        make_intent_answer(
+            "Answer the general cybersecurity concept without claiming access to local records."
+        ),
+    )
+    builder.add_edge(START, "classify")
+    builder.add_conditional_edges(
+        "classify",
+        lambda state: state["intent"],
+        {
+            "alert_explanation": "agent",
+            "severity_analysis": "agent",
+            "alert_statistics": "agent",
+            "investigation": "agent",
+            "general": "answer_general",
+        },
+    )
+    builder.add_conditional_edges("agent", tools_condition)
+    builder.add_edge("tools", "agent")
+    builder.add_edge("answer_general", END)
+    return builder.compile()
+
+
+def invoke_stage05(inputs: dict, recursion_limit: int = 12) -> dict:
+    """Run the handwritten ReAct graph and return a clear bounded-loop failure."""
+    try:
+        return build_stage05_graph().invoke(inputs, {"recursion_limit": recursion_limit})
+    except GraphRecursionError:
+        return {
+            "messages": [
+                AIMessage(
+                    content=(
+                        "I could not complete this investigation within the configured "
+                        "step budget. No conclusion should be inferred from this incomplete run."
+                    )
+                )
+            ],
+            "error": "recursion_limit",
+        }
+
+
+def build_prebuilt_agent(model=None):
+    """Build LangChain's prebuilt agent for architecture comparison only."""
+    from langchain.agents import create_agent
+
+    configured_model = model if model is not None else get_model()
+    return create_agent(
+        configured_model,
+        tools=TOOLS,
+        system_prompt=(
+            "Investigate synthetic cybersecurity alerts using read-only tools. "
+            "Never present synthetic records as real incidents."
+        ),
+    )

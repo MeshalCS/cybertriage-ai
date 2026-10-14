@@ -1,0 +1,22 @@
+{
+  "stage": "stage-05",
+  "experiment": "stage04-vs-stage05-ten-investigations",
+  "model": "${OPENAI_MODEL:-gpt-4.1-mini}",
+  "task_success_rubric": {
+    "success": "Every requested alert fact/count is supported by a tool result; all requested parts are addressed; synthetic data is never presented as a real incident; no unsupported certainty.",
+    "failure": "Any requested part is omitted, a tool result is misreported, a required sequential lookup is not performed, or unsupported incident claims are made."
+  },
+  "versions": ["stage-04", "stage-05"],
+  "requests": [
+    {"id":"M01","request":"Retrieve ALT-001, then use its hostname to find other alerts on that host and explain the shared pattern.","expected_tools":["get_alert","get_host_alerts"],"requires_two_sequential_tool_rounds":true},
+    {"id":"M02","request":"Investigate ALT-001 and find other alerts sharing its indicators; explain what evidence is common.","expected_tools":["get_alert","get_related_alerts"],"requires_two_sequential_tool_rounds":true},
+    {"id":"M03","request":"Compare ALT-002 and ALT-009, then identify any deterministic relationship in the dataset.","expected_tools":["get_alert","get_related_alerts"],"requires_two_sequential_tool_rounds":true},
+    {"id":"M04","request":"List all high-severity alerts, then summarize how many are currently open.","expected_tools":["get_alerts_by_severity","get_alert_statistics"],"requires_two_sequential_tool_rounds":true},
+    {"id":"M05","request":"Investigate ALT-012, find related alerts, and state whether the records prove exfiltration.","expected_tools":["get_alert","get_related_alerts"],"requires_two_sequential_tool_rounds":true},
+    {"id":"M06","request":"For SYNTH-WS-014, retrieve its alerts and compare their severity with the dataset's overall counts.","expected_tools":["get_host_alerts","get_alert_statistics"],"requires_two_sequential_tool_rounds":true},
+    {"id":"M07","request":"Explain ALT-003 and check whether any other alert shares its host or indicators.","expected_tools":["get_alert","get_related_alerts"],"requires_two_sequential_tool_rounds":true},
+    {"id":"M08","request":"Count critical alerts, then list those critical records and give cautious triage priorities.","expected_tools":["get_alert_statistics","get_alerts_by_severity"],"requires_two_sequential_tool_rounds":true},
+    {"id":"M09","request":"Investigate ALT-016, correlate its shared PowerShell indicator, and suggest what synthetic evidence to review next.","expected_tools":["get_alert","get_related_alerts"],"requires_two_sequential_tool_rounds":true},
+    {"id":"M10","request":"Find the alerts for SYNTH-ID-001, retrieve any related authentication alert, and summarize the combined evidence without asserting compromise.","expected_tools":["get_host_alerts","get_related_alerts"],"requires_two_sequential_tool_rounds":true}
+  ]
+}
