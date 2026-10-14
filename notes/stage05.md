@@ -10,7 +10,7 @@ The synthetic fixture now contains deterministic shared indicators: ALT-001 and 
 
 ## Experiment
 
-`eval/stage05_requests.json` defines ten tasks for Stage 4 versus Stage 5, with an explicit task-success rubric and multiple required sequential calls. `eval/results/stage05.json` records that live evaluation is blocked by the missing API key. No success rates, tool-call totals, token counts, latency, or unnecessary-call observations are claimed. The question of unnecessary live tool usage is unassessed, not “none observed.”
+`eval/stage05_requests.json` defines ten tasks for Stage 4, the handwritten Stage 5 graph, and the prebuilt `create_agent` comparison, with an explicit task-success rubric and multiple required sequential calls. `scripts/run_experiments.py` writes per-version success-review fields, tool-call counts/order, latency, available token metadata, and comparison tables. `eval/results/stage05.json` records that live evaluation is blocked by the missing API key. No success rates, tool-call totals, token counts, latency, or unnecessary-call observations are claimed. The question of unnecessary live tool usage is unassessed, not “none observed.”
 
 ## Test evidence
 

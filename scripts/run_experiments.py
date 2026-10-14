@@ -4,6 +4,8 @@ import json
 import os
 import sys
 import time
+import statistics
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -28,6 +30,13 @@ from app.nodes import ORIGINAL_INTENT_DESCRIPTIONS, REVISED_INTENT_DESCRIPTIONS
 
 RESULTS_DIR = ROOT / "eval" / "results"
 RECURSION_LIMIT = 12
+ROUTING_LABELS = (
+    "alert_explanation",
+    "severity_analysis",
+    "alert_statistics",
+    "investigation",
+    "general",
+)
 
 
 def utc_now() -> str:
@@ -85,6 +94,7 @@ def output_details(result: dict) -> dict:
         "answer": answer,
         "intent": result.get("intent"),
         "tool_calls": calls,
+        "tool_call_count": len(calls),
         "token_usage": {
             "status": usage_status,
             "per_call": usages,
@@ -92,6 +102,125 @@ def output_details(result: dict) -> dict:
         },
         "error": result.get("error"),
     }
+
+
+def compare_tool_calls(actual_calls: list[dict], expected_tools: list[str]) -> dict:
+    actual = Counter(call["name"] for call in actual_calls)
+    expected = Counter(expected_tools)
+    missing = list((expected - actual).elements())
+    extra = list((actual - expected).elements())
+    return {
+        "tool_selection_match": not missing and not extra,
+        "tool_call_order_match": [call["name"] for call in actual_calls] == expected_tools,
+        "missing_expected_tools": missing,
+        "unnecessary_tool_calls": extra,
+        "tool_call_count": len(actual_calls),
+    }
+
+
+def summarize_routing(rows: list[dict]) -> dict:
+    predicted_labels = (*ROUTING_LABELS, "unclassified")
+    confusion = {
+        actual: {predicted: 0 for predicted in predicted_labels}
+        for actual in ROUTING_LABELS
+    }
+    correct = 0
+    for row in rows:
+        expected = row["expected_intent"]
+        predicted = row.get("predicted_intent") or "unclassified"
+        if expected not in confusion:
+            raise ValueError(f"Unknown expected intent: {expected}")
+        if predicted not in predicted_labels:
+            predicted = "unclassified"
+        confusion[expected][predicted] += 1
+        correct += predicted == expected
+    return {
+        "accuracy": correct / len(rows) if rows else None,
+        "correct": correct,
+        "total": len(rows),
+        "confusion_matrix": confusion,
+    }
+
+
+def summarize_version(rows: list[dict]) -> dict:
+    latencies = [row["latency_seconds"] for row in rows if row.get("latency_seconds") is not None]
+    tool_counts = [row.get("tool_call_count", 0) for row in rows]
+    quality_scores = [row.get("quality_score") for row in rows]
+    task_scores = [row.get("task_success") for row in rows]
+    token_totals = [row.get("token_usage", {}).get("total_tokens") for row in rows]
+    all_tokens = bool(token_totals) and all(value is not None for value in token_totals)
+    return {
+        "cases": len(rows),
+        "mean_latency_seconds": round(statistics.fmean(latencies), 6) if latencies else None,
+        "total_tool_calls": sum(tool_counts),
+        "mean_tool_calls": round(statistics.fmean(tool_counts), 3) if tool_counts else None,
+        "mean_quality_score": (
+            round(statistics.fmean(quality_scores), 3)
+            if quality_scores and all(value is not None for value in quality_scores)
+            else None
+        ),
+        "task_success_rate": (
+            sum(bool(value) for value in task_scores) / len(task_scores)
+            if task_scores and all(value is not None for value in task_scores)
+            else None
+        ),
+        "total_tokens": sum(token_totals) if all_tokens else None,
+        "unnecessary_tool_calls": sum(
+            len(row.get("unnecessary_tool_calls", [])) for row in rows
+        ),
+    }
+
+
+def render_comparison_table(title: str, summaries: dict[str, dict]) -> str:
+    columns = (
+        ("Version", None),
+        ("Cases", "cases"),
+        ("Mean latency (s)", "mean_latency_seconds"),
+        ("Mean quality (1-5)", "mean_quality_score"),
+        ("Task success rate", "task_success_rate"),
+        ("Tool calls", "total_tool_calls"),
+        ("Total tokens", "total_tokens"),
+    )
+    lines = [f"# {title}", "", "| " + " | ".join(label for label, _ in columns) + " |"]
+    lines.append("|" + "|".join("---" for _ in columns) + "|")
+    for version, summary in summaries.items():
+        values = [version]
+        for _, key in columns[1:]:
+            value = summary.get(key)
+            if value is None:
+                label = "unavailable" if key == "total_tokens" else "pending review"
+                values.append(label)
+            else:
+                values.append(str(value))
+        lines.append("| " + " | ".join(values) + " |")
+    lines.extend(("", "Quality/task-success fields are student-reviewed; unavailable token totals are not estimated."))
+    return "\n".join(lines) + "\n"
+
+
+def render_routing_comparison(summaries: dict[str, dict]) -> str:
+    lines = [
+        "# Stage 3 Classifier Comparison",
+        "",
+        "| Description set | Accuracy | Correct | Total |",
+        "|---|---:|---:|---:|",
+    ]
+    for version, summary in summaries.items():
+        lines.append(
+            f"| {version} | {summary['accuracy']:.3f} | {summary['correct']} | {summary['total']} |"
+        )
+        matrix = summary["confusion_matrix"]
+        actual_labels = tuple(matrix)
+        predicted_labels = tuple(next(iter(matrix.values())))
+        lines.extend(("", f"### {version} confusion matrix", ""))
+        lines.append("| Actual \\ Predicted | " + " | ".join(predicted_labels) + " |")
+        lines.append("|---|" + "|".join("---:" for _ in predicted_labels) + "|")
+        for actual_intent in actual_labels:
+            counts = " | ".join(
+                str(matrix[actual_intent][predicted]) for predicted in predicted_labels
+            )
+            lines.append(f"| {actual_intent} | {counts} |")
+        lines.append("")
+    return "\n".join(lines) + "\n"
 
 
 def invoke_case(graph, stage: int, text: str, version: str) -> dict:
@@ -130,7 +259,40 @@ def persist(stage: int, experiment_id: str, cases: list[dict], summary: dict | N
         "student_review_required": True,
     }
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    comparison_markdown = (summary or {}).get("comparison_markdown")
+    if comparison_markdown:
+        path.with_suffix(".md").write_text(comparison_markdown, encoding="utf-8")
     return path
+
+
+def rebuild_existing_summary(results_path: Path) -> Path:
+    path = results_path if results_path.is_absolute() else ROOT / results_path
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    rows = payload["results"]
+    stage = int(payload["stage"].split("-")[-1])
+    if stage == 3:
+        summaries = {
+            version: summarize_routing([row for row in rows if row["version"] == version])
+            for version in ("original", "revised")
+        }
+        markdown = render_routing_comparison(summaries)
+    else:
+        versions = sorted({row.get("version", f"stage-{stage:02d}") for row in rows})
+        summaries = {
+            version: summarize_version(
+                [
+                    row
+                    for row in rows
+                    if row.get("version", f"stage-{stage:02d}") == version
+                ]
+            )
+            for version in versions
+        }
+        markdown = render_comparison_table(f"Stage {stage:02d} Experiment Summary", summaries)
+    payload["summary"] = summaries
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    path.with_suffix(".md").write_text(markdown, encoding="utf-8")
+    return path.with_suffix(".md")
 
 
 def run_stage01() -> Path:
@@ -183,7 +345,12 @@ def run_stage02() -> Path:
                 "error": actual["error"],
                 "student_review_required": True,
             })
-    return persist(2, data["experiment"], rows)
+    summaries = {
+        version: summarize_version([row for row in rows if row["version"] == version])
+        for version in ("stage-01", "stage-02")
+    }
+    summaries["comparison_markdown"] = render_comparison_table("Stage 1 vs Stage 2", summaries)
+    return persist(2, data["experiment"], rows, summaries)
 
 
 def run_stage03() -> Path:
@@ -193,7 +360,6 @@ def run_stage03() -> Path:
             "Review the 20 draft labels in eval/routing.jsonl and change each "
             "label_status to 'confirmed' before scoring routing accuracy."
         )
-    labels = ("alert_explanation", "severity_analysis", "alert_statistics", "investigation", "general")
     rows = []
     summaries = {}
     for version, descriptions in (
@@ -201,13 +367,12 @@ def run_stage03() -> Path:
         ("revised", REVISED_INTENT_DESCRIPTIONS),
     ):
         graph = build_stage03_graph(descriptions=descriptions)
-        confusion = {actual: {predicted: 0 for predicted in labels} for actual in labels}
         predictions = []
         for case in cases:
             actual = invoke_case(graph, 3, case["input"], version)
-            predicted = actual["intent"]
-            if predicted in confusion[case["expected_intent"]]:
-                confusion[case["expected_intent"]][predicted] += 1
+            predicted = actual["intent"] or "unclassified"
+            if predicted not in (*ROUTING_LABELS, "unclassified"):
+                predicted = "unclassified"
             predictions.append({"case_id": case["case_id"], "predicted": predicted})
             rows.append({
                 "version": version,
@@ -218,14 +383,12 @@ def run_stage03() -> Path:
                 "token_usage": actual["token_usage"],
                 "error": actual["error"],
             })
-        correct = sum(row["correct"] for row in rows if row["version"] == version)
+        version_rows = [row for row in rows if row["version"] == version]
         summaries[version] = {
-            "accuracy": correct / len(cases),
-            "correct": correct,
-            "total": len(cases),
-            "confusion_matrix": confusion,
+            **summarize_routing(version_rows),
             "predictions": predictions,
         }
+    summaries["comparison_markdown"] = render_routing_comparison(summaries)
     path = persist(3, "intent-routing-original-vs-revised-descriptions", rows, summaries)
     return path
 
@@ -240,13 +403,16 @@ def run_stage04() -> Path:
             **case,
             "actual_response": actual["answer"],
             "tool_calls": actual["tool_calls"],
+            **compare_tool_calls(actual["tool_calls"], case.get("expected_tools", [])),
             "latency_seconds": actual["latency_seconds"],
             "token_usage": actual["token_usage"],
             "task_success": None,
             "error": actual["error"],
             "student_review_required": True,
         })
-    return persist(4, data["experiment"], rows)
+    summaries = {"stage-04": summarize_version(rows)}
+    summaries["comparison_markdown"] = render_comparison_table("Stage 4 Tool Results", summaries)
+    return persist(4, data["experiment"], rows, summaries)
 
 
 def run_stage05() -> Path:
@@ -266,13 +432,21 @@ def run_stage05() -> Path:
                 **case,
                 "actual_response": actual["answer"],
                 "tool_calls": actual["tool_calls"],
+                **compare_tool_calls(actual["tool_calls"], case.get("expected_tools", [])),
                 "latency_seconds": actual["latency_seconds"],
                 "token_usage": actual["token_usage"],
                 "task_success": None,
                 "error": actual["error"],
                 "student_review_required": True,
             })
-    return persist(5, data["experiment"], rows)
+    summaries = {
+        version: summarize_version([row for row in rows if row["version"] == version])
+        for version in ("stage-04", "stage-05", "prebuilt-create-agent")
+    }
+    summaries["comparison_markdown"] = render_comparison_table(
+        "Stage 4 vs Stage 5 vs create_agent", summaries
+    )
+    return persist(5, data["experiment"], rows, summaries)
 
 
 RUNNERS = {1: run_stage01, 2: run_stage02, 3: run_stage03, 4: run_stage04, 5: run_stage05}
@@ -280,9 +454,20 @@ RUNNERS = {1: run_stage01, 2: run_stage02, 3: run_stage03, 4: run_stage04, 5: ru
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", required=True, type=int, choices=RUNNERS)
+    parser.add_argument("--stage", type=int, choices=RUNNERS)
+    parser.add_argument(
+        "--summarize-file",
+        type=Path,
+        help="Rebuild comparison tables from an existing raw results JSON without model calls",
+    )
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
+    if args.summarize_file:
+        table_path = rebuild_existing_summary(args.summarize_file)
+        print(f"Comparison table written to {table_path.relative_to(ROOT)}")
+        return
+    if args.stage is None:
+        parser.error("--stage is required unless --summarize-file is provided")
     if not os.getenv("OPENAI_API_KEY"):
         raise SystemExit(
             "BLOCKED: set OPENAI_API_KEY in .env before running live experiments. "

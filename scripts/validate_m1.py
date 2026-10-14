@@ -19,6 +19,12 @@ REQUIRED_FILES = [
     "run.py",
     "requirements.txt",
     ".env.example",
+    "tests/test_stage01.py",
+    "tests/test_stage02.py",
+    "tests/test_stage03.py",
+    "tests/test_stage04.py",
+    "tests/test_stage05.py",
+    "tests/test_experiment_metrics.py",
     "data/alerts.json",
     "notes/requirements_audit.md",
     "notes/stage01.md",
@@ -41,6 +47,11 @@ REQUIRED_FILES = [
     "eval/results/stage03.json",
     "eval/results/stage04.json",
     "eval/results/stage05.json",
+    "eval/stage01_questions.json",
+    "eval/stage02_questions.json",
+    "eval/routing.jsonl",
+    "eval/stage04_requests.json",
+    "eval/stage05_requests.json",
     "scripts/run_experiments.py",
     "scripts/validate_m1.py",
 ]
@@ -58,13 +69,38 @@ def main() -> int:
         for line in (ROOT / "eval/routing.jsonl").read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    intents = {case["expected_intent"] for case in routing_cases}
-    if len(routing_cases) != 20 or len(intents) != 5:
+    expected_intents = {
+        "alert_explanation",
+        "severity_analysis",
+        "alert_statistics",
+        "investigation",
+        "general",
+    }
+    intents = {case.get("expected_intent") for case in routing_cases}
+    valid_cases = all(
+        {"case_id", "input", "expected_intent", "label_status"} <= case.keys()
+        for case in routing_cases
+    )
+    unique_ids = len({case.get("case_id") for case in routing_cases}) == len(routing_cases)
+    if len(routing_cases) != 20 or intents != expected_intents or not valid_cases or not unique_ids:
         failures.append("routing dataset must have 20 cases covering five intents")
     else:
         print("PASS routing set: 20 cases cover five intents")
     if any(case.get("label_status") != "confirmed" for case in routing_cases):
         print("NEEDS STUDENT REVIEW: routing labels are still draft_student_review")
+
+    expected_eval_counts = {
+        ("eval/stage01_questions.json", "questions"): 5,
+        ("eval/stage02_questions.json", "questions"): 10,
+        ("eval/stage04_requests.json", "requests"): 5,
+        ("eval/stage05_requests.json", "requests"): 10,
+    }
+    for (relative_path, collection), expected_count in expected_eval_counts.items():
+        count = len(json.loads((ROOT / relative_path).read_text(encoding="utf-8"))[collection])
+        if count != expected_count:
+            failures.append(f"{relative_path} must contain {expected_count} cases, found {count}")
+    if not failures:
+        print("PASS experiment inputs: 5, 10, 20, 5, and 10 cases validated")
 
     missing = [path for path in REQUIRED_FILES if not (ROOT / path).is_file()]
     if missing:
@@ -134,11 +170,18 @@ def main() -> int:
     else:
         print("BLOCKED live experiments: OPENAI_API_KEY is not configured")
 
-    remote = subprocess.run(
+    origin = subprocess.run(
         ["git", "remote", "get-url", "origin"], cwd=ROOT, capture_output=True, text=True
     )
-    if remote.returncode == 0 and "agentic_workflow_tutorial.git" in remote.stdout:
-        print("NEEDS MANUAL ACTION: origin is the public starter; create/choose a private submission repository and add the instructor")
+    if origin.returncode == 0 and "agentic_workflow_tutorial.git" in origin.stdout:
+        print("PASS public starter origin preserved")
+    submission = subprocess.run(
+        ["git", "remote", "get-url", "submission"], cwd=ROOT, capture_output=True, text=True
+    )
+    if submission.returncode == 0:
+        print(f"NEEDS STUDENT REVIEW: submission remote is {submission.stdout.strip()}; verify invitation acceptance; no push performed")
+    else:
+        print("NEEDS MANUAL ACTION: configure the private submission repository and invite the instructor")
 
     test_result = subprocess.run([sys.executable, "-m", "pytest", "-v"], cwd=ROOT)
     if test_result.returncode:

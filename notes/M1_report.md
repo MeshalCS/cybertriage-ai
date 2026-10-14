@@ -1,7 +1,7 @@
 # M1 Report: CyberTriage AI
 
 **Milestone:** Tutorial Stages 1–5  
-**Prepared:** 2026-10-14  
+**Prepared:** 2026-10-15
 **Project format:** Individual, per the user's confirmation of the instructor's latest instruction. M0/proposal cancelled per user's confirmation.
 
 ## Objective and problem
@@ -26,13 +26,13 @@ The installed environment uses Python 3.10.0, LangGraph 1.2.12, LangChain 1.4.2,
 | 2 | `analyze → generate → review`; state carries analysis, draft, and model usage | 2 passing tests for state propagation and streamed order | Blocked: same ten inputs/rubric are ready; no answer scores, latency, or tokens measured |
 | 3 | Pydantic-constrained five-intent classifier and conditional answer nodes | 6 passing tests cover all branches and reject an invalid intent | Blocked: 20 labels are assistant-drafted pending student confirmation; accuracy and confusion matrix are unmeasured |
 | 4 | Three dataset tools, `ToolNode`, `tools_condition`, one tool round then final answer | 5 passing tests cover schema, tool outputs/errors, `ToolMessage`, and one-round path | Blocked: no live tool selection or multi-step result |
-| 5 | Handwritten bounded ReAct loop plus `create_agent` comparison; five read-only tools | 4 passing tests cover two sequential tool rounds, recursion failure, tools, and prebuilt graph compilation | Blocked: ten requests and task rubric are ready; no live success, call-count, latency, token, or unnecessary-call results |
+| 5 | Handwritten bounded ReAct loop plus `create_agent` comparison; five read-only tools | 4 passing tests cover two sequential tool rounds, recursion failure, tools, and prebuilt graph compilation | Blocked: ten requests compare Stage 4, handwritten Stage 5, and `create_agent`; no live success, call-count, latency, token, or unnecessary-call results |
 
 The Stage 4/5 architectural distinction is tested: Stage 4 routes tool output to a final-answer node and ends; Stage 5 returns tool observations to the agent. A controlled fake, not an accidental live loop, exercises recursion exhaustion.
 
 ## Comparison, tests, and experimental status
 
-The full command `python -m pytest -v` completed with **19 passed, 0 failed**. These tests use fake models or structural graph checks and are not live API tests. `scripts/run_experiments.py` writes timestamped raw JSON results when credentials are configured, preserves token metadata where exposed, and leaves subjective correctness/quality fields for student review. `scripts/validate_m1.py` validates offline artifacts and runs the suite.
+The full command `python -m pytest -v` completed with **24 passed, 0 failed**. These tests use fake models or structural graph checks and are not live API tests. `scripts/run_experiments.py` writes timestamped raw JSON results and Markdown comparison/confusion tables when credentials are configured, preserves token metadata where exposed, and leaves subjective correctness/quality fields for student review. `scripts/validate_m1.py` validates offline artifacts and runs the suite.
 
 No live model experiments were completed because `OPENAI_API_KEY` is not configured. Therefore this report makes no claims about model accuracy, response quality, routing accuracy, tool-selection success, token totals, live latency, or unnecessary tool use. Stage 3 labels also need student confirmation before they can be treated as manually annotated.
 

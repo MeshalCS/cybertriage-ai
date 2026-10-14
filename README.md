@@ -13,9 +13,10 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 cp .env.example .env
+chmod 600 .env
 ```
 
-Set `OPENAI_API_KEY` in `.env` for live model requests. `OPENAI_MODEL` defaults to `gpt-4.1-mini`. Do not commit `.env`. Graph compilation and deterministic tests work without credentials; live experiments do not.
+Open `.env` in VS Code and set `OPENAI_API_KEY` locally; do not paste it into chat or commit `.env`. `OPENAI_MODEL` defaults to `gpt-4.1-mini`. Graph compilation and deterministic tests work without credentials; live experiments do not.
 
 ## Run
 
@@ -44,13 +45,19 @@ python -m pytest -v
 python scripts/validate_m1.py
 ```
 
-After configuring credentials, run one live experiment at a time:
+After configuring credentials, run one live experiment at a time. Each command makes only the calls needed for that stage; do not rerun unless you are deliberately repeating a measurement.
 
 ```bash
 python scripts/run_experiments.py --stage 1
 ```
 
 Use stages `1` through `5`. Raw live runs are written to timestamped JSON files in `eval/results/`. Stage 3 scoring requires manually reviewing every request label and changing its `label_status` to `confirmed`. Subjective quality/task-success fields remain for student review. No results are inferred when usage metadata is missing.
+
+After manually entering Stage 2 quality scores or Stage 4/5 task-success ratings in a raw result file, rebuild its Markdown comparison table without another model call:
+
+```bash
+python scripts/run_experiments.py --summarize-file eval/results/stage02_live_YYYYMMDDTHHMMSSZ.json
+```
 
 ## Stage history
 
@@ -69,6 +76,6 @@ Architecture diagrams are in `diagrams/`; the handwritten Stage 5 graph is separ
 - Live model experiments are blocked until `OPENAI_API_KEY` is configured. Existing result manifests explicitly record this; they contain no fabricated responses or scores.
 - Routing labels are draft annotations pending student confirmation. Reflections and AI-use disclosure also require student review.
 - Stage 4 executes one tool round. Stage 5 can loop, but only up to its configured recursion limit.
-- This clone's `origin` is the public tutorial repository. A private submission repository and instructor access have not been configured; do not push to the starter remote.
+- `origin` remains the public tutorial repository. The new private submission repository is `https://github.com/MeshalCS/cybertriage-ai`; the `aniskoubaa` invitation is pending acceptance. The local `submission` remote is configured, but nothing has been pushed.
 
 The official stage instructions are in `tutorial/index.html`. Course policy and project rubric are linked in `notes/requirements_audit.md`.

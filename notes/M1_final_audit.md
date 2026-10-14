@@ -1,6 +1,6 @@
 # M1 Final Compliance Audit
 
-Audit date: 2026-10-14  
+Audit date: 2026-10-15
 Scope: tutorial Stages 1–5 plus user-requested CyberTriage adaptations. `PASS` is used only where repository evidence exists. Public-source conflicts and local blockers are retained below.
 
 | ID | Requirement | Source | Implemented | Tested | Evidence | Status | Remaining issue |
@@ -24,12 +24,12 @@ Scope: tutorial Stages 1–5 plus user-requested CyberTriage adaptations. `PASS`
 | R-17 | Stage 4 reflection answers | Tutorial Stage 4; user brief | Drafted | N/A | `notes/stage04.md` | NEEDS STUDENT REVIEW | Confirm answers in own words |
 | R-18 | Stage 5 ReAct loop, two additional tools, bounded recursion and explicit failure | Tutorial Stage 5; user brief | Yes | Yes | `app/graph.py`, `app/tools.py`, `tests/test_stage05.py`, `diagrams/stage05.mmd` | PASS | No live model run |
 | R-19 | `create_agent` comparison and both diagrams | Tutorial Stage 5; user brief | Yes | Compiles offline | `build_prebuilt_agent`, `tests/test_stage05.py`, `diagrams/stage05_prebuilt.mmd` | PASS | Live quality/cost comparison not measured |
-| R-20 | Ten Stage 4/5 investigations, success rubric, sequential task, calls/tokens/latency | Tutorial Stage 5; user brief | Inputs/rubric ready | No live run | `eval/stage05_requests.json`, `eval/results/stage05.json` | BLOCKED | Configure key and review task outcomes; unnecessary live tool use unassessed |
+| R-20 | Ten multi-step investigations, success rubric, sequential task, and comparison with Stage 4, handwritten Stage 5, and prebuilt `create_agent` | Tutorial Stage 5; user brief | Inputs/rubric ready | No live run | `eval/stage05_requests.json`, `eval/results/stage05.json`, `scripts/run_experiments.py` | BLOCKED | Configure key and review task outcomes; unnecessary live tool use unassessed |
 | R-21 | Stage 5 reflection answers | Tutorial Stage 5; user brief | Drafted | N/A | `notes/stage05.md` | NEEDS STUDENT REVIEW | Confirm answers in own words |
-| R-22 | Mocked tests for every stage and full `python -m pytest -v` | Tutorial; user brief | Yes | 19 passed, 0 failed | `tests/test_stage01.py`–`test_stage05.py`; validator output | PASS | Tests are not live model tests |
+| R-22 | Mocked tests for every stage and full `python -m pytest -v` | Tutorial; user brief | Yes | 24 passed, 0 failed | `tests/test_stage01.py`–`test_stage05.py`, `tests/test_experiment_metrics.py`; validator output | PASS | Tests are not live model tests |
 | R-23 | Mermaid diagram for each stage and prebuilt comparison | Tutorial; user brief | Yes | Generated graph shapes checked | `diagrams/stage01.mmd`–`stage05.mmd`, `stage05_prebuilt.mmd` | PASS | None |
 | R-24 | Five distinct stage commits/tags in historical order | Tutorial; user brief | Yes | Verified by validator | `git tag --list`; commits `83fafe7`, `ad464f3`, `de78120`, `7757631`, `269979d` | PASS | Tags are local; not pushed |
-| R-25 | Private submission repo shared with instructor; no remote operations without permission | Tutorial; course repo; user brief | No | N/A | `git remote -v` points to public starter | BLOCKED | User must choose/create private repo and add `aniskoubaa`; no push performed |
+| R-25 | Private submission repo shared with instructor; no remote operations without permission | Tutorial; course repo; user brief | Private repo created; instructor invited | GitHub settings confirm private visibility and pending invite | `https://github.com/MeshalCS/cybertriage-ai`, local `submission` remote; public `origin` unchanged | BLOCKED | Instructor must accept invitation; user must approve any push; no push performed |
 | R-26 | Reproducible actual raw result rows; no invented metrics | User brief | Harness and blocker manifests ready | No live experiments | `scripts/run_experiments.py`, `eval/results/` | BLOCKED | API key absent; no live result rows exist |
 | R-27 | README install/config/run/tests/experiments/tags/diagrams/limitations | Tutorial; user brief | Yes | CLI and tests checked | `README.md` | PASS | None |
 | R-28 | Per-stage notes with implementation, evidence, limitations, reflections | Tutorial; user brief | Yes | Content reviewed for evidence claims | `notes/stage01.md`–`stage05.md` | NEEDS STUDENT REVIEW | Personal reflections/observations need student confirmation |
