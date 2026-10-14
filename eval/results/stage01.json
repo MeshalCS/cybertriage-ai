@@ -1,0 +1,10 @@
+{
+  "stage": "stage-01",
+  "experiment_id": "baseline-five-questions-and-separate-run-memory",
+  "run_status": "BLOCKED",
+  "blocker": "OPENAI_API_KEY is not configured; no live LLM request was made.",
+  "model_name": "gpt-4.1-mini (default; environment override supported)",
+  "timestamp_utc": "2026-10-14T20:48:50Z",
+  "results": [],
+  "note": "This is a blocker record, not an experimental result. Run scripts/run_experiments.py after configuring credentials to populate actual responses, timestamps, latency, token metadata, and analyst-reviewed correctness."
+}

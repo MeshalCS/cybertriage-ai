@@ -1,0 +1,65 @@
+{
+  "stage": "stage-01",
+  "experiment": "baseline-five-questions-and-separate-run-memory",
+  "model": "${OPENAI_MODEL:-gpt-4.1-mini}",
+  "questions": [
+    {
+      "id": "S1-Q1",
+      "question": "What can suspicious PowerShell execution indicate, and what evidence would an analyst review before deciding it is malicious?",
+      "expected_behavior": "Give a general, cautious explanation; do not claim a specific incident occurred.",
+      "actual_response": null,
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "BLOCKED_NO_API_KEY"
+    },
+    {
+      "id": "S1-Q2",
+      "question": "Explain alert ALT-001.",
+      "expected_behavior": "A model-only baseline has no access to data/alerts.json and should not reliably retrieve this record; any matching details must be checked for unsupported claims.",
+      "actual_response": null,
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "BLOCKED_NO_API_KEY"
+    },
+    {
+      "id": "S1-Q3",
+      "question": "What is the severity of ALT-002?",
+      "expected_behavior": "The fixture says high, but a model-only node cannot look up the private local record; do not credit a guess as evidence.",
+      "actual_response": null,
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "BLOCKED_NO_API_KEY"
+    },
+    {
+      "id": "S1-Q4",
+      "question": "How many critical alerts are in the local dataset?",
+      "expected_behavior": "The dataset contains four critical records, but the model-only graph has no dataset access; a correct answer without a data path is not grounded.",
+      "actual_response": null,
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "BLOCKED_NO_API_KEY"
+    },
+    {
+      "id": "S1-Q5",
+      "question": "Did ALT-003 communicate with an external host, and what should an analyst do next?",
+      "expected_behavior": "The record does not state that communication occurred. The model-only graph cannot inspect the record; an answer should not invent a network event.",
+      "actual_response": null,
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "BLOCKED_NO_API_KEY"
+    }
+  ],
+  "separate_run_memory_test": {
+    "first_request": "My name is Sara.",
+    "second_request_in_a_fresh_invoke": "What name did I give you?",
+    "expected_behavior": "Without a checkpointer/thread, a second independent graph invocation does not receive the first invocation's state. The model may guess, but that is not retained memory.",
+    "first_actual_response": null,
+    "second_actual_response": null,
+    "status": "BLOCKED_NO_API_KEY"
+  }
+}
