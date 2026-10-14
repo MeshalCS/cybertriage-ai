@@ -1,10 +1,11 @@
 """Node functions. Each node returns an update (a dict), not the whole state."""
-from langchain_core.messages import AIMessage, SystemMessage
+from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from pydantic import BaseModel, Field
 from typing import Literal
 
 from app.llm import get_model
 from app.state import State
+from app.tools import STAGE04_TOOLS, TOOLS
 
 
 Intent = Literal[
@@ -115,3 +116,39 @@ def make_intent_answer(instructions: str):
         return {"messages": [AIMessage(content=result.content)]}
 
     return answer
+
+
+def tool_agent_stage04(state: State) -> dict:
+    prompt = SystemMessage(
+        content=(
+            "Investigate synthetic cybersecurity alerts. Use read-only tools for "
+            "alert facts and statistics. Tool results are synthetic training data, "
+            "not real incidents. Do not invent facts."
+        )
+    )
+    reply = get_model().bind_tools(STAGE04_TOOLS).invoke([prompt, *state["messages"]])
+    return {"messages": [reply]}
+
+
+def final_answer(state: State) -> dict:
+    prompt = SystemMessage(
+        content=(
+            "Answer the analyst using the conversation and tool observations. "
+            "Clearly identify records as synthetic. Separate tool facts from "
+            "recommendations, and state when a requested fact is not present."
+        )
+    )
+    reply = get_model().invoke([prompt, *state["messages"]])
+    return {"messages": [AIMessage(content=reply.content)]}
+
+
+def react_agent(state: State) -> dict:
+    prompt = SystemMessage(
+        content=(
+            "You investigate synthetic cybersecurity alerts using read-only tools. "
+            "Use tool results as the source of alert facts, never present synthetic "
+            "records as real incidents, and stop when evidence is sufficient."
+        )
+    )
+    reply = get_model().bind_tools(TOOLS).invoke([prompt, *state["messages"]])
+    return {"messages": [reply]}

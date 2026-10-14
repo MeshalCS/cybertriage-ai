@@ -1,0 +1,9 @@
+flowchart LR
+    START((START)) --> classify[classify]
+    classify -->|alert_explanation / severity_analysis / alert_statistics / investigation| tool_agent[tool_agent]
+    classify -->|general| answer_general[answer_general]
+    tool_agent -->|tool calls| tools[ToolNode]
+    tool_agent -->|no tool calls| final_answer[final_answer]
+    tools --> final_answer
+    answer_general --> END((END))
+    final_answer --> END

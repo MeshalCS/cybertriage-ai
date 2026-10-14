@@ -1,5 +1,8 @@
 """build_graph(): all the wiring lives here. You write this file."""
+from langchain_core.messages import AIMessage
+from langgraph.errors import GraphRecursionError
 from langgraph.graph import StateGraph, START, END
+from langgraph.prebuilt import ToolNode, tools_condition
 
 from app.nodes import (
     ORIGINAL_INTENT_DESCRIPTIONS,
@@ -10,8 +13,12 @@ from app.nodes import (
     make_classifier_node,
     make_intent_answer,
     review,
+    final_answer,
+    react_agent,
+    tool_agent_stage04,
 )
 from app.state import State
+from app.tools import STAGE04_TOOLS, TOOLS
 
 
 def build_graph():
@@ -64,4 +71,42 @@ def build_stage03_graph(descriptions=None):
         lambda state: state["intent"],
         {intent: f"answer_{intent}" for intent in answer_nodes},
     )
+    return builder.compile()
+
+
+def _stage04_route(state: State) -> str:
+    return "tools" if tools_condition(state) == "tools" else "final_answer"
+
+
+def build_stage04_graph(descriptions=None):
+    intent_descriptions = descriptions or REVISED_INTENT_DESCRIPTIONS
+    builder = StateGraph(State)
+    builder.add_node("classify", make_classifier_node(intent_descriptions))
+    builder.add_node("tool_agent", tool_agent_stage04)
+    builder.add_node("tools", ToolNode(STAGE04_TOOLS))
+    builder.add_node("final_answer", final_answer)
+    builder.add_node(
+        "answer_general",
+        make_intent_answer(
+            "Answer the general cybersecurity concept without claiming access to local records."
+        ),
+    )
+    builder.add_edge(START, "classify")
+    builder.add_conditional_edges(
+        "classify",
+        lambda state: state["intent"],
+        {
+            "alert_explanation": "tool_agent",
+            "severity_analysis": "tool_agent",
+            "alert_statistics": "tool_agent",
+            "investigation": "tool_agent",
+            "general": "answer_general",
+        },
+    )
+    builder.add_conditional_edges(
+        "tool_agent", _stage04_route, {"tools": "tools", "final_answer": "final_answer"}
+    )
+    builder.add_edge("tools", "final_answer")
+    builder.add_edge("final_answer", END)
+    builder.add_edge("answer_general", END)
     return builder.compile()

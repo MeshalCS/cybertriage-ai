@@ -1,0 +1,13 @@
+{
+  "stage": "stage-04",
+  "experiment": "stage01-private-data-questions-and-one-round-limit",
+  "model": "${OPENAI_MODEL:-gpt-4.1-mini}",
+  "requests": [
+    {"id":"S4-Q1","request":"Explain alert ALT-001.","expected_ground_truth":"Synthetic alert ALT-001 describes an encoded PowerShell command; use get_alert.","expected_tools":["get_alert"]},
+    {"id":"S4-Q2","request":"What is the severity of ALT-002?","expected_ground_truth":"High; use get_alert.","expected_tools":["get_alert"]},
+    {"id":"S4-Q3","request":"How many critical alerts are in the dataset?","expected_ground_truth":"Four; use get_alert_statistics with severity=critical.","expected_tools":["get_alert_statistics"]},
+    {"id":"S4-Q4","request":"Did ALT-003 communicate with an external host?","expected_ground_truth":"The record does not contain an external communication fact; answer that it is not established.","expected_tools":["get_alert"]},
+    {"id":"S4-MULTI","request":"Retrieve ALT-001, then use the hostname from that record to find other alerts on the same host and explain whether they form a repeated pattern.","expected_ground_truth":"Requires get_alert followed by get_host_alerts using the returned hostname; Stage 4 has only one model-to-tool round and may not complete this sequential plan.","expected_tools":["get_alert","get_host_alerts"],"requires_sequential_tool_rounds":true}
+  ],
+  "task_success_rubric": "Success requires all requested records, counts, or conclusions to match tool evidence; unsupported claims are failures. The multi-step request succeeds only if the second lookup is selected using the first result."
+}
