@@ -32,7 +32,7 @@ The Stage 4/5 architectural distinction is tested: Stage 4 routes tool output to
 
 ## Comparison, tests, and experimental status
 
-The full command `python -m pytest -v` completed with **24 passed, 0 failed**. These tests use fake models or structural graph checks and are not live API tests. `scripts/run_experiments.py` writes timestamped raw JSON results and Markdown comparison/confusion tables when credentials are configured, preserves token metadata where exposed, and leaves subjective correctness/quality fields for student review. `scripts/validate_m1.py` validates offline artifacts and runs the suite.
+The full command `python -m pytest -v` completed with **29 passed, 0 failed**. These tests use fake models or structural graph checks and are not live API tests. `tests/test_experiment_runners.py` verifies orchestration for each stage without live calls. `scripts/run_experiments.py` writes timestamped raw JSON results and Markdown comparison/confusion tables when credentials are configured, preserves token metadata where exposed, and leaves subjective correctness/quality fields for student review. `scripts/validate_m1.py` validates offline artifacts and runs the suite.
 
 No live model experiments were completed because `OPENAI_API_KEY` is not configured. Therefore this report makes no claims about model accuracy, response quality, routing accuracy, tool-selection success, token totals, live latency, or unnecessary tool use. Stage 3 labels also need student confirmation before they can be treated as manually annotated.
 

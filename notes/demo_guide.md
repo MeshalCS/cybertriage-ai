@@ -40,4 +40,4 @@ Print an architecture diagram with `python run.py --stage 5 --diagram`. Print th
 7. **What exactly is the Stage 4 limitation?** After ToolNode runs, the graph goes to final answer and ends; the model cannot inspect a result and ask for another tool through this graph.
 8. **Which edge makes Stage 5 agentic?** The `tools → agent` edge returns observations for another model decision.
 9. **Is recursion limit only a safety control?** No. It bounds both repeated computation/cost and runaway graph cycles, but is not a substitute for tool validation or authorization.
-10. **What does the evaluation currently prove?** Twenty-four deterministic tests verify local graph/tool and metric-calculation behavior. They do not establish live model quality, routing accuracy, latency, or token use.
+10. **What does the evaluation currently prove?** Twenty-nine deterministic tests verify local graphs, tools, runner orchestration, and metric calculations. They do not establish live model quality, routing accuracy, latency, or token use.

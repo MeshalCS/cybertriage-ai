@@ -25,6 +25,7 @@ REQUIRED_FILES = [
     "tests/test_stage04.py",
     "tests/test_stage05.py",
     "tests/test_experiment_metrics.py",
+    "tests/test_experiment_runners.py",
     "data/alerts.json",
     "notes/requirements_audit.md",
     "notes/stage01.md",
