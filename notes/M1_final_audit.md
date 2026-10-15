@@ -39,7 +39,7 @@ Live raw evidence (model `gpt-4.1-mini`, one run each):
 | R-22 | Tests for every stage; full pytest run | PASS | `.venv/bin/python -m pytest -v`: 29 passed, 0 failed | Tests are not live-model tests (by design) |
 | R-23 | Mermaid diagram per stage + prebuilt | PASS | `diagrams/stage01.mmd`–`stage05.mmd`, `stage05_prebuilt.mmd` | None |
 | R-24 | Five distinct stage tags | PASS | `stage-01`→`83fafe7`, `stage-02`→`ad464f3`, `stage-03`→`de78120`, `stage-04`→`7757631`, `stage-05`→`269979d`; validator PASS | None |
-| R-25 | Private submission repo shared with instructor | NEEDS STUDENT REVIEW | `https://github.com/MeshalCS/cybertriage-ai` (private), `aniskoubaa` invited by the previous agent; `main` and five tags pushed to `submission` only; `origin` untouched | Student must confirm on GitHub that the invitation was accepted (it could not be verified from the terminal: `gh` is not installed) |
+| R-25 | Private submission repo shared with instructor | NEEDS STUDENT REVIEW | `https://github.com/MeshalCS/cybertriage-ai` (private), `aniskoubaa` invited by the previous agent; `origin` untouched. Commits/tags are ready locally; the push to `submission` must be run by the student because no GitHub credentials are available to the agent's shell | Student runs `git push submission main stage-01 stage-02 stage-03 stage-04 stage-05`, then confirms the refs and the invitation acceptance on GitHub (`gh` is not installed) |
 | R-26 | Reproducible raw result rows; no invented metrics | PASS | Five timestamped raw files with input, response, tool calls, latency, token status, error, timestamp, model | Classifier token usage is marked partial, not estimated |
 | R-27 | README | PASS | `README.md` (install, run, tests, experiments, tags, diagrams, current evidence) | None |
 | R-28 | Per-stage notes | NEEDS STUDENT REVIEW | `notes/stage01.md`–`stage05.md` updated with live results | Personal reflections need confirmation |
@@ -59,7 +59,7 @@ Live raw evidence (model `gpt-4.1-mini`, one run each):
 4. Stage 5: `task_success` for 30 rows (M10 in both loop agents appears to be a failure; confirm).
 5. Reflections in `notes/stage01.md`–`stage05.md`: rewrite or confirm in your own words.
 6. `notes/ai_usage_disclosure.md`: confirm accuracy.
-7. Confirm on GitHub that `aniskoubaa` accepted the repository invitation.
+7. Push `main` and the five tags to `submission`, then confirm on GitHub that `aniskoubaa` accepted the repository invitation.
 8. Practise `notes/demo_guide.md`.
 
 ## Source conflicts and limits

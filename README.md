@@ -76,6 +76,6 @@ Architecture diagrams are in `diagrams/`; the handwritten Stage 5 graph is separ
 - Live experiments for Stages 1–5 were each run once with `gpt-4.1-mini` on 2026-10-15; raw files are `eval/results/stageNN_live_*.json`, and `eval/results/stageNN.json` points to the latest one. Results are summarised in `notes/M1_report.md`.
 - All 20 routing labels are student-confirmed. Subjective fields (correctness, quality scores, task success), reflections, and the AI-use disclosure still require student review.
 - Stage 4 executes one tool round. Stage 5 can loop, but only up to its configured recursion limit.
-- `origin` remains the public tutorial repository and is never pushed to. The private submission repository is `https://github.com/MeshalCS/cybertriage-ai` (remote `submission`); `main` and the five stage tags are pushed there.
+- `origin` remains the public tutorial repository and is never pushed to. The private submission repository is `https://github.com/MeshalCS/cybertriage-ai` (remote `submission`), which receives `main` and the five stage tags.
 
 The official stage instructions are in `tutorial/index.html`. Course policy and project rubric are linked in `notes/requirements_audit.md`.
