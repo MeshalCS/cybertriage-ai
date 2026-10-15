@@ -1,6 +1,6 @@
 # M1 Student Review Guide
 
-**Purpose:** one review pass for the routing set, official reflections, subjective experiment ratings, AI-use disclosure, and demo explanations. Everything below is an AI-assisted draft unless marked as measured. No live model experiments have been run yet; `OPENAI_API_KEY` is configured locally, but experiments are waiting for the student's explicit confirmation of the routing labels.
+**Purpose:** one review pass for the routing set, official reflections, subjective experiment ratings, AI-use disclosure, and demo explanations. Everything below is an AI-assisted draft unless marked as measured. **Update 2026-10-15:** the student approved all 20 labels and Stages 1–5 were each run live once; see `notes/M1_report.md` for measured results. Sections B/E below are the original drafts; the current reflections are in `notes/stage01.md`–`stage05.md`. Section C is still the to-do list.
 
 ## A. Confirm 20 Routing Labels
 
@@ -29,7 +29,7 @@ Reply with corrections by case ID, or confirm all labels. The labels use the req
 | R19 | What evidence should analysts review before deciding that a login anomaly is malicious? | `general` | No | General guidance; no specific record is named. |
 | R20 | Investigate ALT-005, explain the privilege change, and recommend evidence to collect next. | `investigation` | Yes | Investigation and follow-up evidence are primary. |
 
-These are not yet treated as student-confirmed manual annotations. After approval, update every `label_status` in `eval/routing.jsonl` to `confirmed`; the runner enforces this before scoring.
+These labels were approved by the student; every `label_status` in `eval/routing.jsonl` is now `confirmed`.
 
 ## B. Official Stage Reflections
 
@@ -71,15 +71,15 @@ Draft answers below reflect the code and current evidence. They do not claim per
 
 ## C. Student-Scored Experiment Fields
 
-No live responses exist yet. After runs, review each raw JSON row and supply these values; leave a field unset if evidence is insufficient.
+Live responses now exist for every stage. Review each raw JSON row and supply these values; leave a field unset if evidence is insufficient.
 
 | Stage | Student input needed | Evidence file(s) |
 |---|---|---|
 | 1 | Correctness, unsupported claims, and observed separate-run memory behavior for each actual response | `eval/results/stage01_live_*.json` |
 | 2 | Quality score 1–5 per answer for both versions; whether the trade-off is worth extra calls | `eval/results/stage02_live_*.json` |
-| 3 | Confirm all 20 labels before run; review ambiguous cases and prediction errors after run | `eval/routing.jsonl`, `eval/results/stage03_live_*.json`, generated `.md` comparison |
-| 4 | Task success for each request; whether the live multi-step result exhibits the one-round limitation | `eval/results/stage04_live_*.json` |
-| 5 | Task success for each of ten requests per version; identify unnecessary calls only if observed | `eval/results/stage05_live_*.json` |
+| 3 | Labels confirmed (done). Review the 3 original-set errors (R05, R10, R19) | `eval/routing.jsonl`, `eval/results/stage03_live_*.json`, generated `.md` comparison |
+| 4 | Task success for each request; decide whether S4-Q4 (ALT-003 "external communication") is an unsupported claim | `eval/results/stage04_live_20261015T173147Z.json` |
+| 5 | Task success for each of ten requests per version (30 rows); M10 appears to fail for both loop agents | `eval/results/stage05_live_20261015T173344Z.json` |
 
 Latency and token metadata are recorded when returned by the model. The Stage 3 structured classifier's token metadata may not be exposed, so that total is marked partial/unavailable rather than estimated. Tables can be regenerated without new model calls after adding ratings, e.g. `python scripts/run_experiments.py --summarize-file eval/results/stage02_live_YYYYMMDDTHHMMSSZ.json`.
 

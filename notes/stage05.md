@@ -10,7 +10,21 @@ The synthetic fixture now contains deterministic shared indicators: ALT-001 and 
 
 ## Experiment
 
-`eval/stage05_requests.json` defines ten tasks for Stage 4, the handwritten Stage 5 graph, and the prebuilt `create_agent` comparison, with an explicit task-success rubric and multiple required sequential calls. `scripts/run_experiments.py` writes per-version success-review fields, tool-call counts/order, latency, available token metadata, and comparison tables. `eval/results/stage05.json` records that live evaluation is blocked by the missing API key. No success rates, tool-call totals, token counts, latency, or unnecessary-call observations are claimed. The question of unnecessary live tool usage is unassessed, not “none observed.”
+Ten multi-step requests (`eval/stage05_requests.json`) were run once live on the Stage 4 graph, the handwritten Stage 5 graph, and `create_agent` (recursion limit 12). Raw results: `eval/results/stage05_live_20261015T173344Z.json`.
+
+| Version | Mean latency (s) | Tool calls | Matched expected tool set | Errors / limit hits | Tokens |
+|---|---:|---:|---:|---:|---:|
+| Stage 4 | 3.671 | 13 | 1/10 | 0 / 0 | 6,792 (excl. classifier) |
+| Stage 5 handwritten | 3.891 | 20 | 6/10 | 0 / 0 | 14,169 (excl. classifier) |
+| `create_agent` | 3.019 | 21 | 6/10 | 0 / 0 | 13,663 (complete) |
+
+- Stage 4 frequently stopped after the first lookup and announced a step it could not take (M01, M08).
+- Stage 5 completed the planned second lookup on M01, M02, M05, M07, M08, M09. On M04 a single `get_alerts_by_severity` call was enough to report 3 open high-severity alerts, which matches the dataset.
+- Deviations from the planned tool list (extra calls): Stage 4 = 2, Stage 5 = 3, `create_agent` = 4. Some are reasonable (M03 compares two alerts, so two `get_alert` calls are needed). Others are redundant (M06: Stage 5 called `get_alert` with a hostname).
+- **M10 failed in both loop agents:** each passed the hostname `SYNTH-ID-001` as an `alert_id`, received a format-validation error, and asked the user for an alert ID instead of trying `get_host_alerts`.
+- No live run hit the recursion limit; limit handling is covered by `test_recursion_limit_returns_explicit_failure`.
+
+`task_success` (30 rows) is left for student review.
 
 ## Test evidence
 
@@ -21,9 +35,9 @@ The synthetic fixture now contains deterministic shared indicators: ALT-001 and 
 1. **Which single edge turned the workflow into an agent?** `tools → agent` sends the tool observation back to the model, which can decide whether another action is needed or whether to finish.
 2. **What should happen when the step budget runs out mid-task?** The system should state that the task is incomplete, avoid presenting an unverified conclusion, and expose the limit error for the caller. The implementation returns this explicit message and `error="recursion_limit"`.
 3. **Is `recursion_limit` a cost control, a safety control, or both?** Both: it caps graph steps and therefore constrains repeated model/tool work, while also preventing an unbounded loop. It does not replace tool authorization, argument validation, or monetary/token budgets.
-4. **How does Stage 5 improve on Stage 4?** It can use a result to select a later tool call. Stage 4 routes from its one tool batch to a final answer and ends; Stage 5 loops back to the model. The improvement is architectural and tested with controlled calls; live success-rate improvement is unmeasured.
-5. **How does `create_agent` compare?** It builds a similar model/tools loop with less explicit wiring, but the hand-built graph makes the router, loop, and stopping behavior visible and independently testable. The local graph structures compile; comparative live quality/cost is not measured.
+4. **How does Stage 5 improve on Stage 4?** It can use a result to select a later tool call. Stage 4 routes from its one tool batch to a final answer and ends; Stage 5 loops back to the model. In the live run, Stage 5 matched the planned tool set on 6/10 requests vs 1/10 for Stage 4, at the cost of more tool calls (20 vs 13) and +0.22 s mean latency.
+5. **How does `create_agent` compare?** It builds a similar model/tools loop with less explicit wiring, but the hand-built graph makes the router, loop, and stopping behavior visible and independently testable. Live: same 6/10 tool-set match and similar call counts (21 vs 20); `create_agent` was 0.87 s faster on average, partly because it has no classifier step. Both failed M10 the same way.
 
 ## Remaining work
 
-Run the ten requests through both versions after configuring credentials, record actual trajectories/tool calls/latency/token metadata, inspect unnecessary calls honestly, and have the student review labels/reflections. Confirm both diagrams and answers are understood before the defence.
+Student: rate `task_success` for the 30 rows and confirm reflections and diagrams before the defence.

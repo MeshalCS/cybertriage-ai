@@ -1,15 +1,52 @@
 {
   "stage": "stage-05",
   "experiment_id": "stage04-vs-stage05-ten-investigations",
-  "run_status": "BLOCKED",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
   "blocker": "OPENAI_API_KEY is not configured; no live model/task-success experiment was run.",
-  "model_name": "gpt-4.1-mini (default; environment override supported)",
-  "timestamp_utc": "2026-10-14T21:02:50Z",
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-10-15T17:33:44.939488+00:00",
   "requests_file": "eval/stage05_requests.json",
-  "versions": ["stage-04", "stage-05", "prebuilt-create-agent"],
+  "versions": [
+    "stage-04",
+    "stage-05",
+    "prebuilt-create-agent"
+  ],
   "results": [],
   "token_usage": "unavailable; no live calls",
   "latency": "unavailable; no live calls",
   "unnecessary_tool_calls": "not assessed; no live model runs",
-  "note": "The deterministic Stage 5 test covers two sequential tool rounds and controlled recursion exhaustion. It is not a live task-success result."
+  "note": "The deterministic Stage 5 test covers two sequential tool rounds and controlled recursion exhaustion. It is not a live task-success result.",
+  "latest_live_results_file": "stage05_live_20261015T173344Z.json",
+  "latest_live_summary": {
+    "stage-04": {
+      "cases": 10,
+      "mean_latency_seconds": 3.671206,
+      "total_tool_calls": 13,
+      "mean_tool_calls": 1.3,
+      "mean_quality_score": null,
+      "task_success_rate": null,
+      "total_tokens": null,
+      "unnecessary_tool_calls": 2
+    },
+    "stage-05": {
+      "cases": 10,
+      "mean_latency_seconds": 3.891392,
+      "total_tool_calls": 20,
+      "mean_tool_calls": 2.0,
+      "mean_quality_score": null,
+      "task_success_rate": null,
+      "total_tokens": null,
+      "unnecessary_tool_calls": 3
+    },
+    "prebuilt-create-agent": {
+      "cases": 10,
+      "mean_latency_seconds": 3.019263,
+      "total_tool_calls": 21,
+      "mean_tool_calls": 2.1,
+      "mean_quality_score": null,
+      "task_success_rate": null,
+      "total_tokens": 13663,
+      "unnecessary_tool_calls": 4
+    }
+  }
 }

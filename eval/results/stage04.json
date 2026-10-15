@@ -1,13 +1,26 @@
 {
   "stage": "stage-04",
   "experiment_id": "stage01-private-data-questions-and-one-round-limit",
-  "run_status": "BLOCKED",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
   "blocker": "OPENAI_API_KEY is not configured; no live model/tool-selection experiment was run.",
-  "model_name": "gpt-4.1-mini (default; environment override supported)",
-  "timestamp_utc": "2026-10-14T20:58:27Z",
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-10-15T17:31:47.127584+00:00",
   "requests_file": "eval/stage04_requests.json",
   "results": [],
   "token_usage": "unavailable; no live calls",
   "latency": "unavailable; no live calls",
-  "note": "The deterministic test proves the graph has one ToolNode round and a final-answer node. It does not claim an LLM succeeded or failed on the live multi-step request."
+  "note": "The deterministic test proves the graph has one ToolNode round and a final-answer node. It does not claim an LLM succeeded or failed on the live multi-step request.",
+  "latest_live_results_file": "stage04_live_20261015T173147Z.json",
+  "latest_live_summary": {
+    "stage-04": {
+      "cases": 5,
+      "mean_latency_seconds": 3.640683,
+      "total_tool_calls": 5,
+      "mean_tool_calls": 1.0,
+      "mean_quality_score": null,
+      "task_success_rate": null,
+      "total_tokens": null,
+      "unnecessary_tool_calls": 0
+    }
+  }
 }

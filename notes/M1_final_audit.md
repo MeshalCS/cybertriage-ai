@@ -1,48 +1,71 @@
 # M1 Final Compliance Audit
 
-Audit date: 2026-10-15
-Scope: tutorial Stages 1–5 plus user-requested CyberTriage adaptations. `PASS` is used only where repository evidence exists. Public-source conflicts and local blockers are retained below.
+Audit date: 2026-10-15 (updated after the live Stage 1–5 runs)
+Scope: tutorial Stages 1–5 plus user-requested CyberTriage adaptations. `PASS` is used only where repository evidence exists. `NEEDS STUDENT REVIEW` marks items whose technical evidence exists but which need the student's own judgment, scoring, or confirmation.
 
-| ID | Requirement | Source | Implemented | Tested | Evidence | Status | Remaining issue |
-|---|---|---|---|---|---|---|---|
-| R-01 | One terminal-first LangGraph app; synthetic local data; no real security systems, databases, containers, frontend, or multiple agents | Tutorial; user brief | Yes | Yes | `app/`, `data/alerts.json`, `README.md` | PASS | None for M1 scope |
-| R-02 | Requirements audit created before implementation | User brief | Yes | Yes | `notes/requirements_audit.md` | PASS | None |
-| R-03 | Configurable pinned stack, no key in code, `.env.example`, ignored `.env` | Tutorial; user brief | Yes | Yes | `requirements.txt`, `app/llm.py`, `.env.example`, `.gitignore` | PASS | Student must configure a private key locally |
-| R-04 | Deterministic mocks; no fabricated live outputs when key is absent | User brief | Yes | Yes | `tests/test_stage01.py`–`test_stage05.py`; `eval/results/` | PASS | Live experiments remain blocked |
-| R-05 | At least 20 synthetic records, required fields/categories/severities/hosts/statuses/reserved IPs and validated schema | User brief | Yes | Yes | `data/alerts.json`, `app/tools.py`, `tests/test_stage04.py` | PASS | None |
-| R-06 | Stage 1 single-node graph, reducer, execution, diagram, tests, notes | Tutorial Stage 1; user brief | Yes | Yes | `app/graph.py`, `diagrams/stage01.mmd`, `tests/test_stage01.py`, `notes/stage01.md` | PASS | Live model response not measured; see R-07 |
-| R-07 | Five-question Stage 1 experiment and separate-run memory test | Tutorial Stage 1; user brief | Planned | No live run | `eval/stage01_questions.json`, `eval/results/stage01.json` | BLOCKED | Configure API key; record actual responses and memory observation |
-| R-08 | Stage 1 official and domain reflection answers | Tutorial Stage 1; user brief | Drafted | N/A | `notes/stage01.md` | NEEDS STUDENT REVIEW | Confirm actual observations and personal reflection |
-| R-09 | Stage 2 sequential nodes, state propagation, streaming, diagram, tests | Tutorial Stage 2; user brief | Yes | Yes | `app/graph.py`, `tests/test_stage02.py`, `diagrams/stage02.mmd` | PASS | None for structural requirement |
-| R-10 | Same ten Stage 1/2 inputs, quality rubric, latency/tokens and comparison | Tutorial Stage 2; user brief | Inputs/rubric ready | No live run | `eval/stage02_questions.json`, `eval/results/stage02.json` | BLOCKED | Configure key; rate answers and retain actual metadata |
-| R-11 | Stage 2 reflection answers | Tutorial Stage 2; user brief | Drafted | N/A | `notes/stage02.md` | NEEDS STUDENT REVIEW | Confirm answers in own words |
-| R-12 | Stage 3 structured five-intent graph routing and five answer branches | Tutorial Stage 3; user brief | Yes | Yes | `app/nodes.py`, `app/graph.py`, `tests/test_stage03.py`, `diagrams/stage03.mmd` | PASS | Uses requested cyber taxonomy as domain adaptation |
-| R-13 | Twenty manually confirmed requests, accuracy/confusion table, original/revised comparison | Tutorial Stage 3; user brief | Draft set only | No live run | `eval/routing.jsonl`, `eval/results/stage03.json` | BLOCKED | Confirm all draft labels; configure key; run both classifier descriptions and record predictions/confusion |
-| R-14 | Stage 3 official/domain reflections | Tutorial Stage 3; user brief | Drafted | N/A | `notes/stage03.md` | NEEDS STUDENT REVIEW | Student must confirm ambiguous-case rationale |
-| R-15 | Three validated read-only Stage 4 tools, ToolNode, tools_condition, one round, ToolMessages | Tutorial Stage 4; user brief | Yes | Yes | `app/tools.py`, `app/graph.py`, `tests/test_stage04.py`, `diagrams/stage04.mmd` | PASS | None for structural requirement |
-| R-16 | Stage 4 data prompts and multi-step limitation experiment | Tutorial Stage 4; user brief | Inputs ready | Mocked graph path only | `eval/stage04_requests.json`, `eval/results/stage04.json`, `tests/test_stage04.py` | BLOCKED | Live tool selection/limitation outcome not observed |
-| R-17 | Stage 4 reflection answers | Tutorial Stage 4; user brief | Drafted | N/A | `notes/stage04.md` | NEEDS STUDENT REVIEW | Confirm answers in own words |
-| R-18 | Stage 5 ReAct loop, two additional tools, bounded recursion and explicit failure | Tutorial Stage 5; user brief | Yes | Yes | `app/graph.py`, `app/tools.py`, `tests/test_stage05.py`, `diagrams/stage05.mmd` | PASS | No live model run |
-| R-19 | `create_agent` comparison and both diagrams | Tutorial Stage 5; user brief | Yes | Compiles offline | `build_prebuilt_agent`, `tests/test_stage05.py`, `diagrams/stage05_prebuilt.mmd` | PASS | Live quality/cost comparison not measured |
-| R-20 | Ten multi-step investigations, success rubric, sequential task, and comparison with Stage 4, handwritten Stage 5, and prebuilt `create_agent` | Tutorial Stage 5; user brief | Inputs/rubric ready | No live run | `eval/stage05_requests.json`, `eval/results/stage05.json`, `scripts/run_experiments.py` | BLOCKED | Configure key and review task outcomes; unnecessary live tool use unassessed |
-| R-21 | Stage 5 reflection answers | Tutorial Stage 5; user brief | Drafted | N/A | `notes/stage05.md` | NEEDS STUDENT REVIEW | Confirm answers in own words |
-| R-22 | Mocked tests for every stage and full `python -m pytest -v` | Tutorial; user brief | Yes | 29 passed, 0 failed | `tests/test_stage01.py`–`test_stage05.py`, experiment metric/runner tests; validator output | PASS | Tests are not live model tests |
-| R-23 | Mermaid diagram for each stage and prebuilt comparison | Tutorial; user brief | Yes | Generated graph shapes checked | `diagrams/stage01.mmd`–`stage05.mmd`, `stage05_prebuilt.mmd` | PASS | None |
-| R-24 | Five distinct stage commits/tags in historical order | Tutorial; user brief | Yes | Verified by validator | `git tag --list`; commits `83fafe7`, `ad464f3`, `de78120`, `7757631`, `269979d` | PASS | Tags are local; not pushed |
-| R-25 | Private submission repo shared with instructor; no remote operations without permission | Tutorial; course repo; user brief | Private repo created; instructor invited | GitHub settings confirm private visibility and pending invite | `https://github.com/MeshalCS/cybertriage-ai`, local `submission` remote; public `origin` unchanged | BLOCKED | Instructor must accept invitation; user must approve any push; no push performed |
-| R-26 | Reproducible actual raw result rows; no invented metrics | User brief | Harness and blocker manifests ready | No live experiments | `scripts/run_experiments.py`, `eval/results/` | BLOCKED | API key absent; no live result rows exist |
-| R-27 | README install/config/run/tests/experiments/tags/diagrams/limitations | Tutorial; user brief | Yes | CLI and tests checked | `README.md` | PASS | None |
-| R-28 | Per-stage notes with implementation, evidence, limitations, reflections | Tutorial; user brief | Yes | Content reviewed for evidence claims | `notes/stage01.md`–`stage05.md` | NEEDS STUDENT REVIEW | Personal reflections/observations need student confirmation |
-| R-29 | Evidence-based technical report with results, limits, future work, references | User brief; course rubric | Drafted | Claims tied to current evidence | `notes/M1_report.md` | NEEDS STUDENT REVIEW | Review after completing live experiments and personal reflections |
-| R-30 | Honest AI-use disclosure | Course policy; user brief | Drafted | N/A | `notes/ai_usage_disclosure.md` | NEEDS STUDENT REVIEW | Confirm it matches actual tool use |
-| R-31 | Final audit with status per requirement | User brief | Yes | Evidence links included | `notes/M1_final_audit.md` | PASS | Update after manual steps/experiments |
-| R-32 | Five-stage demo script, concepts, ten likely questions | User brief | Yes | Commands compile diagrams; tests support expected behavior | `notes/demo_guide.md` | NEEDS STUDENT REVIEW | Practice and confirm explanations in own words |
-| R-33 | Final summary of files, tests, experiments, commits, blockers and readiness | User brief | Included in final response | N/A | Final response | PASS | Complete the manual actions listed below |
+Live raw evidence (model `gpt-4.1-mini`, one run each):
+
+| Stage | Raw result file | Rows | Errors |
+|---|---|---:|---:|
+| 1 | `eval/results/stage01_live_20261015T170449Z.json` | 5 questions + memory test | 0 |
+| 2 | `eval/results/stage02_live_20261015T171056Z.json` | 20 (10 × 2 versions) | 0 |
+| 3 | `eval/results/stage03_live_20261015T171151Z.json` | 40 (20 × 2 description sets) | 0 |
+| 4 | `eval/results/stage04_live_20261015T173147Z.json` | 5 | 0 |
+| 5 | `eval/results/stage05_live_20261015T173344Z.json` | 30 (10 × 3 versions) | 0 |
+
+| ID | Requirement | Status | Evidence | Remaining issue |
+|---|---|---|---|---|
+| R-01 | One terminal-first LangGraph app; synthetic local data; no real security systems, DBs, containers, frontend, or multiple agents | PASS | `app/`, `run.py`, `data/alerts.json`, `README.md` | None |
+| R-02 | Requirements audit created before implementation | PASS | `notes/requirements_audit.md` (dated before Stage 1 commit `83fafe7`) | None |
+| R-03 | Configurable pinned stack, no key in code, `.env.example`, ignored `.env` | PASS | `requirements.txt`, `app/llm.py`, `.env.example`; `git check-ignore .env` → `.gitignore:1`; `.env` not in `git ls-files` | None |
+| R-04 | Deterministic mocks; no fabricated live outputs | PASS | `tests/` use fake models; all live numbers come from the raw files above | None |
+| R-05 | ≥20 synthetic records, required fields, validated schema, reserved IPs | PASS | `data/alerts.json` (20 records), `app/tools.py` Pydantic models, `tests/test_stage04.py`; validator: "PASS dataset schema: 20 synthetic records" | None |
+| R-06 | Stage 1 single-node graph, reducer, diagram, tests, notes | PASS | `app/graph.py`, `diagrams/stage01.mmd`, `tests/test_stage01.py` (2 passed), `notes/stage01.md` | None |
+| R-07 | Five Stage 1 questions, actual responses, separate-run memory test, observed limitations | PASS (correctness scoring: NEEDS STUDENT REVIEW) | Stage 1 raw file: 5 actual responses, 880 tokens, mean 2.395 s; memory test: "Hello Sara!" then "You haven't given me a name." | Student fills `correctness` / `unsupported_claims` per row. Memory-test token usage was not preserved (documented, not estimated) |
+| R-08 | Stage 1 reflections | NEEDS STUDENT REVIEW | `notes/stage01.md`, now with observed results | Confirm in own words |
+| R-09 | Stage 2 sequential nodes, state propagation, streaming, diagram, tests | PASS | `app/graph.py`, `tests/test_stage02.py` (2 passed), `diagrams/stage02.mmd` | None |
+| R-10 | Same ten inputs on Stage 1/2; latency; tokens; quality rubric fields | PASS (quality scores: NEEDS STUDENT REVIEW) | Stage 2 raw file: Stage 1 2.135 s / 1,976 tokens vs Stage 2 4.312 s / 5,155 tokens; rubric in `eval/stage02_questions.json`; `quality_score` fields present (null) | Student assigns 1–5 scores, then runs `--summarize-file` |
+| R-11 | Stage 2 reflections | NEEDS STUDENT REVIEW | `notes/stage02.md` | Confirm in own words |
+| R-12 | Stage 3 structured five-intent routing | PASS | `app/nodes.py`, `app/graph.py`, `tests/test_stage03.py` (6 passed), `diagrams/stage03.mmd` | Cyber taxonomy is a documented domain adaptation |
+| R-13 | 20 approved labels, predictions, accuracy, confusion matrix, original vs revised | PASS | `eval/routing.jsonl` (20 × `confirmed`); Stage 3 raw file: original 17/20 (0.85), revised 20/20 (1.00); matrices in `stage03_live_20261015T171151Z.md` | Report notes the revised set was tuned on the same 20 cases |
+| R-14 | Stage 3 reflections | NEEDS STUDENT REVIEW | `notes/stage03.md` | Confirm ambiguity rationale |
+| R-15 | ≥3 typed read-only tools, ≥15 records, ToolNode, tools_condition, one round | PASS | `app/tools.py`, `app/graph.py`, `tests/test_stage04.py` (5 passed), `diagrams/stage04.mmd` | None |
+| R-16 | Stage 4 live tool-call evidence and one-round limitation experiment | PASS (task success: NEEDS STUDENT REVIEW) | Stage 4 raw file: 5 tool calls with arguments; 4/4 expected single-lookup tools selected; S4-MULTI called only `get_alert` and ended with "Next, I will search…" | Student rates `task_success`; check S4-Q4 possible unsupported claim |
+| R-17 | Stage 4 reflections | NEEDS STUDENT REVIEW | `notes/stage04.md` | Confirm in own words |
+| R-18 | Stage 5 ReAct loop, ≥5 tools, recursion limit, handled `GraphRecursionError` | PASS | `app/graph.py` (`build_stage05_graph`, `invoke_stage05`), 5 tools in `app/tools.py`, `tests/test_stage05.py` (4 passed incl. `test_recursion_limit_returns_explicit_failure`), `diagrams/stage05.mmd` | No live run hit the limit (limit = 12); handling is evidenced by the controlled test |
+| R-19 | `create_agent` comparison, both diagrams | PASS | `build_prebuilt_agent`, `diagrams/stage05_prebuilt.mmd`, live results in Stage 5 raw file | None |
+| R-20 | Ten multi-step requests; Stage 4 vs Stage 5; handwritten vs `create_agent`; unnecessary calls | PASS (task success: NEEDS STUDENT REVIEW) | Stage 5 raw file: expected-tool-set match 1/10 (Stage 4), 6/10 (Stage 5), 6/10 (`create_agent`); tool calls 13/20/21; mean latency 3.671/3.891/3.019 s; deviations from plan recorded per row | Student rates `task_success` per row (30 rows) |
+| R-21 | Stage 5 reflections | NEEDS STUDENT REVIEW | `notes/stage05.md` | Confirm in own words |
+| R-22 | Tests for every stage; full pytest run | PASS | `.venv/bin/python -m pytest -v`: 29 passed, 0 failed | Tests are not live-model tests (by design) |
+| R-23 | Mermaid diagram per stage + prebuilt | PASS | `diagrams/stage01.mmd`–`stage05.mmd`, `stage05_prebuilt.mmd` | None |
+| R-24 | Five distinct stage tags | PASS | `stage-01`→`83fafe7`, `stage-02`→`ad464f3`, `stage-03`→`de78120`, `stage-04`→`7757631`, `stage-05`→`269979d`; validator PASS | None |
+| R-25 | Private submission repo shared with instructor | NEEDS STUDENT REVIEW | `https://github.com/MeshalCS/cybertriage-ai` (private), `aniskoubaa` invited by the previous agent; `main` and five tags pushed to `submission` only; `origin` untouched | Student must confirm on GitHub that the invitation was accepted (it could not be verified from the terminal: `gh` is not installed) |
+| R-26 | Reproducible raw result rows; no invented metrics | PASS | Five timestamped raw files with input, response, tool calls, latency, token status, error, timestamp, model | Classifier token usage is marked partial, not estimated |
+| R-27 | README | PASS | `README.md` (install, run, tests, experiments, tags, diagrams, current evidence) | None |
+| R-28 | Per-stage notes | NEEDS STUDENT REVIEW | `notes/stage01.md`–`stage05.md` updated with live results | Personal reflections need confirmation |
+| R-29 | Evidence-based M1 report | NEEDS STUDENT REVIEW | `notes/M1_report.md` (all figures from raw files) | Student review before submission |
+| R-30 | Honest AI-use disclosure | NEEDS STUDENT REVIEW | `notes/ai_usage_disclosure.md` (GitHub Copilot + Claude Code) | Confirm it matches actual use |
+| R-31 | Final audit with status per requirement | PASS | This file | None |
+| R-32 | Demo guide | NEEDS STUDENT REVIEW | `notes/demo_guide.md` | Practise the demo |
+| R-33 | Final summary of files, tests, experiments, tags, gaps | PASS | Final hand-off message and this file | None |
+
+**Totals:** 23 PASS (4 of them with a student-scored sub-field), 10 NEEDS STUDENT REVIEW, 0 FAIL, 0 BLOCKED.
+
+## Items requiring the student's personal academic review
+
+1. Stage 1: `correctness` and `unsupported_claims` for S1-Q1–Q5 (`stage01_live_*.json`).
+2. Stage 2: `quality_score` (1–5 rubric) for all 20 rows, then `python scripts/run_experiments.py --summarize-file eval/results/stage02_live_20261015T171056Z.json`.
+3. Stage 4: `task_success` for 5 rows; decide whether S4-Q4's "communication with external host" statement is an unsupported claim.
+4. Stage 5: `task_success` for 30 rows (M10 in both loop agents appears to be a failure; confirm).
+5. Reflections in `notes/stage01.md`–`stage05.md`: rewrite or confirm in your own words.
+6. `notes/ai_usage_disclosure.md`: confirm accuracy.
+7. Confirm on GitHub that `aniskoubaa` accepted the repository invitation.
+8. Practise `notes/demo_guide.md`.
 
 ## Source conflicts and limits
 
 - The public course repository says teams of 2–3, while the starter tutorial says the project is individual. The user confirmed that the individual-project instruction applies.
 - Public project materials list a proposal deliverable; the user confirmed that the instructor cancelled M0 and its proposal for this work.
-- Tutorial Stage 3's academic-advisor labels differ from the requested CyberTriage labels. The cyber labels are treated as the user's domain adaptation, not as official course labels.
-- The tutorial video URL redirected to YouTube and no reliable transcript was available. It was not watched; video-derived requirements are not claimed.
-- The public course rubric is high-level; no separate M1 point rubric was found in the inspected public sources. LMS/instructor updates could add requirements.
+- Tutorial Stage 3's academic-advisor labels differ from the CyberTriage labels. The cyber labels are a domain adaptation, not official course labels.
+- The tutorial video was not watched (no reliable transcript); video-derived requirements are not claimed.
+- No separate M1 point rubric was found in the inspected public sources; LMS/instructor updates could add requirements.

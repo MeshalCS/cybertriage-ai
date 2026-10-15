@@ -180,7 +180,7 @@ def main() -> int:
         ["git", "remote", "get-url", "submission"], cwd=ROOT, capture_output=True, text=True
     )
     if submission.returncode == 0:
-        print(f"NEEDS STUDENT REVIEW: submission remote is {submission.stdout.strip()}; verify invitation acceptance; no push performed")
+        print(f"NEEDS STUDENT REVIEW: submission remote is {submission.stdout.strip()}; verify invitation acceptance and pushed refs on GitHub")
     else:
         print("NEEDS MANUAL ACTION: configure the private submission repository and invite the instructor")
 

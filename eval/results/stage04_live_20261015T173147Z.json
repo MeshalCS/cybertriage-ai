@@ -1,0 +1,321 @@
+{
+  "stage": "stage-04",
+  "experiment_id": "stage01-private-data-questions-and-one-round-limit",
+  "timestamp_utc": "2026-10-15T17:31:47.127584+00:00",
+  "model_name": "gpt-4.1-mini",
+  "summary": {
+    "stage-04": {
+      "cases": 5,
+      "mean_latency_seconds": 3.640683,
+      "total_tool_calls": 5,
+      "mean_tool_calls": 1.0,
+      "mean_quality_score": null,
+      "task_success_rate": null,
+      "total_tokens": null,
+      "unnecessary_tool_calls": 0
+    },
+    "comparison_markdown": "# Stage 4 Tool Results\n\n| Version | Cases | Mean latency (s) | Mean quality (1-5) | Task success rate | Tool calls | Total tokens |\n|---|---|---|---|---|---|---|\n| stage-04 | 5 | 3.640683 | pending review | pending review | 5 | unavailable |\n\nQuality/task-success fields are student-reviewed; unavailable token totals are not estimated.\n"
+  },
+  "results": [
+    {
+      "id": "S4-Q1",
+      "request": "Explain alert ALT-001.",
+      "expected_ground_truth": "Synthetic alert ALT-001 describes an encoded PowerShell command; use get_alert.",
+      "expected_tools": [
+        "get_alert"
+      ],
+      "actual_response": "Alert ALT-001 is a synthetic alert titled \"Suspicious PowerShell encoded command.\" It indicates a detection of an encoded PowerShell command launched by a user process, specifically with the parent process being winword.exe. The alert is categorized under suspicious PowerShell execution and is marked with critical severity. The source IP is 192.0.2.11, and the destination IP is 203.0.113.25, occurring on the host SYNTH-WS-001 at the timestamp 2026-10-14T08:15:00Z. \n\nThis alert is part of synthetic training data and does not represent a real security incident.\n\nRecommended actions for this alert include:\n- Reviewing the process tree in this synthetic scenario\n- Confirming whether the command is authorized\n- Preserving relevant evidence before containment",
+      "tool_calls": [
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-001"
+          }
+        }
+      ],
+      "tool_selection_match": true,
+      "tool_call_order_match": true,
+      "missing_expected_tools": [],
+      "unnecessary_tool_calls": [],
+      "tool_call_count": 1,
+      "latency_seconds": 5.653455,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [
+          {
+            "input_tokens": 159,
+            "output_tokens": 17,
+            "total_tokens": 176,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          },
+          {
+            "input_tokens": 284,
+            "output_tokens": 165,
+            "total_tokens": 449,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": null
+      },
+      "task_success": null,
+      "error": null,
+      "student_review_required": true,
+      "status": "completed"
+    },
+    {
+      "id": "S4-Q2",
+      "request": "What is the severity of ALT-002?",
+      "expected_ground_truth": "High; use get_alert.",
+      "expected_tools": [
+        "get_alert"
+      ],
+      "actual_response": "The severity of alert ALT-002 is high. \n\nNote: This alert is part of the SYNTHETIC CYBERTRIAGE TRAINING DATA and is not a real security incident.",
+      "tool_calls": [
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-002"
+          }
+        }
+      ],
+      "tool_selection_match": true,
+      "tool_call_order_match": true,
+      "missing_expected_tools": [],
+      "unnecessary_tool_calls": [],
+      "tool_call_count": 1,
+      "latency_seconds": 3.41762,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [
+          {
+            "input_tokens": 162,
+            "output_tokens": 17,
+            "total_tokens": 179,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          },
+          {
+            "input_tokens": 284,
+            "output_tokens": 39,
+            "total_tokens": 323,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": null
+      },
+      "task_success": null,
+      "error": null,
+      "student_review_required": true,
+      "status": "completed"
+    },
+    {
+      "id": "S4-Q3",
+      "request": "How many critical alerts are in the dataset?",
+      "expected_ground_truth": "Four; use get_alert_statistics with severity=critical.",
+      "expected_tools": [
+        "get_alert_statistics"
+      ],
+      "actual_response": "The dataset contains 4 critical alerts. Please note that this dataset is synthetic and consists of training data, not real security incidents.",
+      "tool_calls": [
+        {
+          "name": "get_alert_statistics",
+          "args": {
+            "severity": "critical"
+          }
+        }
+      ],
+      "tool_selection_match": true,
+      "tool_call_order_match": true,
+      "missing_expected_tools": [],
+      "unnecessary_tool_calls": [],
+      "tool_call_count": 1,
+      "latency_seconds": 2.786277,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [
+          {
+            "input_tokens": 162,
+            "output_tokens": 15,
+            "total_tokens": 177,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          },
+          {
+            "input_tokens": 182,
+            "output_tokens": 26,
+            "total_tokens": 208,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": null
+      },
+      "task_success": null,
+      "error": null,
+      "student_review_required": true,
+      "status": "completed"
+    },
+    {
+      "id": "S4-Q4",
+      "request": "Did ALT-003 communicate with an external host?",
+      "expected_ground_truth": "The record does not contain an external communication fact; answer that it is not established.",
+      "expected_tools": [
+        "get_alert"
+      ],
+      "actual_response": "The alert ALT-003 is a synthetic record from training data and indicates an endpoint malware signature match on host SYNTH-ENG-003. The alert shows a source IP of 192.0.2.52 and a destination IP of 203.0.113.52, which means there was communication with an external host (203.0.113.52). \n\nSummary:\n- ALT-003 is synthetic training data.\n- It involved communication from source IP 192.0.2.52 to external destination IP 203.0.113.52.\n\nIf you need further details or recommendations, please let me know.",
+      "tool_calls": [
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-003"
+          }
+        }
+      ],
+      "tool_selection_match": true,
+      "tool_call_order_match": true,
+      "missing_expected_tools": [],
+      "unnecessary_tool_calls": [],
+      "tool_call_count": 1,
+      "latency_seconds": 3.462086,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [
+          {
+            "input_tokens": 163,
+            "output_tokens": 17,
+            "total_tokens": 180,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          },
+          {
+            "input_tokens": 268,
+            "output_tokens": 128,
+            "total_tokens": 396,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": null
+      },
+      "task_success": null,
+      "error": null,
+      "student_review_required": true,
+      "status": "completed"
+    },
+    {
+      "id": "S4-MULTI",
+      "request": "Retrieve ALT-001, then use the hostname from that record to find other alerts on the same host and explain whether they form a repeated pattern.",
+      "expected_ground_truth": "Requires get_alert followed by get_host_alerts using the returned hostname; Stage 4 has only one model-to-tool round and may not complete this sequential plan.",
+      "expected_tools": [
+        "get_alert",
+        "get_host_alerts"
+      ],
+      "requires_sequential_tool_rounds": true,
+      "actual_response": "The alert ALT-001 is a synthetic record titled \"Suspicious PowerShell encoded command\" detected on the host with hostname \"SYNTH-WS-001\". It involves an encoded PowerShell command launched by a user process (winword.exe) and is marked as critical severity.\n\nNext, I will search for other alerts on the same host \"SYNTH-WS-001\" to determine if there is a repeated pattern.",
+      "tool_calls": [
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-001"
+          }
+        }
+      ],
+      "tool_selection_match": false,
+      "tool_call_order_match": false,
+      "missing_expected_tools": [
+        "get_host_alerts"
+      ],
+      "unnecessary_tool_calls": [],
+      "tool_call_count": 1,
+      "latency_seconds": 2.883975,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [
+          {
+            "input_tokens": 182,
+            "output_tokens": 33,
+            "total_tokens": 215,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          },
+          {
+            "input_tokens": 307,
+            "output_tokens": 87,
+            "total_tokens": 394,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": null
+      },
+      "task_success": null,
+      "error": null,
+      "student_review_required": true,
+      "status": "completed"
+    }
+  ],
+  "student_review_required": true
+}

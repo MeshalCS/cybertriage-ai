@@ -209,6 +209,7 @@ def render_routing_comparison(summaries: dict[str, dict]) -> str:
         lines.append(
             f"| {version} | {summary['accuracy']:.3f} | {summary['correct']} | {summary['total']} |"
         )
+    for version, summary in summaries.items():
         matrix = summary["confusion_matrix"]
         actual_labels = tuple(matrix)
         predicted_labels = tuple(next(iter(matrix.values())))

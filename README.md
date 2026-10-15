@@ -72,10 +72,10 @@ Architecture diagrams are in `diagrams/`; the handwritten Stage 5 graph is separ
 
 ## Current evidence and limits
 
-- The deterministic suite currently covers graph routing, state updates, tools, sequential tool rounds, recursion failure, and prebuilt-agent compilation.
-- Live model experiments are blocked until `OPENAI_API_KEY` is configured. Existing result manifests explicitly record this; they contain no fabricated responses or scores.
-- Routing labels are draft annotations pending student confirmation. Reflections and AI-use disclosure also require student review.
+- The deterministic suite (29 tests) covers graph routing, state updates, tools, sequential tool rounds, recursion failure, and prebuilt-agent compilation.
+- Live experiments for Stages 1–5 were each run once with `gpt-4.1-mini` on 2026-10-15; raw files are `eval/results/stageNN_live_*.json`, and `eval/results/stageNN.json` points to the latest one. Results are summarised in `notes/M1_report.md`.
+- All 20 routing labels are student-confirmed. Subjective fields (correctness, quality scores, task success), reflections, and the AI-use disclosure still require student review.
 - Stage 4 executes one tool round. Stage 5 can loop, but only up to its configured recursion limit.
-- `origin` remains the public tutorial repository. The new private submission repository is `https://github.com/MeshalCS/cybertriage-ai`; the `aniskoubaa` invitation is pending acceptance. The local `submission` remote is configured, but nothing has been pushed.
+- `origin` remains the public tutorial repository and is never pushed to. The private submission repository is `https://github.com/MeshalCS/cybertriage-ai` (remote `submission`); `main` and the five stage tags are pushed there.
 
 The official stage instructions are in `tutorial/index.html`. Course policy and project rubric are linked in `notes/requirements_audit.md`.

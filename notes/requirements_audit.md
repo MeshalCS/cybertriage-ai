@@ -1,6 +1,6 @@
 # M1 Requirements Audit
 
-Audit date: 2026-10-15
+Audit date: 2026-10-15 (pre-implementation baseline; kept as a historical record. Current status: `notes/M1_final_audit.md`)
 Project: CyberTriage AI: A LangGraph-Based Cybersecurity Alert Investigation Agent
 Repository: `aniskoubaa/agentic_workflow_tutorial` (starter clone; currently no local implementation changes)
 

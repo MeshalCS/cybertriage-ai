@@ -8,7 +8,14 @@ Prompts are adapted to cybersecurity investigations. The review prompt checks cl
 
 ## Experiment
 
-`eval/stage02_questions.json` defines ten fixed inputs and a 1–5 quality rubric. The same inputs are intended for Stage 1 and Stage 2. `eval/results/stage02.json` records that the live comparison is blocked because no API key is configured. Quality, latency, token usage, answers, and comparative scores are not measured; no values are estimated or fabricated. Three model calls are structurally present in Stage 2, but actual latency/token cost was not observed.
+The same ten inputs (`eval/stage02_questions.json`) were run once live on Stage 1 and Stage 2. Raw results: `eval/results/stage02_live_20261015T171056Z.json`.
+
+| Version | Mean latency (s) | Total tokens | Model calls/request | Mean quality (1–5) |
+|---|---:|---:|---:|---|
+| Stage 1 | 2.135 | 1,976 | 1 | pending student review |
+| Stage 2 | 4.312 | 5,155 | 3 | pending student review |
+
+Stage 2 cost ×2.02 latency and ×2.61 tokens. Token metadata was complete for all 20 rows. Quality scores use the 1–5 rubric in the questions file and are left `null` for the student; after scoring, regenerate the table with `python scripts/run_experiments.py --summarize-file eval/results/stage02_live_20261015T171056Z.json`.
 
 ## Test evidence
 
@@ -22,8 +29,8 @@ Prompts are adapted to cybersecurity investigations. The review prompt checks cl
 
 ## Observed limitation
 
-Verified in the compiled graph and tests: every request visits all three nodes in order. Live answer consistency, quality improvement, extra latency, and token use remain unobserved. The workflow still has no alert-data tool.
+Every request visits all three nodes, so every request pays ~3 model calls even for simple lookups. Neither stage has data access, so the review step cannot make data-dependent answers grounded. Whether the extra cost improves quality depends on the student's rubric scores.
 
 ## Remaining work
 
-Configure an API key, run both versions on the exact ten inputs, record raw answers/latency/token metadata where supplied, and have the student review all subjective scores and reflections.
+Student: assign 1–5 quality scores to the 20 rows and confirm the reflections.
