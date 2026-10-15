@@ -86,9 +86,9 @@ def test_existing_results_can_be_summarized_without_model_calls(tmp_path):
     results_path = tmp_path / "stage02.json"
     results_path.write_text(
         '{"stage":"stage-02","results":['
-        '{"version":"stage-01","latency_seconds":0.2,"tool_call_count":0,'
+        '{"version":"stage-01","actual_response":"answer 1","latency_seconds":0.2,"tool_call_count":0,'
         '"quality_score":4,"task_success":null,"token_usage":{"total_tokens":10}},'
-        '{"version":"stage-02","latency_seconds":0.4,"tool_call_count":0,'
+        '{"version":"stage-02","actual_response":"answer 2","latency_seconds":0.4,"tool_call_count":0,'
         '"quality_score":null,"task_success":null,"token_usage":{"total_tokens":null}}]}',
         encoding="utf-8",
     )
@@ -98,3 +98,5 @@ def test_existing_results_can_be_summarized_without_model_calls(tmp_path):
     assert table_path.is_file()
     assert "Stage 1 vs Stage 2" not in table_path.read_text(encoding="utf-8")
     assert "stage-02" in table_path.read_text(encoding="utf-8")
+    updated = __import__("json").loads(results_path.read_text(encoding="utf-8"))
+    assert all(row["status"] == "completed" for row in updated["results"])

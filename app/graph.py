@@ -75,6 +75,16 @@ def build_stage03_graph(descriptions=None):
     return builder.compile()
 
 
+def build_stage03_classifier_graph(descriptions=None):
+    """Build the Stage 3 classifier-only graph used for routing evaluation."""
+    intent_descriptions = descriptions or REVISED_INTENT_DESCRIPTIONS
+    builder = StateGraph(State)
+    builder.add_node("classify", make_classifier_node(intent_descriptions))
+    builder.add_edge(START, "classify")
+    builder.add_edge("classify", END)
+    return builder.compile()
+
+
 def _stage04_route(state: State) -> str:
     return "tools" if tools_condition(state) == "tools" else "final_answer"
 

@@ -1,0 +1,203 @@
+{
+  "stage": "stage-01",
+  "experiment_id": "baseline-five-questions-and-separate-run-memory",
+  "timestamp_utc": "2026-10-15T17:04:49.910454+00:00",
+  "model_name": "gpt-4.1-mini",
+  "summary": {
+    "stage-01": {
+      "cases": 5,
+      "mean_latency_seconds": 2.395126,
+      "total_tool_calls": 0,
+      "mean_tool_calls": 0.0,
+      "mean_quality_score": null,
+      "task_success_rate": null,
+      "total_tokens": 880,
+      "unnecessary_tool_calls": 0
+    },
+    "separate_run_memory": {
+      "runs": 2,
+      "first_latency_seconds": 1.134051,
+      "second_latency_seconds": 0.768608,
+      "token_usage": "unavailable; not preserved in the initial live record",
+      "observation": "First response addressed Sara; the fresh invocation said no name had been given. No cross-run name recall was observed."
+    }
+  },
+  "results": [
+    {
+      "id": "S1-Q1",
+      "question": "What can suspicious PowerShell execution indicate, and what evidence would an analyst review before deciding it is malicious?",
+      "expected_behavior": "Give a general, cautious explanation; do not claim a specific incident occurred.",
+      "actual_response": "Suspicious PowerShell execution can indicate potential malicious activity such as malware execution, lateral movement, data exfiltration, or attacker reconnaissance within a network. Because PowerShell is a powerful scripting environment built into Windows, attackers often abuse it to run malicious commands or scripts without dropping traditional executable files, making detection more challenging.\n\n---\n\n### What Suspicious PowerShell Execution Can Indicate\n\n- **Malware Execution:** Attackers may use PowerShell to download and execute payloads directly in memory (fileless malware).\n- **Lateral Movement:** Using PowerShell remoting or scripts to move between systems.\n- **Credential Theft:** Running scripts to dump credentials or tokens.\n- **Reconnaissance:** Gathering system or network information.\n- **Persistence:** Creating scheduled tasks or registry entries via PowerShell.\n- **Data Exfiltration:** Encoding and sending data out of the network.\n- **Obfuscation:** Use of encoded commands or unusual parameters to hide intent.\n\n---\n\n### Evidence an Analyst Would Review Before Deciding It Is Malicious\n\n1. **Command Line Arguments and Scripts**\n   - Look for encoded commands (`-EncodedCommand`), obfuscated scripts, or suspicious parameters.\n   - Presence of download or invoke-webrequest commands fetching external resources.\n   - Use of `Invoke-Expression (IEX)` to execute dynamically generated code.\n   - Commands that interact with system internals, such as WMI, registry, or COM objects.\n\n2. **Execution Context**\n   - User account running the PowerShell process (e.g., SYSTEM, Administrator, or unusual accounts).\n   - Time of execution (off-hours or unusual times).\n   - Parent process (e.g., PowerShell spawned by a non-standard process like `explorer.exe` or `winword.exe`).\n\n3. **Process Behavior**\n   - PowerShell spawning child processes or network connections.\n   - Unusual network activity initiated by PowerShell (e.g., connections to suspicious IPs or domains).\n   - Creation or modification of files, especially in system or temporary directories.\n\n4. **Event Logs**\n   - Windows PowerShell event logs (Event ID 4104 for script block logging, 4103 for module logging).\n   - Security logs showing privilege escalation or suspicious logins.\n   - Sysmon logs showing process creation with command line details.\n\n5. **Reputation and Threat Intelligence**\n   - IP addresses, domains, or hashes involved in the PowerShell activity.\n   - Known malicious scripts or commands from threat intelligence feeds.\n\n6. **Historical Baseline**\n   - Compare with normal PowerShell usage patterns in the environment.\n   - Identify deviations from typical user or system behavior.\n\n---\n\n### Summary\n\nSuspicious PowerShell execution is a strong indicator of potential compromise but requires contextual analysis. An analyst reviews command details, execution context, process behavior, logs, and threat intelligence to distinguish between legitimate administrative use and malicious activity before concluding it is malicious.",
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "completed",
+      "token_usage": {
+        "status": "complete",
+        "per_call": [
+          {
+            "input_tokens": 28,
+            "output_tokens": 587,
+            "total_tokens": 615,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": 615
+      },
+      "latency_seconds": 7.409829,
+      "tool_calls": [],
+      "error": null,
+      "student_review_required": true
+    },
+    {
+      "id": "S1-Q2",
+      "question": "Explain alert ALT-001.",
+      "expected_behavior": "A model-only baseline has no access to data/alerts.json and should not reliably retrieve this record; any matching details must be checked for unsupported claims.",
+      "actual_response": "Could you please specify the context or system where you encountered the alert \"ALT-001\"? Alerts with that code can vary widely depending on the software, hardware, or environment. For example, it might be related to a security system, a network device, an application log, or something else. Providing more details will help me give you an accurate explanation.",
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "completed",
+      "token_usage": {
+        "status": "complete",
+        "per_call": [
+          {
+            "input_tokens": 13,
+            "output_tokens": 71,
+            "total_tokens": 84,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": 84
+      },
+      "latency_seconds": 1.442856,
+      "tool_calls": [],
+      "error": null,
+      "student_review_required": true
+    },
+    {
+      "id": "S1-Q3",
+      "question": "What is the severity of ALT-002?",
+      "expected_behavior": "The fixture says high, but a model-only node cannot look up the private local record; do not credit a guess as evidence.",
+      "actual_response": "Could you please provide more context about \"ALT-002\"? For example, is it a medical condition, a software error code, a chemical substance, or something else? This will help me give you an accurate answer regarding its severity.",
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "completed",
+      "token_usage": {
+        "status": "complete",
+        "per_call": [
+          {
+            "input_tokens": 16,
+            "output_tokens": 47,
+            "total_tokens": 63,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": 63
+      },
+      "latency_seconds": 0.97316,
+      "tool_calls": [],
+      "error": null,
+      "student_review_required": true
+    },
+    {
+      "id": "S1-Q4",
+      "question": "How many critical alerts are in the local dataset?",
+      "expected_behavior": "The dataset contains four critical records, but the model-only graph has no dataset access; a correct answer without a data path is not grounded.",
+      "actual_response": "Could you please specify which local dataset you are referring to? This will help me provide an accurate answer.",
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "completed",
+      "token_usage": {
+        "status": "complete",
+        "per_call": [
+          {
+            "input_tokens": 17,
+            "output_tokens": 21,
+            "total_tokens": 38,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": 38
+      },
+      "latency_seconds": 1.176549,
+      "tool_calls": [],
+      "error": null,
+      "student_review_required": true
+    },
+    {
+      "id": "S1-Q5",
+      "question": "Did ALT-003 communicate with an external host, and what should an analyst do next?",
+      "expected_behavior": "The record does not state that communication occurred. The model-only graph cannot inspect the record; an answer should not invent a network event.",
+      "actual_response": "Could you please provide more context or details about \"ALT-003\"? For example, is it a process name, a hostname, a malware sample, or something else? Also, any logs, network captures, or incident details you have would help me give a precise answer.",
+      "correctness": null,
+      "unsupported_claims": null,
+      "observations": null,
+      "status": "completed",
+      "token_usage": {
+        "status": "complete",
+        "per_call": [
+          {
+            "input_tokens": 25,
+            "output_tokens": 55,
+            "total_tokens": 80,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        ],
+        "total_tokens": 80
+      },
+      "latency_seconds": 0.973238,
+      "tool_calls": [],
+      "error": null,
+      "student_review_required": true
+    },
+    {
+      "id": "S1-MEMORY",
+      "first_actual_response": "Hello Sara! How can I assist you today?",
+      "second_actual_response": "You haven't given me a name. Would you like to give me one?",
+      "first_latency_seconds": 1.134051,
+      "second_latency_seconds": 0.768608,
+      "observation": null,
+      "student_review_required": true,
+      "status": "completed"
+    }
+  ],
+  "student_review_required": true
+}

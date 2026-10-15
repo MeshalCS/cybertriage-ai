@@ -21,6 +21,7 @@ from app.graph import (
     build_graph,
     build_prebuilt_agent,
     build_stage02_graph,
+    build_stage03_classifier_graph,
     build_stage03_graph,
     build_stage04_graph,
     build_stage05_graph,
@@ -249,10 +250,11 @@ def persist(stage: int, experiment_id: str, cases: list[dict], summary: dict | N
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = RESULTS_DIR / f"stage{stage:02d}_live_{stamp}.json"
+    timestamp = utc_now()
     payload = {
         "stage": f"stage-{stage:02d}",
         "experiment_id": experiment_id,
-        "timestamp_utc": utc_now(),
+        "timestamp_utc": timestamp,
         "model_name": os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
         "summary": summary or {},
         "results": cases,
@@ -262,6 +264,23 @@ def persist(stage: int, experiment_id: str, cases: list[dict], summary: dict | N
     comparison_markdown = (summary or {}).get("comparison_markdown")
     if comparison_markdown:
         path.with_suffix(".md").write_text(comparison_markdown, encoding="utf-8")
+    manifest_path = RESULTS_DIR / f"stage{stage:02d}.json"
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["run_status"] = (
+            "COMPLETED_WITH_ERRORS"
+            if any(row.get("error") for row in cases)
+            else "COMPLETED_NEEDS_STUDENT_REVIEW"
+        )
+        manifest["timestamp_utc"] = timestamp
+        manifest["model_name"] = payload["model_name"]
+        manifest["latest_live_results_file"] = path.name
+        manifest["latest_live_summary"] = {
+            key: value
+            for key, value in (summary or {}).items()
+            if key != "comparison_markdown"
+        }
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return path
 
 
@@ -270,7 +289,50 @@ def rebuild_existing_summary(results_path: Path) -> Path:
     payload = json.loads(path.read_text(encoding="utf-8"))
     rows = payload["results"]
     stage = int(payload["stage"].split("-")[-1])
-    if stage == 3:
+    for row in rows:
+        has_run_output = (
+            "actual_response" in row
+            or "predicted_intent" in row
+            or row.get("id") == "S1-MEMORY"
+        )
+        if has_run_output:
+            successful = (
+                row.get("first_actual_response") is not None
+                and row.get("second_actual_response") is not None
+                if row.get("id") == "S1-MEMORY"
+                else row.get("error") is None
+            )
+            row["status"] = "completed" if successful else "error"
+    if stage == 1:
+        question_rows = [
+            row for row in rows if str(row.get("id", "")).startswith("S1-Q")
+        ]
+        summaries = {"stage-01": summarize_version(question_rows)}
+        memory_row = next(
+            (row for row in rows if row.get("id") == "S1-MEMORY"), None
+        )
+        if memory_row:
+            summaries["separate_run_memory"] = {
+                "runs": 2,
+                "first_latency_seconds": memory_row.get("first_latency_seconds"),
+                "second_latency_seconds": memory_row.get("second_latency_seconds"),
+                "token_usage": "unavailable; not preserved in the initial live record",
+                "observation": (
+                    "First response addressed Sara; the fresh invocation said no name "
+                    "had been given. No cross-run name recall was observed."
+                ),
+            }
+        markdown = render_comparison_table(
+            "Stage 1 Five-Question Baseline", {"stage-01": summaries["stage-01"]}
+        )
+        if memory_row:
+            markdown += (
+                "\n## Separate-Run Memory Test\n\n"
+                "The first response addressed Sara; the fresh invocation said no name "
+                "had been given. No cross-run recall was observed. Token metadata for "
+                "these two calls was not preserved in the original result record.\n"
+            )
+    elif stage == 3:
         summaries = {
             version: summarize_routing([row for row in rows if row["version"] == version])
             for version in ("original", "revised")
@@ -292,6 +354,19 @@ def rebuild_existing_summary(results_path: Path) -> Path:
     payload["summary"] = summaries
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     path.with_suffix(".md").write_text(markdown, encoding="utf-8")
+    manifest_path = RESULTS_DIR / f"stage{stage:02d}.json"
+    if path.parent == RESULTS_DIR and manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["run_status"] = (
+            "COMPLETED_WITH_ERRORS"
+            if any(row.get("status") == "error" for row in rows)
+            else "COMPLETED_NEEDS_STUDENT_REVIEW"
+        )
+        manifest["timestamp_utc"] = payload["timestamp_utc"]
+        manifest["model_name"] = payload["model_name"]
+        manifest["latest_live_results_file"] = path.name
+        manifest["latest_live_summary"] = summaries
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return path.with_suffix(".md")
 
 
@@ -311,6 +386,7 @@ def run_stage01() -> Path:
             "unsupported_claims": None,
             "error": actual["error"],
             "student_review_required": True,
+            "status": "completed" if actual["error"] is None else "error",
         })
     memory = data["separate_run_memory_test"]
     first = invoke_case(graph, 1, memory["first_request"], "stage-01")
@@ -323,8 +399,21 @@ def run_stage01() -> Path:
         "second_latency_seconds": second["latency_seconds"],
         "observation": None,
         "student_review_required": True,
+        "status": "completed" if first["error"] is None and second["error"] is None else "error",
+        "token_usage": {
+            "first": first["token_usage"],
+            "second": second["token_usage"],
+            "total_tokens": (
+                first["token_usage"]["total_tokens"] + second["token_usage"]["total_tokens"]
+                if first["token_usage"]["total_tokens"] is not None
+                and second["token_usage"]["total_tokens"] is not None
+                else None
+            ),
+        },
     })
-    return persist(1, data["experiment"], rows)
+    summary = {"stage-01": summarize_version([row for row in rows if "latency_seconds" in row])}
+    summary["comparison_markdown"] = render_comparison_table("Stage 1 Baseline", summary)
+    return persist(1, data["experiment"], rows, summary)
 
 
 def run_stage02() -> Path:
@@ -344,6 +433,7 @@ def run_stage02() -> Path:
                 "quality_score": None,
                 "error": actual["error"],
                 "student_review_required": True,
+                "status": "completed" if actual["error"] is None else "error",
             })
     summaries = {
         version: summarize_version([row for row in rows if row["version"] == version])
@@ -366,7 +456,7 @@ def run_stage03() -> Path:
         ("original", ORIGINAL_INTENT_DESCRIPTIONS),
         ("revised", REVISED_INTENT_DESCRIPTIONS),
     ):
-        graph = build_stage03_graph(descriptions=descriptions)
+        graph = build_stage03_classifier_graph(descriptions=descriptions)
         predictions = []
         for case in cases:
             actual = invoke_case(graph, 3, case["input"], version)
@@ -382,6 +472,7 @@ def run_stage03() -> Path:
                 "latency_seconds": actual["latency_seconds"],
                 "token_usage": actual["token_usage"],
                 "error": actual["error"],
+                "status": "completed" if actual["error"] is None else "error",
             })
         version_rows = [row for row in rows if row["version"] == version]
         summaries[version] = {
@@ -409,6 +500,7 @@ def run_stage04() -> Path:
             "task_success": None,
             "error": actual["error"],
             "student_review_required": True,
+            "status": "completed" if actual["error"] is None else "error",
         })
     summaries = {"stage-04": summarize_version(rows)}
     summaries["comparison_markdown"] = render_comparison_table("Stage 4 Tool Results", summaries)
@@ -438,6 +530,7 @@ def run_stage05() -> Path:
                 "task_success": None,
                 "error": actual["error"],
                 "student_review_required": True,
+                "status": "completed" if actual["error"] is None else "error",
             })
     summaries = {
         version: summarize_version([row for row in rows if row["version"] == version])

@@ -1,0 +1,1030 @@
+{
+  "stage": "stage-03",
+  "experiment_id": "intent-routing-original-vs-revised-descriptions",
+  "timestamp_utc": "2026-10-15T17:11:51.115535+00:00",
+  "model_name": "gpt-4.1-mini",
+  "summary": {
+    "original": {
+      "accuracy": 0.85,
+      "correct": 17,
+      "total": 20,
+      "confusion_matrix": {
+        "alert_explanation": {
+          "alert_explanation": 4,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "severity_analysis": {
+          "alert_explanation": 0,
+          "severity_analysis": 3,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "alert_statistics": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 5,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "investigation": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 4,
+          "general": 0,
+          "unclassified": 0
+        },
+        "general": {
+          "alert_explanation": 2,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 1,
+          "general": 1,
+          "unclassified": 0
+        }
+      },
+      "predictions": [
+        {
+          "case_id": "R01",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R02",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R03",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R04",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R05",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R06",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R07",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R08",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R09",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R10",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R11",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R12",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R13",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R14",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R15",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R16",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R17",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R18",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R19",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R20",
+          "predicted": "investigation"
+        }
+      ]
+    },
+    "revised": {
+      "accuracy": 1.0,
+      "correct": 20,
+      "total": 20,
+      "confusion_matrix": {
+        "alert_explanation": {
+          "alert_explanation": 4,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "severity_analysis": {
+          "alert_explanation": 0,
+          "severity_analysis": 3,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "alert_statistics": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 5,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "investigation": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 4,
+          "general": 0,
+          "unclassified": 0
+        },
+        "general": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 4,
+          "unclassified": 0
+        }
+      },
+      "predictions": [
+        {
+          "case_id": "R01",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R02",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R03",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R04",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R05",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R06",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R07",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R08",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R09",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R10",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R11",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R12",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R13",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R14",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R15",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R16",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R17",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R18",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R19",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R20",
+          "predicted": "investigation"
+        }
+      ]
+    },
+    "comparison_markdown": "# Stage 3 Classifier Comparison\n\n| Description set | Accuracy | Correct | Total |\n|---|---:|---:|---:|\n| original | 0.850 | 17 | 20 |\n\n### original confusion matrix\n\n| Actual \\ Predicted | alert_explanation | severity_analysis | alert_statistics | investigation | general | unclassified |\n|---|---:|---:|---:|---:|---:|---:|\n| alert_explanation | 4 | 0 | 0 | 0 | 0 | 0 |\n| severity_analysis | 0 | 3 | 0 | 0 | 0 | 0 |\n| alert_statistics | 0 | 0 | 5 | 0 | 0 | 0 |\n| investigation | 0 | 0 | 0 | 4 | 0 | 0 |\n| general | 2 | 0 | 0 | 1 | 1 | 0 |\n\n| revised | 1.000 | 20 | 20 |\n\n### revised confusion matrix\n\n| Actual \\ Predicted | alert_explanation | severity_analysis | alert_statistics | investigation | general | unclassified |\n|---|---:|---:|---:|---:|---:|---:|\n| alert_explanation | 4 | 0 | 0 | 0 | 0 | 0 |\n| severity_analysis | 0 | 3 | 0 | 0 | 0 | 0 |\n| alert_statistics | 0 | 0 | 5 | 0 | 0 | 0 |\n| investigation | 0 | 0 | 0 | 4 | 0 | 0 |\n| general | 0 | 0 | 0 | 0 | 4 | 0 |\n\n"
+  },
+  "results": [
+    {
+      "version": "original",
+      "case_id": "R01",
+      "input": "Explain alert ALT-001.",
+      "expected_intent": "alert_explanation",
+      "ambiguous": false,
+      "label_rationale": "One identified alert; asks for its meaning.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": true,
+      "latency_seconds": 2.330699,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R02",
+      "input": "What is the severity of ALT-002?",
+      "expected_intent": "severity_analysis",
+      "ambiguous": false,
+      "label_rationale": "Asks for one alert's severity, not an aggregate.",
+      "label_status": "confirmed",
+      "predicted_intent": "severity_analysis",
+      "correct": true,
+      "latency_seconds": 0.664985,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R03",
+      "input": "How many critical alerts are in the dataset?",
+      "expected_intent": "alert_statistics",
+      "ambiguous": false,
+      "label_rationale": "Requests an aggregate count.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.769741,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R04",
+      "input": "Investigate ALT-003 and recommend what an analyst should do next.",
+      "expected_intent": "investigation",
+      "ambiguous": true,
+      "label_rationale": "Includes alert explanation, but the primary outcome is a next-step investigation plan.",
+      "label_status": "confirmed",
+      "predicted_intent": "investigation",
+      "correct": true,
+      "latency_seconds": 0.800594,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R05",
+      "input": "What does suspicious PowerShell execution generally mean?",
+      "expected_intent": "general",
+      "ambiguous": false,
+      "label_rationale": "General cybersecurity concept; no local record is needed.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": false,
+      "latency_seconds": 0.651643,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R06",
+      "input": "Summarize the recorded indicators for ALT-008.",
+      "expected_intent": "alert_explanation",
+      "ambiguous": false,
+      "label_rationale": "Requests a summary of one identified record.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": true,
+      "latency_seconds": 0.694795,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R07",
+      "input": "Compare ALT-001 and ALT-006 by severity and tell me which one is higher priority.",
+      "expected_intent": "severity_analysis",
+      "ambiguous": true,
+      "label_rationale": "Mentions multiple alerts, but asks for a severity comparison and priority judgment rather than counts.",
+      "label_status": "confirmed",
+      "predicted_intent": "severity_analysis",
+      "correct": true,
+      "latency_seconds": 0.684094,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R08",
+      "input": "Count open alerts grouped by severity.",
+      "expected_intent": "alert_statistics",
+      "ambiguous": false,
+      "label_rationale": "Requests a grouped aggregate.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.612967,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R09",
+      "input": "Correlate ALT-001 and ALT-016 and outline the next investigation steps.",
+      "expected_intent": "investigation",
+      "ambiguous": true,
+      "label_rationale": "Combines explanation and action; evidence correlation and next steps are primary.",
+      "label_status": "confirmed",
+      "predicted_intent": "investigation",
+      "correct": true,
+      "latency_seconds": 0.595753,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R10",
+      "input": "What is a password spray attack, and why can it be hard to detect?",
+      "expected_intent": "general",
+      "ambiguous": false,
+      "label_rationale": "Asks a general security concept question.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": false,
+      "latency_seconds": 0.681822,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R11",
+      "input": "What does the status 'contained' mean for ALT-003?",
+      "expected_intent": "alert_explanation",
+      "ambiguous": false,
+      "label_rationale": "Asks what a field in one specified alert means.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": true,
+      "latency_seconds": 0.726261,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R12",
+      "input": "List all high and critical alerts grouped by host.",
+      "expected_intent": "alert_statistics",
+      "ambiguous": true,
+      "label_rationale": "Could involve priority, but the requested output is a filtered, grouped record list.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.654694,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R13",
+      "input": "Does ALT-012 prove that data was exfiltrated? Investigate what evidence is missing.",
+      "expected_intent": "investigation",
+      "ambiguous": true,
+      "label_rationale": "Asks for evidence assessment and follow-up, not just a severity label.",
+      "label_status": "confirmed",
+      "predicted_intent": "investigation",
+      "correct": true,
+      "latency_seconds": 0.788169,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R14",
+      "input": "Which alerts are associated with hostname SYNTH-WS-014?",
+      "expected_intent": "alert_statistics",
+      "ambiguous": false,
+      "label_rationale": "Filters the dataset by host.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.641478,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R15",
+      "input": "Define the difference between malware detection and suspicious file execution.",
+      "expected_intent": "general",
+      "ambiguous": false,
+      "label_rationale": "General terminology question without a specific alert.",
+      "label_status": "confirmed",
+      "predicted_intent": "general",
+      "correct": true,
+      "latency_seconds": 1.047156,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R16",
+      "input": "Explain the title and description of ALT-017 in plain language.",
+      "expected_intent": "alert_explanation",
+      "ambiguous": false,
+      "label_rationale": "Requests explanation of one identified alert.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": true,
+      "latency_seconds": 0.679159,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R17",
+      "input": "Is ALT-015 more severe than ALT-009, and what priority should an analyst assign?",
+      "expected_intent": "severity_analysis",
+      "ambiguous": true,
+      "label_rationale": "Compares two alert severities and asks for relative priority.",
+      "label_status": "confirmed",
+      "predicted_intent": "severity_analysis",
+      "correct": true,
+      "latency_seconds": 0.70435,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R18",
+      "input": "How many alerts are open, and which categories do they cover?",
+      "expected_intent": "alert_statistics",
+      "ambiguous": false,
+      "label_rationale": "Requests counts and grouped summary statistics.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.666909,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R19",
+      "input": "What evidence should analysts review before deciding that a login anomaly is malicious?",
+      "expected_intent": "general",
+      "ambiguous": false,
+      "label_rationale": "Asks for general investigation guidance but names no specific local alert.",
+      "label_status": "confirmed",
+      "predicted_intent": "investigation",
+      "correct": false,
+      "latency_seconds": 0.650684,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "original",
+      "case_id": "R20",
+      "input": "Investigate ALT-005, explain the privilege change, and recommend evidence to collect next.",
+      "expected_intent": "investigation",
+      "ambiguous": true,
+      "label_rationale": "Combines explanation with a follow-up evidence plan; the investigation objective is primary.",
+      "label_status": "confirmed",
+      "predicted_intent": "investigation",
+      "correct": true,
+      "latency_seconds": 0.684896,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R01",
+      "input": "Explain alert ALT-001.",
+      "expected_intent": "alert_explanation",
+      "ambiguous": false,
+      "label_rationale": "One identified alert; asks for its meaning.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": true,
+      "latency_seconds": 1.240058,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R02",
+      "input": "What is the severity of ALT-002?",
+      "expected_intent": "severity_analysis",
+      "ambiguous": false,
+      "label_rationale": "Asks for one alert's severity, not an aggregate.",
+      "label_status": "confirmed",
+      "predicted_intent": "severity_analysis",
+      "correct": true,
+      "latency_seconds": 0.755392,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R03",
+      "input": "How many critical alerts are in the dataset?",
+      "expected_intent": "alert_statistics",
+      "ambiguous": false,
+      "label_rationale": "Requests an aggregate count.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.762945,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R04",
+      "input": "Investigate ALT-003 and recommend what an analyst should do next.",
+      "expected_intent": "investigation",
+      "ambiguous": true,
+      "label_rationale": "Includes alert explanation, but the primary outcome is a next-step investigation plan.",
+      "label_status": "confirmed",
+      "predicted_intent": "investigation",
+      "correct": true,
+      "latency_seconds": 0.780588,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R05",
+      "input": "What does suspicious PowerShell execution generally mean?",
+      "expected_intent": "general",
+      "ambiguous": false,
+      "label_rationale": "General cybersecurity concept; no local record is needed.",
+      "label_status": "confirmed",
+      "predicted_intent": "general",
+      "correct": true,
+      "latency_seconds": 0.804995,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R06",
+      "input": "Summarize the recorded indicators for ALT-008.",
+      "expected_intent": "alert_explanation",
+      "ambiguous": false,
+      "label_rationale": "Requests a summary of one identified record.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": true,
+      "latency_seconds": 0.848328,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R07",
+      "input": "Compare ALT-001 and ALT-006 by severity and tell me which one is higher priority.",
+      "expected_intent": "severity_analysis",
+      "ambiguous": true,
+      "label_rationale": "Mentions multiple alerts, but asks for a severity comparison and priority judgment rather than counts.",
+      "label_status": "confirmed",
+      "predicted_intent": "severity_analysis",
+      "correct": true,
+      "latency_seconds": 0.811719,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R08",
+      "input": "Count open alerts grouped by severity.",
+      "expected_intent": "alert_statistics",
+      "ambiguous": false,
+      "label_rationale": "Requests a grouped aggregate.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.734158,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R09",
+      "input": "Correlate ALT-001 and ALT-016 and outline the next investigation steps.",
+      "expected_intent": "investigation",
+      "ambiguous": true,
+      "label_rationale": "Combines explanation and action; evidence correlation and next steps are primary.",
+      "label_status": "confirmed",
+      "predicted_intent": "investigation",
+      "correct": true,
+      "latency_seconds": 0.811629,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R10",
+      "input": "What is a password spray attack, and why can it be hard to detect?",
+      "expected_intent": "general",
+      "ambiguous": false,
+      "label_rationale": "Asks a general security concept question.",
+      "label_status": "confirmed",
+      "predicted_intent": "general",
+      "correct": true,
+      "latency_seconds": 0.776453,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R11",
+      "input": "What does the status 'contained' mean for ALT-003?",
+      "expected_intent": "alert_explanation",
+      "ambiguous": false,
+      "label_rationale": "Asks what a field in one specified alert means.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": true,
+      "latency_seconds": 0.930959,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R12",
+      "input": "List all high and critical alerts grouped by host.",
+      "expected_intent": "alert_statistics",
+      "ambiguous": true,
+      "label_rationale": "Could involve priority, but the requested output is a filtered, grouped record list.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.750961,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R13",
+      "input": "Does ALT-012 prove that data was exfiltrated? Investigate what evidence is missing.",
+      "expected_intent": "investigation",
+      "ambiguous": true,
+      "label_rationale": "Asks for evidence assessment and follow-up, not just a severity label.",
+      "label_status": "confirmed",
+      "predicted_intent": "investigation",
+      "correct": true,
+      "latency_seconds": 0.748098,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R14",
+      "input": "Which alerts are associated with hostname SYNTH-WS-014?",
+      "expected_intent": "alert_statistics",
+      "ambiguous": false,
+      "label_rationale": "Filters the dataset by host.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.703445,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R15",
+      "input": "Define the difference between malware detection and suspicious file execution.",
+      "expected_intent": "general",
+      "ambiguous": false,
+      "label_rationale": "General terminology question without a specific alert.",
+      "label_status": "confirmed",
+      "predicted_intent": "general",
+      "correct": true,
+      "latency_seconds": 0.741417,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R16",
+      "input": "Explain the title and description of ALT-017 in plain language.",
+      "expected_intent": "alert_explanation",
+      "ambiguous": false,
+      "label_rationale": "Requests explanation of one identified alert.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_explanation",
+      "correct": true,
+      "latency_seconds": 0.776018,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R17",
+      "input": "Is ALT-015 more severe than ALT-009, and what priority should an analyst assign?",
+      "expected_intent": "severity_analysis",
+      "ambiguous": true,
+      "label_rationale": "Compares two alert severities and asks for relative priority.",
+      "label_status": "confirmed",
+      "predicted_intent": "severity_analysis",
+      "correct": true,
+      "latency_seconds": 0.844509,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R18",
+      "input": "How many alerts are open, and which categories do they cover?",
+      "expected_intent": "alert_statistics",
+      "ambiguous": false,
+      "label_rationale": "Requests counts and grouped summary statistics.",
+      "label_status": "confirmed",
+      "predicted_intent": "alert_statistics",
+      "correct": true,
+      "latency_seconds": 0.816077,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R19",
+      "input": "What evidence should analysts review before deciding that a login anomaly is malicious?",
+      "expected_intent": "general",
+      "ambiguous": false,
+      "label_rationale": "Asks for general investigation guidance but names no specific local alert.",
+      "label_status": "confirmed",
+      "predicted_intent": "general",
+      "correct": true,
+      "latency_seconds": 0.803114,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "version": "revised",
+      "case_id": "R20",
+      "input": "Investigate ALT-005, explain the privilege change, and recommend evidence to collect next.",
+      "expected_intent": "investigation",
+      "ambiguous": true,
+      "label_rationale": "Combines explanation with a follow-up evidence plan; the investigation objective is primary.",
+      "label_status": "confirmed",
+      "predicted_intent": "investigation",
+      "correct": true,
+      "latency_seconds": 0.80168,
+      "token_usage": {
+        "status": "partial; structured classifier usage metadata is not exposed",
+        "per_call": [],
+        "total_tokens": null
+      },
+      "error": null,
+      "status": "completed"
+    }
+  ],
+  "student_review_required": true
+}

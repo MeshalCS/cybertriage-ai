@@ -1,13 +1,39 @@
 {
   "stage": "stage-02",
   "experiment_id": "stage01-vs-stage02-same-ten-inputs",
-  "run_status": "BLOCKED",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
   "blocker": "OPENAI_API_KEY is not configured; no live LLM request was made.",
-  "model_name": "gpt-4.1-mini (default; environment override supported)",
-  "timestamp_utc": "2026-10-14T20:52:09Z",
-  "versions": ["stage-01", "stage-02"],
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-10-15T17:10:56.588705+00:00",
+  "versions": [
+    "stage-01",
+    "stage-02"
+  ],
   "results": [],
   "token_usage": "unavailable; no live calls",
   "latency": "unavailable; no live calls",
-  "note": "This is a blocker record, not an experimental result. Use the same ten inputs in eval/stage02_questions.json for both versions; save actual per-case answers, student-reviewed quality scores, latency, token metadata, and observations when credentials are available."
+  "note": "This is a blocker record, not an experimental result. Use the same ten inputs in eval/stage02_questions.json for both versions; save actual per-case answers, student-reviewed quality scores, latency, token metadata, and observations when credentials are available.",
+  "latest_live_results_file": "stage02_live_20261015T171056Z.json",
+  "latest_live_summary": {
+    "stage-01": {
+      "cases": 10,
+      "mean_latency_seconds": 2.134754,
+      "total_tool_calls": 0,
+      "mean_tool_calls": 0.0,
+      "mean_quality_score": null,
+      "task_success_rate": null,
+      "total_tokens": 1976,
+      "unnecessary_tool_calls": 0
+    },
+    "stage-02": {
+      "cases": 10,
+      "mean_latency_seconds": 4.312119,
+      "total_tool_calls": 0,
+      "mean_tool_calls": 0.0,
+      "mean_quality_score": null,
+      "task_success_rate": null,
+      "total_tokens": 5155,
+      "unnecessary_tool_calls": 0
+    }
+  }
 }

@@ -1,16 +1,285 @@
 {
   "stage": "stage-03",
   "experiment_id": "intent-routing-original-vs-revised-descriptions",
-  "run_status": "BLOCKED",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
   "blocker": "OPENAI_API_KEY is not configured; no classifier predictions were made.",
-  "model_name": "gpt-4.1-mini (default; environment override supported)",
-  "timestamp_utc": "2026-10-14T20:54:34Z",
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-10-15T17:11:51.115535+00:00",
   "dataset": "eval/routing.jsonl",
   "case_count": 20,
   "label_review": "All labels are assistant-drafted and require student confirmation before reporting as manually annotated.",
   "comparisons": {
-    "original": {"accuracy": null, "confusion_matrix": null, "predictions": []},
-    "revised": {"accuracy": null, "confusion_matrix": null, "predictions": []}
+    "original": {
+      "accuracy": null,
+      "confusion_matrix": null,
+      "predictions": []
+    },
+    "revised": {
+      "accuracy": null,
+      "confusion_matrix": null,
+      "predictions": []
+    }
   },
-  "note": "No accuracy or confusion table is claimed. Run the original and revised classifier descriptions on the same confirmed cases after configuring credentials."
+  "note": "No accuracy or confusion table is claimed. Run the original and revised classifier descriptions on the same confirmed cases after configuring credentials.",
+  "latest_live_results_file": "stage03_live_20261015T171151Z.json",
+  "latest_live_summary": {
+    "original": {
+      "accuracy": 0.85,
+      "correct": 17,
+      "total": 20,
+      "confusion_matrix": {
+        "alert_explanation": {
+          "alert_explanation": 4,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "severity_analysis": {
+          "alert_explanation": 0,
+          "severity_analysis": 3,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "alert_statistics": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 5,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "investigation": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 4,
+          "general": 0,
+          "unclassified": 0
+        },
+        "general": {
+          "alert_explanation": 2,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 1,
+          "general": 1,
+          "unclassified": 0
+        }
+      },
+      "predictions": [
+        {
+          "case_id": "R01",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R02",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R03",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R04",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R05",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R06",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R07",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R08",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R09",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R10",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R11",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R12",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R13",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R14",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R15",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R16",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R17",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R18",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R19",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R20",
+          "predicted": "investigation"
+        }
+      ]
+    },
+    "revised": {
+      "accuracy": 1.0,
+      "correct": 20,
+      "total": 20,
+      "confusion_matrix": {
+        "alert_explanation": {
+          "alert_explanation": 4,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "severity_analysis": {
+          "alert_explanation": 0,
+          "severity_analysis": 3,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "alert_statistics": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 5,
+          "investigation": 0,
+          "general": 0,
+          "unclassified": 0
+        },
+        "investigation": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 4,
+          "general": 0,
+          "unclassified": 0
+        },
+        "general": {
+          "alert_explanation": 0,
+          "severity_analysis": 0,
+          "alert_statistics": 0,
+          "investigation": 0,
+          "general": 4,
+          "unclassified": 0
+        }
+      },
+      "predictions": [
+        {
+          "case_id": "R01",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R02",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R03",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R04",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R05",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R06",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R07",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R08",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R09",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R10",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R11",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R12",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R13",
+          "predicted": "investigation"
+        },
+        {
+          "case_id": "R14",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R15",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R16",
+          "predicted": "alert_explanation"
+        },
+        {
+          "case_id": "R17",
+          "predicted": "severity_analysis"
+        },
+        {
+          "case_id": "R18",
+          "predicted": "alert_statistics"
+        },
+        {
+          "case_id": "R19",
+          "predicted": "general"
+        },
+        {
+          "case_id": "R20",
+          "predicted": "investigation"
+        }
+      ]
+    }
+  }
 }

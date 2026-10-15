@@ -51,6 +51,7 @@ def test_stage01_runner_captures_questions_and_separate_run(monkeypatch, tmp_pat
     assert captured["stage"] == 1
     assert len(captured["rows"]) == 2
     assert captured["rows"][0]["actual_response"] == "observed: Explain ALT-001"
+    assert captured["rows"][0]["status"] == "completed"
     assert captured["rows"][1]["id"] == "S1-MEMORY"
     assert captured["rows"][0]["correctness"] is None
 
@@ -91,7 +92,11 @@ def test_stage03_runner_calculates_accuracy_and_confusion(monkeypatch, tmp_path)
             "label_status": "confirmed",
         }],
     )
-    monkeypatch.setattr(run_experiments, "build_stage03_graph", lambda descriptions=None: object())
+    monkeypatch.setattr(
+        run_experiments,
+        "build_stage03_classifier_graph",
+        lambda descriptions=None: object(),
+    )
     monkeypatch.setattr(
         run_experiments,
         "invoke_case",
