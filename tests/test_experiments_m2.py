@@ -85,3 +85,49 @@ def test_stage07_runner_checks_isolation_and_correction(monkeypatch, tmp_path):
     assert summary["final_profile_checks"]["analyst-a"]["stored_reviewed_alerts"] == ["ALT-002", "ALT-009", "ALT-011"]
     assert summary["isolation"]["analyst-b"]["other_analyst_facts_in_stored_profile"] == []
     assert summary["remember_calls"] == len(captured["payload"]["rows"]) + 1
+
+
+def test_stage08_runner_scores_versions_chunk_sizes_and_routing(monkeypatch, tmp_path, offline_rag):
+    import json as _json
+    import re as _re
+
+    from langchain_core.messages import ToolMessage
+
+    from app.nodes import AnalystProfile, IntentClassification, PolicyAwareIntentClassification
+    from scripts.experiments import stage08
+    from tests.fakes import tool_call
+
+    def structured(schema, messages):
+        if schema is AnalystProfile:
+            return AnalystProfile()
+        if schema is PolicyAwareIntentClassification:
+            return PolicyAwareIntentClassification(intent="policy")
+        return IntentClassification(intent="general")
+
+    def respond(messages, tools):
+        names = [tool.name for tool in tools] if tools else []
+        results = [m for m in messages if isinstance(m, ToolMessage)]
+        if "search_policies" in names and not results:
+            return tool_call("search_policies", {"query": messages[-1].content}, "s1")
+        if results:
+            source = _json.loads(results[0].content)[0]["source"]
+            return AIMessage(content=f"Per policy [{source}].")
+        found = _re.search(r"\[([a-z_]+\.md)\]", messages[0].content)
+        return AIMessage(content=f"Answer [{found.group(1)}]." if found else "I do not know.")
+
+    captured = {}
+    monkeypatch.setattr(stage08, "persist_live", lambda stage, eid, payload, md, inputs: captured.update(payload=payload, md=md) or tmp_path / "stage08_live_X.json")
+    monkeypatch.setattr(stage08, "append_ledger", lambda *args, **kwargs: None)
+    monkeypatch.setattr(stage08, "REVIEW_DIR", tmp_path)
+    install(monkeypatch, FakeChat(respond=respond, structured=structured))
+    stage08.run()
+    summary = captured["payload"]["summary"]
+    versions = summary["versions"]
+    assert set(versions) == {"no_rag", "workflow_rag", "agentic_rag"}
+    assert versions["no_rag"]["hit_rate_at_4"] is None and versions["workflow_rag"]["routed_to_policy"] == 15
+    assert versions["agentic_rag"]["search_policies_calls"] == 15
+    assert set(summary["chunk_sizes"]) == {"400", "800", "1600"}
+    assert summary["chunk_sizes"]["400"]["chunks_in_index"] > summary["chunk_sizes"]["1600"]["chunks_in_index"]
+    sheet = _json.loads((tmp_path / "stage08_groundedness.json").read_text())
+    assert len(sheet["items"]) == 30 and all(item["groundedness"] is None for item in sheet["items"])
+    assert summary["routing"]["policy_questions_total"] == 18

@@ -26,8 +26,31 @@
       "cached_input_tokens": 0,
       "total_tokens": 11087,
       "cost_usd": 0.005412
+    },
+    {
+      "stage": "stage-08",
+      "results_file": "stage08_live_20261109T091714Z.json",
+      "timestamp_utc": "2026-11-09T09:17:14.524507+00:00",
+      "note": "stage08-no-rag-vs-workflow-rag-vs-agentic-rag",
+      "llm_calls": 262,
+      "usage_complete": true,
+      "input_tokens": 110204,
+      "output_tokens": 8688,
+      "cached_input_tokens": 0,
+      "total_tokens": 118892,
+      "cost_usd": 0.057983
+    },
+    {
+      "stage": "stage-08",
+      "results_file": "stage08_live_20261109T091714Z.json",
+      "timestamp_utc": "2026-11-09T09:17:14.525793+00:00",
+      "note": "embeddings (approximate, counted locally)",
+      "llm_calls": 0,
+      "usage_complete": false,
+      "total_tokens": 16263,
+      "cost_usd": 0.000325
     }
   ],
-  "total_cost_usd_measured": 0.043192,
+  "total_cost_usd_measured": 0.1015,
   "entries_without_cost": 0
 }

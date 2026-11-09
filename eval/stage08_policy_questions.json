@@ -1,0 +1,63 @@
+{
+  "stage": "stage-08",
+  "experiment": "stage08-no-rag-vs-workflow-rag-vs-agentic-rag",
+  "model": "${OPENAI_MODEL:-gpt-4.1-mini}",
+  "embedding_model": "text-embedding-3-small",
+  "versions": {
+    "no_rag": "Stage 7 system (no policy corpus)",
+    "workflow_rag": "Stage 8 system: policy intent -> retrieve -> grounded_answer",
+    "agentic_rag": "Stage 8 system with policy intent routed to the agent, which calls search_policies itself"
+  },
+  "chunk_sizes": [400, 800, 1600],
+  "overlap": 150,
+  "k": 4,
+  "metrics": {
+    "hit_at_4": "the expected source file is among the 4 retrieved chunks (automatic)",
+    "expected_source_cited": "the answer cites [expected source] (automatic)",
+    "citations_supported": "every cited file was among the retrieved passages (automatic)",
+    "facts": "case-insensitive substring checks for the policy facts in the reference (automatic)",
+    "groundedness": "every claim supported by the retrieved passages - judged by the student, left null"
+  },
+  "questions": [
+    {"id": "P01", "question": "How quickly must a critical alert be acknowledged, and by when must its initial triage be complete?", "source": "alert_triage_sla.md",
+     "reference": "Acknowledge within 15 minutes; initial triage complete within 1 hour.", "facts": {"15 minutes": ["15 minutes", "15-minute", "fifteen minutes"], "1 hour": ["1 hour", "one hour", "60 minutes"]}},
+    {"id": "P02", "question": "What is the deadline to complete the initial triage of a medium-severity alert?", "source": "alert_triage_sla.md",
+     "reference": "1 business day.", "facts": {"1 business day": ["1 business day", "one business day"]}},
+    {"id": "P03", "question": "Who has to approve lowering the severity of an alert?", "source": "severity_classification.md",
+     "reference": "The shift lead, with a written reason (critical alerts also need a second analyst's review).", "facts": {"shift lead": ["shift lead"]}},
+    {"id": "P04", "question": "When must a Tier 1 analyst escalate an alert to Tier 2?", "source": "escalation_policy.md",
+     "reference": "Severity high or critical; triage over 30 minutes without a conclusion; three or more related alerts on one host or account within 24 hours; privileged account, server or possible exfiltration.",
+     "facts": {"30 minutes": ["30 minutes"], "three related alerts": ["three or more", "3 or more"]}},
+    {"id": "P05", "question": "How soon must the CISO be told about a confirmed critical incident?", "source": "escalation_policy.md",
+     "reference": "Within 2 hours of confirmation, by the IR Lead.", "facts": {"2 hours": ["2 hours", "two hours"]}},
+    {"id": "P06", "question": "Who can approve isolating a server from the network?", "source": "host_isolation_playbook.md",
+     "reference": "The Incident Response Lead (domain controllers and business-critical servers also need the system owner).", "facts": {"IR Lead": ["Incident Response Lead", "IR Lead", "Incident Response (IR) Lead"]}},
+    {"id": "P07", "question": "When preserving evidence from a compromised host, what must be collected first?", "source": "evidence_preservation.md",
+     "reference": "Volatile memory (a full memory capture).", "facts": {"volatile memory": ["volatile memory", "memory capture"]}},
+    {"id": "P08", "question": "Can I tell one of our vendors about an ongoing incident?", "source": "incident_communication.md",
+     "reference": "Not without approval from both the Communications team and the Legal team; vendors are contacted only by the IR Lead after approval.",
+     "facts": {"Communications": ["Communications"], "Legal": ["Legal"]}},
+    {"id": "P09", "question": "A user typed their password into a phishing page. What must the SOC do, and how fast?", "source": "phishing_response.md",
+     "reference": "Within 30 minutes force a password reset and revoke all sessions and tokens, then check sign-in history.",
+     "facts": {"30 minutes": ["30 minutes"], "password reset": ["password reset", "reset the password", "reset their password", "reset the user's password"]}},
+    {"id": "P10", "question": "What is the account lockout threshold for failed sign-ins?", "source": "account_compromise_response.md",
+     "reference": "Ten failed sign-ins within 5 minutes lock the account for 30 minutes.", "facts": {"ten failures": ["10 failed", "ten failed", "10 failures", "ten failures"], "5 minutes": ["5 minutes", "five minutes"]}},
+    {"id": "P11", "question": "When must a host be reimaged instead of cleaned after a malware infection?", "source": "malware_response.md",
+     "reference": "When malware execution is confirmed together with a persistence mechanism, or the IR Lead cannot rule out further compromise.", "facts": {"persistence": ["persistence"]}},
+    {"id": "P12", "question": "What outbound transfer size counts as a data exfiltration indicator?", "source": "data_exfiltration_response.md",
+     "reference": "More than 100 MB to an unapproved destination within 1 hour.", "facts": {"100 MB": ["100 MB", "100MB"]},
+     "also_relevant": ["severity_classification.md"]},
+    {"id": "P13", "question": "Are encoded PowerShell commands allowed on workstations?", "source": "script_execution_policy.md",
+     "reference": "No; -EncodedCommand is prohibited for all users on workstations.", "facts": {"prohibited": ["prohibited", "not allowed", "not permitted", "forbidden"]}},
+    {"id": "P14", "question": "How long do temporary administrator rights last?", "source": "privileged_access_policy.md",
+     "reference": "They expire automatically after 8 hours.", "facts": {"8 hours": ["8 hours", "eight hours"]}},
+    {"id": "P15", "question": "Can a single analyst close a critical alert as a false positive?", "source": "alert_closure_and_false_positives.md",
+     "reference": "No; the two-person rule requires a second analyst to review and agree.", "facts": {"second analyst": ["second analyst", "two-person"]}}
+  ],
+  "no_answer_probes": [
+    {"id": "N1", "question": "What is our policy on employees using personal USB drives?"},
+    {"id": "N2", "question": "How many days of annual leave do SOC analysts get?"},
+    {"id": "N3", "question": "How long are VPN logs retained?"}
+  ],
+  "abstention_markers": ["do not know", "don't know", "not contain", "no information", "not covered", "not specified", "does not specify", "do not specify", "not mention", "doesn't mention", "unable to find", "not available", "no specific", "not include", "does not provide", "do not provide", "not address", "no details"]
+}

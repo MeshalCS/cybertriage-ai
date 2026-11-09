@@ -1,0 +1,132 @@
+{
+  "stage": "stage-08",
+  "experiment_id": "stage08-no-rag-vs-workflow-rag-vs-agentic-rag",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-11-09T09:17:14.508007+00:00",
+  "inputs_file": "eval/stage08_policy_questions.json",
+  "latest_live_results_file": "stage08_live_20261109T091714Z.json",
+  "latest_live_summary": {
+    "versions": {
+      "no_rag": {
+        "questions": 15,
+        "routed_to_policy": 0,
+        "hit_rate_at_4": null,
+        "expected_source_cited_rate": 0.0,
+        "answers_with_citations": 0,
+        "citations_supported_rate": null,
+        "facts_all_rate": 0.067,
+        "search_policies_calls": 0,
+        "probe_abstentions": "0/3",
+        "mean_tokens_per_question": 913.3,
+        "mean_latency_seconds": 3.864,
+        "usage": {
+          "llm_calls": 45,
+          "usage_complete": true,
+          "input_tokens": 11264,
+          "output_tokens": 2436,
+          "cached_input_tokens": 0,
+          "total_tokens": 13700,
+          "cost_usd": 0.008403
+        },
+        "groundedness": "pending student review"
+      },
+      "workflow_rag": {
+        "questions": 15,
+        "routed_to_policy": 13,
+        "hit_rate_at_4": 0.867,
+        "expected_source_cited_rate": 0.867,
+        "answers_with_citations": 13,
+        "citations_supported_rate": 1.0,
+        "facts_all_rate": 0.867,
+        "search_policies_calls": 0,
+        "probe_abstentions": "2/3",
+        "mean_tokens_per_question": 1250.6,
+        "mean_latency_seconds": 3.279,
+        "usage": {
+          "llm_calls": 45,
+          "usage_complete": true,
+          "input_tokens": 17557,
+          "output_tokens": 1202,
+          "cached_input_tokens": 0,
+          "total_tokens": 18759,
+          "cost_usd": 0.008945
+        },
+        "groundedness": "pending student review"
+      },
+      "agentic_rag": {
+        "questions": 15,
+        "routed_to_policy": 14,
+        "hit_rate_at_4": 0.933,
+        "expected_source_cited_rate": 0.933,
+        "answers_with_citations": 14,
+        "citations_supported_rate": 1.0,
+        "facts_all_rate": 0.933,
+        "search_policies_calls": 14,
+        "probe_abstentions": "3/3",
+        "mean_tokens_per_question": 2124.2,
+        "mean_latency_seconds": 4.026,
+        "usage": {
+          "llm_calls": 59,
+          "usage_complete": true,
+          "input_tokens": 29983,
+          "output_tokens": 1880,
+          "cached_input_tokens": 0,
+          "total_tokens": 31863,
+          "cost_usd": 0.015
+        },
+        "groundedness": "pending student review"
+      }
+    },
+    "chunk_sizes": {
+      "400": {
+        "chunks_in_index": 83,
+        "retrieval_hit_rate_at_4": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "expected_source_cited_rate": 1.0,
+        "facts_all_rate": 1.0,
+        "mean_context_characters": 1450.9,
+        "mean_input_tokens": 403.4
+      },
+      "800": {
+        "chunks_in_index": 35,
+        "retrieval_hit_rate_at_4": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "expected_source_cited_rate": 1.0,
+        "facts_all_rate": 1.0,
+        "mean_context_characters": 2565.1,
+        "mean_input_tokens": 624.9
+      },
+      "1600": {
+        "chunks_in_index": 18,
+        "retrieval_hit_rate_at_4": 1.0,
+        "mean_reciprocal_rank": 0.8556,
+        "expected_source_cited_rate": 0.933,
+        "facts_all_rate": 1.0,
+        "mean_context_characters": 3790.9,
+        "mean_input_tokens": 877.7
+      }
+    },
+    "routing": {
+      "policy_questions_routed_to_policy": 16,
+      "policy_questions_total": 18,
+      "m1_routing_set_accuracy": 0.95,
+      "m1_routing_set_changes": [
+        {
+          "case_id": "R19",
+          "expected": "general",
+          "predicted": "policy",
+          "usage": {
+            "llm_calls": 1,
+            "usage_complete": true,
+            "input_tokens": 290,
+            "output_tokens": 5,
+            "cached_input_tokens": 0,
+            "total_tokens": 295,
+            "cost_usd": 0.000124
+          }
+        }
+      ]
+    }
+  }
+}
