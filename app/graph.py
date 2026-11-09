@@ -310,3 +310,80 @@ def build_stage07_graph(checkpointer=None, store=None, *, persist: bool = True, 
     builder.add_edge("answer_general", "remember")
     builder.add_edge("remember", END)
     return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())
+
+
+# ---------------------------------------------------------------- Stage 8: retrieval (RAG)
+from app.nodes import (
+    POLICY_AWARE_INTENT_DESCRIPTIONS,
+    RAG_AGENT_INSTRUCTIONS,
+    grounded_answer,
+    make_intent_classifier,
+    make_retrieve_node,
+)
+from app.rag import DEFAULT_CHUNK_SIZE, make_search_policies_tool, search_policies
+
+# The tutorial adds search_policies to TOOLS. A new list keeps the Stage 5-7 builders unchanged.
+RAG_TOOLS = [*TOOLS, search_policies]
+
+
+def rag_tools(chunk_size: int = DEFAULT_CHUNK_SIZE) -> list:
+    return RAG_TOOLS if chunk_size == DEFAULT_CHUNK_SIZE else [*TOOLS, make_search_policies_tool(chunk_size)]
+
+
+def build_stage08_graph(
+    checkpointer=None,
+    store=None,
+    *,
+    persist: bool = True,
+    max_messages=MAX_HISTORY_MESSAGES,
+    chunk_size: int = DEFAULT_CHUNK_SIZE,
+    policy_route: str = "workflow",
+):
+    """Stage 8: Stage 7 plus a sixth intent, ``policy``, answered from the policy corpus.
+
+    ``policy_route="workflow"`` (the tutorial wiring): policy -> retrieve -> grounded_answer.
+    ``policy_route="agent"`` (experiment variant, agentic RAG): policy -> agent, which decides
+    when to call search_policies. The agent has search_policies in both variants.
+    """
+    if policy_route not in {"workflow", "agent"}:
+        raise ValueError("policy_route must be 'workflow' or 'agent'")
+    tools = rag_tools(chunk_size)
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("classify", make_intent_classifier(POLICY_AWARE_INTENT_DESCRIPTIONS))
+    builder.add_node(
+        "agent", make_agent_node(tools, instructions=RAG_AGENT_INSTRUCTIONS, max_messages=max_messages, use_profile=True)
+    )
+    builder.add_node("tools", ToolNode(tools))
+    builder.add_node(
+        "answer_general", make_answer_node(GENERAL_INSTRUCTIONS, max_messages=max_messages, use_profile=True)
+    )
+    builder.add_node("remember", remember)
+    routes = {**{intent: "agent" for intent in DATA_INTENTS}, "general": "answer_general"}
+    if policy_route == "workflow":
+        builder.add_node("retrieve", make_retrieve_node(chunk_size))
+        builder.add_node("grounded_answer", grounded_answer)
+        builder.add_edge("retrieve", "grounded_answer")
+        builder.add_edge("grounded_answer", "remember")
+        routes["policy"] = "retrieve"
+    else:
+        routes["policy"] = "agent"
+    builder.add_edge(START, "load_profile")
+    builder.add_edge("load_profile", "classify")
+    builder.add_conditional_edges("classify", lambda state: state["intent"], routes)
+    builder.add_conditional_edges("agent", tools_condition, {"tools": "tools", "__end__": "remember"})
+    builder.add_edge("tools", "agent")
+    builder.add_edge("answer_general", "remember")
+    builder.add_edge("remember", END)
+    return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())
+
+
+def build_workflow_rag_graph(chunk_size: int = DEFAULT_CHUNK_SIZE):
+    """Minimal workflow RAG (START -> retrieve -> grounded_answer -> END) for the chunk-size experiment."""
+    builder = StateGraph(State)
+    builder.add_node("retrieve", make_retrieve_node(chunk_size))
+    builder.add_node("grounded_answer", grounded_answer)
+    builder.add_edge(START, "retrieve")
+    builder.add_edge("retrieve", "grounded_answer")
+    builder.add_edge("grounded_answer", END)
+    return builder.compile()

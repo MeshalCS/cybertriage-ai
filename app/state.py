@@ -14,6 +14,7 @@ class State(TypedDict, total=False):
     intent: str
     model_usage: Annotated[list[dict], operator.add]
     profile: dict  # Stage 7: the analyst's long-term profile, loaded from the store
+    retrieved_docs: list[dict]  # Stage 8: passages returned by the retrieval step
 
 
 @dataclass

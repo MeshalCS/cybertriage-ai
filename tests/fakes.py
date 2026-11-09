@@ -115,3 +115,39 @@ def dangling_tool_calls(messages):
         for call in message.tool_calls
         if call["id"] not in answered
     ]
+
+
+class KeywordEmbeddings:
+    """Deterministic offline embeddings for retrieval tests: hashed bag of words, L2-normalised.
+
+    Cosine similarity then measures word overlap, so a query that shares words with a policy
+    retrieves it. This tests the RAG plumbing, not semantic quality (the live experiment uses
+    OpenAI embeddings).
+    """
+
+    STOPWORDS = frozenset("a an and are as at be by can do does for from how i in is it its may must my of on or "
+                          "our the this to was what when which who with within".split())
+
+    def __init__(self, dimensions: int = 512):
+        self.dimensions = dimensions
+
+    def _vector(self, text: str) -> list[float]:
+        import hashlib
+        import math
+        import re
+
+        vector = [0.0] * self.dimensions
+        for word in re.findall(r"[a-z0-9]+", text.lower()):
+            if word in self.STOPWORDS:
+                continue
+            bucket = int(hashlib.md5(word.encode()).hexdigest(), 16) % self.dimensions
+            vector[bucket] += 1.0
+        norm = math.sqrt(sum(value * value for value in vector)) or 1.0
+        return [value / norm for value in vector]
+
+    def embed_documents(self, texts):
+        return [self._vector(text) for text in texts]
+
+    def embed_query(self, text):
+        return self._vector(text)
+

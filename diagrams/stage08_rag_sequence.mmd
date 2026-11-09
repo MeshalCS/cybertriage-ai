@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Analyst
+  participant C as classify (6 intents)
+  participant R as retrieve
+  participant V as InMemoryVectorStore
+  participant G as grounded_answer
+  participant L as LLM
+  Analyst->>C: "Who can approve isolating a server?"
+  C-->>R: intent = policy
+  R->>V: similarity_search(query, k=4)
+  V-->>R: 4 chunks with source file names
+  R->>G: state.retrieved_docs
+  G->>L: question + sources + "answer ONLY from the sources, cite [source]"
+  L-->>G: "The IR Lead ... [host_isolation_playbook.md]"
+  G-->>Analyst: grounded answer with citation
+  Note over C,R: a misrouted policy question (intent=general) never reaches retrieve

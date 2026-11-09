@@ -352,3 +352,94 @@ def remember(state: State, runtime: Runtime[Context]) -> dict:
     )
     runtime.store.put(namespace, PROFILE_KEY, normalize_profile(updated))
     return {}
+
+
+# ---------------------------------------------------------------- Stage 8: retrieval (RAG)
+from app.rag import DEFAULT_CHUNK_SIZE, DEFAULT_K, retrieve_docs
+
+PolicyAwareIntent = Literal[
+    "alert_explanation",
+    "severity_analysis",
+    "alert_statistics",
+    "investigation",
+    "policy",
+    "general",
+]
+
+
+class PolicyAwareIntentClassification(BaseModel):
+    intent: PolicyAwareIntent = Field(description="The single best intent for this request")
+
+
+# Stage 8 adds a sixth intent. The Stage 3 description sets above are unchanged.
+POLICY_AWARE_INTENT_DESCRIPTIONS = {
+    **REVISED_INTENT_DESCRIPTIONS,
+    "policy": (
+        "Answer what this SOC's own written policies, playbooks or procedures require: deadlines, "
+        "escalation, approvals, containment, evidence handling, communication or closure rules; "
+        "it does not need a specific alert record."
+    ),
+    "general": (
+        "Answer a cybersecurity concept question that needs neither a specific local alert record "
+        "nor this SOC's own policies."
+    ),
+}
+
+RAG_AGENT_INSTRUCTIONS = (
+    REACT_INSTRUCTIONS
+    + " For questions about this SOC's policies, playbooks, deadlines or approvals, call "
+    "search_policies and cite every policy claim as [file.md]. If the passages do not answer "
+    "the question, say that you do not know rather than guessing."
+)
+
+
+def make_intent_classifier(descriptions: dict[str, str], schema=PolicyAwareIntentClassification):
+    """Structured-output intent classifier for any label set (Stage 8+)."""
+    description_text = "\n".join(f"- {intent}: {description}" for intent, description in descriptions.items())
+
+    def classify(state: State) -> dict:
+        prompt = SystemMessage(
+            content=(
+                "Classify the analyst's latest request into exactly one of the "
+                "allowed intents. For mixed requests, choose the primary requested "
+                "outcome; multi-step evidence gathering or requested next actions "
+                "is investigation. Do not answer the request.\n"
+                f"Allowed intents:\n{description_text}"
+            )
+        )
+        result = get_model().with_structured_output(schema).invoke([prompt, state["messages"][-1]])
+        return {"intent": result.intent}
+
+    return classify
+
+
+def latest_request(messages: list) -> str:
+    for message in reversed(messages):
+        if isinstance(message, HumanMessage):
+            return message.content
+    return ""
+
+
+def make_retrieve_node(size: int = DEFAULT_CHUNK_SIZE, k: int = DEFAULT_K):
+    """Workflow RAG step 1: always retrieve with the latest request (tutorial ``retrieve``)."""
+
+    def retrieve(state: State) -> dict:
+        return {"retrieved_docs": retrieve_docs(latest_request(state["messages"]), k=k, size=size)}
+
+    return retrieve
+
+
+GROUNDED_ANSWER_RULES = (
+    "You answer questions about the CyberTriage Training SOC's synthetic policies. "
+    "Answer ONLY from the sources below. Cite every claim as [source]. "
+    "If the sources do not contain the answer, say you do not know."
+)
+
+
+def grounded_answer(state: State) -> dict:
+    """Workflow RAG step 2: answer only from the retrieved passages, with citations."""
+    docs = state.get("retrieved_docs") or []
+    context = "\n\n".join(f"[{doc['source']}] {doc['text']}" for doc in docs) or "(no sources were retrieved)"
+    system = SystemMessage(content=f"{GROUNDED_ANSWER_RULES}\n\n{context}")
+    history = trim_history(state["messages"], MAX_HISTORY_MESSAGES)
+    return {"messages": [get_model().invoke([system, *history])]}
