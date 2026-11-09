@@ -18,6 +18,7 @@ from langgraph.types import Overwrite
 from pydantic import BaseModel, Field
 
 from app.llm import get_model
+from app.monitor import emit
 
 MAX_PLAN_STEPS = 6
 MAX_EXECUTED_STEPS = 8
@@ -63,6 +64,7 @@ def planner(state) -> dict:
         ]
     )
     steps = [step.strip() for step in plan.steps if step and step.strip()][:MAX_PLAN_STEPS]
+    emit("plan_created", steps=len(steps or [None]))
     return {"plan": steps or [_request(state)], "past_steps": Overwrite([])}
 
 
@@ -86,6 +88,7 @@ def make_executor(react_graph, recursion_limit: int = EXECUTOR_RECURSION_LIMIT, 
             result = out["messages"][-1].content or "(no text result)"
         except GraphRecursionError:
             result, out = "Step stopped at the step budget; its result is incomplete.", {}
+        emit("step_executed", step=step[:160], budget_exhausted=result.startswith("Step stopped at the step budget"))
         update = {"past_steps": [(step, result)]}
         if collect_approvals:
             update["approvals"] = list(out.get("approvals") or [])
@@ -113,7 +116,10 @@ def replanner(state) -> dict:
     remaining = [step.strip() for step in decision.remaining_steps if step and step.strip()]
     if decision.done or not remaining or executed >= MAX_EXECUTED_STEPS:
         answer = decision.final_answer if decision.done and decision.final_answer else _fallback_answer(state, executed)
+        reason = "step_cap" if executed >= MAX_EXECUTED_STEPS and not decision.done else ("done" if decision.done else "no_remaining_steps")
+        emit("plan_finished", executed=executed, reason=reason)
         return {"plan": [], "messages": [AIMessage(content=answer)]}
+    emit("replan", executed=executed, remaining=len(remaining))
     return {"plan": remaining}
 
 

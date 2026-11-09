@@ -27,6 +27,7 @@ from app.graph import (
     build_stage09_graph,
     build_stage10_graph,
     build_stage11_graph,
+    build_stage12_graph,
     invoke_stage05,
     invoke_with_budget,
 )
@@ -49,6 +50,7 @@ MEMORY_BUILDERS = {
     9: build_stage09_graph,
     10: build_stage10_graph,
     11: build_stage11_graph,
+    12: build_stage12_graph,
 }
 # Stage 7+: a long-term store and a runtime Context(user_id) chosen at start-up.
 CONTEXT_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 7}
@@ -58,6 +60,8 @@ USER_ID_PATTERN = re.compile(r"^[A-Za-z0-9_.@-]{1,64}$")
 PLANNER_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 9}
 # Stage 11+: write actions pause for a human decision.
 APPROVAL_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 11}
+# Stage 12+: every run is traced to a JSONL log.
+TRACED_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 12}
 
 
 def parse_args(argv=None):
@@ -72,6 +76,7 @@ def parse_args(argv=None):
     parser.add_argument("--db", default="memory.db", help="Stage 6+: SQLite checkpoint file (default: memory.db)")
     parser.add_argument("--in-memory", action="store_true", help="Stage 6+: keep checkpoints in RAM only")
     parser.add_argument("--user", help="Stage 7+: analyst id (asked at start-up when omitted)")
+    parser.add_argument("--trace-log", default="eval/traces.jsonl", help="Stage 12+: JSONL trace file")
     return parser.parse_args(argv)
 
 
@@ -163,7 +168,8 @@ def make_terminal_decider(read, write):
 class MemorySession:
     """One analyst's terminal session over a checkpointed graph."""
 
-    def __init__(self, graph, thread_id=None, recursion_limit: int = 12, write=print, context=None, store=None, decide=None):
+    def __init__(self, graph, thread_id=None, recursion_limit: int = 12, write=print, context=None, store=None, decide=None,
+                 trace_log=None, version=None):
         self.graph = graph
         self.thread_id = thread_id or new_thread_id()
         self.recursion_limit = recursion_limit
@@ -171,9 +177,26 @@ class MemorySession:
         self.context = context  # Stage 7+: Context(user_id) set by the application, never by the model
         self.store = store
         self.decide = decide  # Stage 11+: payload -> {"action": "approve" | "reject" | "edit", ...}
+        self.trace_log = trace_log  # Stage 12+: every run is written to this JSONL log
+        self.version = version
 
     def _invoke(self, inputs) -> dict:
-        return invoke_with_budget(self.graph, inputs, self.config, context=self.context, recursion_limit=self.recursion_limit)
+        if not self.trace_log:
+            return invoke_with_budget(self.graph, inputs, self.config, context=self.context, recursion_limit=self.recursion_limit)
+        from app.monitor import run_traced
+
+        run = run_traced(self.graph, inputs, self.config, self.context, log=self.trace_log, version=self.version,
+                         recursion_limit=self.recursion_limit)
+        tokens = (run["tokens_in"] or 0) + (run["tokens_out"] or 0)
+        cost = f"{run['cost_usd']:.5f}" if run["cost_usd"] is not None else "n/a"
+        self.write(f"trace> {run['status']}, {run['latency_s']} s, {tokens} tokens, USD {cost}, "
+                   f"complexity={run['complexity']}, route={run['route']}, {len(run['tool_calls'])} tool calls")
+        result = dict(run["_values"])
+        if run["_interrupts"]:
+            result["__interrupt__"] = run["_interrupts"]
+        if run["status"] == "error":
+            result["error"] = run.get("error")
+        return result
 
     def _resolve_interrupts(self, result: dict) -> dict:
         """Stage 11: while the run is paused for approval, ask for a decision and resume the same thread."""
@@ -291,6 +314,8 @@ def run_memory_session(args, read=input, write=print) -> None:
             context=context,
             store=store if context else None,
             decide=make_terminal_decider(read, write) if args.stage in APPROVAL_STAGES else None,
+            trace_log=args.trace_log if args.stage in TRACED_STAGES else None,
+            version=f"stage-{args.stage:02d}",
         )
         where = "RAM only" if args.in_memory else args.db
         write(f"thread> {session.thread_id} (checkpoints: {where}; resume with --thread {session.thread_id})")

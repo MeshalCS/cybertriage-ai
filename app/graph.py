@@ -636,3 +636,14 @@ def build_stage11_graph(checkpointer=None, store=None, *, persist: bool = True):
         builder.add_edge(node, "remember")
     builder.add_edge("remember", END)
     return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())
+
+
+# ---------------------------------------------------------------- Stage 12: monitoring
+def build_stage12_graph(checkpointer=None, store=None, *, persist: bool = True):
+    """Stage 12: the Stage 11 system, observed.
+
+    Monitoring wraps the graph rather than changing its wiring: every run goes through
+    app.monitor.run_traced (JSONL trace, node timings, tokens, cost), and nodes emit custom
+    events (retrieval, approvals, plan lifecycle) that the trace records.
+    """
+    return build_stage11_graph(checkpointer, store, persist=persist)

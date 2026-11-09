@@ -424,7 +424,12 @@ def make_retrieve_node(size: int = DEFAULT_CHUNK_SIZE, k: int = DEFAULT_K):
     """Workflow RAG step 1: always retrieve with the latest request (tutorial ``retrieve``)."""
 
     def retrieve(state: State) -> dict:
-        return {"retrieved_docs": retrieve_docs(latest_request(state["messages"]), k=k, size=size)}
+        docs = retrieve_docs(latest_request(state["messages"]), k=k, size=size)
+        from app.monitor import emit  # Stage 12 custom event (no-op outside a running graph)
+
+        emit("retrieval", via="retrieve", n_docs=len(docs), sources=[doc["source"] for doc in docs],
+             top_score=docs[0]["score"] if docs else None)
+        return {"retrieved_docs": docs}
 
     return retrieve
 
@@ -580,9 +585,14 @@ def approval(state: State) -> Command:
     calls = [{"name": call["name"], "args": call["args"], "id": call["id"]} for call in last.tool_calls]
     print(f"[approval] node entered for {[call['name'] for call in calls]} "
           "(this line runs again when the graph resumes)", file=sys.stderr)
+    from app.monitor import emit  # Stage 12: emitted again on resume, which the trace shows
+
+    emit("approval_requested", tools=[call["name"] for call in calls])
     decision = interrupt({"question": "Approve these actions?", "tool_calls": calls})
     decision = decision if isinstance(decision, dict) else {"action": str(decision)}
     action = decision.get("action")
+    emit("approval_decision", action=action if action in {"approve", "edit"} else "reject",
+         tools=[call["name"] for call in calls])
     if action == "approve":
         return Command(goto="tools", update={"approvals": [{"action": "approve", "tool_calls": calls}]})
     if action == "edit":

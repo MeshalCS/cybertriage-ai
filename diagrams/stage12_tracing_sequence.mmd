@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant App as run.py / experiment
+  participant RT as run_traced (app/monitor.py)
+  participant G as Stage 12 graph
+  participant N as nodes and tools (any depth)
+  participant CB as TraceCollector (callbacks)
+  participant Log as eval/traces*.jsonl
+  participant LS as LangSmith (when LANGSMITH_TRACING=true)
+  App->>RT: inputs or Command(resume=...), config, context
+  RT->>G: stream(stream_mode=[updates, custom, values], subgraphs=True)
+  loop every step
+    N-->>RT: node update (with subgraph path)
+    N-->>RT: custom event: retrieval, approval_requested/decision, plan_created, step_executed, replan, plan_finished
+    N-->>CB: model call (tokens, latency, node), tool call, node start/end
+    G-->>LS: spans (no code change; blocked without an API key)
+  end
+  RT->>Log: one JSON line: route, complexity, nodes, node timings, tool calls, events, tokens, cost, latency, status, answer
+  App->>Log: python eval/summary.py -> error rate, p50/p95, mean cost, top tools, routes, slowest node, most expensive run

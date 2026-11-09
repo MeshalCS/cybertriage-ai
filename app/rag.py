@@ -63,7 +63,12 @@ def make_search_policies_tool(size: int = DEFAULT_CHUNK_SIZE):
         escalation, host isolation, evidence handling, phishing, account compromise, malware,
         data exfiltration, script execution, privileged access, alert closure, communication).
         Returns passages with their source file names; cite them as [file.md]."""
-        return retrieve_docs(query, size=size)
+        hits = retrieve_docs(query, size=size)
+        from app.monitor import emit  # Stage 12 custom event (no-op outside a running graph)
+
+        emit("retrieval", via="search_policies", query=query[:200], n_docs=len(hits),
+             sources=[hit["source"] for hit in hits], top_score=hits[0]["score"] if hits else None)
+        return hits
 
     return search_policies
 
