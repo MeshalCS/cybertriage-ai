@@ -42,3 +42,20 @@ Print an architecture diagram with `python run.py --stage 5 --diagram`. Print th
 9. **Is recursion limit only a safety control?** No. It bounds both repeated computation/cost and runaway graph cycles, but is not a substitute for tool validation or authorization.
 10. **What does the evaluation prove?** Twenty-nine deterministic tests verify graphs, tools, runner orchestration, and metrics. One live run per stage (`eval/results/*_live_*.json`) measured latency, tokens, routing accuracy, and tool trajectories. These are single samples on small, self-authored sets, so they show architectural differences (e.g. Stage 4 stopping after one lookup), not statistically robust accuracy.
 11. **Where does Stage 5 still fail?** M10: both loop agents passed a hostname as an `alert_id`, got a validation error, and asked the user instead of trying `get_host_alerts`. The loop can recover in principle; this model didn't, on this run.
+
+## M2 additions (Stages 6–10)
+
+Use `--in-memory` during a demo so nothing is written to `memory.db`; drop it to show persistence. Each command was run live on 2026-11-09 and behaved as described.
+
+| Step | Command | What to show | Recorded evidence |
+|---|---|---|---|
+| 6. Thread memory | `python run.py --stage 6 --in-memory`, then `My name is Sara.` → `What is my name?` → `/new` → `What is my name?` | Recall on the same thread, nothing on a new thread; `/state` and `/history` | S6: same thread 4/4 facts, new thread 0/4; 14 checkpoints after three turns |
+| 6. Restart | `python run.py --stage 6` (note the thread id), `exit`, then `python run.py --stage 6 --thread <id>` and ask again | The conversation survives a restart (SQLite) | Two-process test recalled name and alert |
+| 7. Analyst memory | `python run.py --stage 7 --in-memory --user analyst-a`: `I have already reviewed ALT-002.` → `/new` → `Which alerts have I reviewed?` → `/profile` → `/forget` | Facts follow the analyst into a new thread; `/forget` deletes them | S7: 0 cross-analyst leaks; correction stored |
+| 8. RAG | `python run.py --stage 8 --in-memory --user analyst-a --question "Who can approve isolating a server?"` | Answer cites `[host_isolation_playbook.md]` | S8: correct file cited 13/15 (workflow) vs 0/15 without RAG |
+| 9. Planning | `python run.py --stage 9 --in-memory --user analyst-a --question "Investigate ALT-001 end to end: retrieve it, find related alerts, and check our script execution policy."` | A plan executed step by step (show `notes/stage09_plan_trace.md`) | S9: planner 21/25 parts vs 19/25, at 2.2× tokens |
+| 10. Hybrid | `python run.py --stage 10 --in-memory --user analyst-a`, then one simple, one predictable and one complex request; `/state` shows `complexity` | Each request takes a different architecture | S10 table and `notes/figures/stage10_success_vs_cost.svg` |
+
+### Likely questions on M2
+
+See `notes/defence_qa_M2_M3.md` (20 questions with draft answers).

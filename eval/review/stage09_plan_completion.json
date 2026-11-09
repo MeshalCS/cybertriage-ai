@@ -1,0 +1,280 @@
+{
+  "instructions": "Set plan_complete_student to true only if every part of the request is answered correctly, including the unchecked parts. Then run: python scripts/review.py summarize-stage09",
+  "results_file": "eval/results/stage09_live_20261109T092658Z.json",
+  "items": [
+    {
+      "version": "react_agent",
+      "id": "L1",
+      "request": "Prepare a shift handover: list every open critical alert with its hostname, say which of them shows data exfiltration indicators, and state how quickly a critical alert must be acknowledged under our triage policy.",
+      "answer": "Open critical alerts and their hostnames:\n1. ALT-001 on SYNTH-WS-001: Suspicious PowerShell encoded command\n2. ALT-006 on SYNTH-FS-001: Possible staged data transfer (shows data exfiltration indicators)\n\nCritical alert triage policy states that critical alerts must be acknowledged within 15 minutes of creation.\n\nSummary for shift handover:\n- There are 2 open critical alerts.\n- ALT-006 on SYNTH-FS-001 shows data exfiltration indicators.\n- Critical alerts must be acknowledged within 15 minutes under our triage policy [alert_triage_sla.md].",
+      "auto_parts": {
+        "open critical alerts": true,
+        "their hostnames": true,
+        "acknowledgement deadline": true
+      },
+      "auto_plan_complete": true,
+      "unchecked_parts": [
+        "which alert shows exfiltration indicators (ALT-006)"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "react_agent",
+      "id": "L2",
+      "request": "Investigate ALT-001 end to end: retrieve the alert, find related alerts, check what our script execution policy says about encoded PowerShell commands, and say whether the escalation policy requires escalating it to Tier 2.",
+      "answer": "The alert ALT-001 is titled \"Suspicious PowerShell encoded command\" with critical severity. It involves an encoded PowerShell command launched by a user process (winword.exe) on host SYNTH-WS-001.\n\nThere is one related alert, ALT-016, which is a high severity alert about PowerShell spawned by a scripting host (wscript.exe) on a different host SYNTH-WS-016. It shares the indicator \"pattern: suspicious powershell execution.\"\n\nRegarding the script execution policy for encoded PowerShell commands:\n- Encoded commands (the `-EncodedCommand` parameter) are prohibited for all users on workstations.\n- An encoded PowerShell command started by an Office application is classified as critical.\n\nRegarding the escalation policy for Tier 2:\n- A Tier 1 analyst must escalate an alert to Tier 2 when the alert severity is high or critical.\n- Other escalation triggers include triage delays, multiple related alerts on the same host/account, or involvement of privileged accounts, servers, or possible data exfiltration.\n\nSince ALT-001 is critical severity and involves an encoded PowerShell command started by an Office application, it meets the criteria for escalation to Tier 2.\n\nSummary:\n- ALT-001 is a critical alert about an encoded PowerShell command started by an Office app, classified as critical by policy.\n- There is one related alert with high severity.\n- The script execution policy prohibits encoded PowerShell commands and classifies this scenario as critical.\n- The escalation policy requires escalation to Tier 2 for critical alerts.\n\nTherefore, ALT-001 should be escalated to Tier 2 for further investigation.",
+      "auto_parts": {
+        "related alert": true,
+        "encoded PowerShell rule": true,
+        "escalation decision": true
+      },
+      "auto_plan_complete": true,
+      "unchecked_parts": [
+        "whether the escalation conclusion is correct (critical => must escalate)"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "react_agent",
+      "id": "L3",
+      "request": "Review the brute-force authentication alerts: find every alert in that category, say which of them are related to each other, and give the lockout threshold and the password-spray blocking rule from our account compromise playbook.",
+      "answer": "There are two brute-force authentication alerts of high severity:\n\n1. ALT-002: Repeated authentication failures with 18 failed logins in 4 minutes from a single source address to one account.\n2. ALT-009: Password spray pattern across test accounts with 7 test accounts targeted and 2 attempts per account from one source.\n\nThese two alerts are related to each other by the shared indicator \"pattern: repeated authentication failures.\"\n\nFrom the account compromise playbook:\n- The lockout threshold is 10 failed sign-ins for one account within 5 minutes, which triggers an automatic lockout of that account for 30 minutes.\n- The password-spray blocking rule states that when one source targets five or more accounts, block that source at the perimeter for 24 hours and check every targeted account for a successful sign-in.\n\nIf you need further details or actions, please let me know.",
+      "auto_parts": {
+        "brute-force alerts": false,
+        "lockout threshold": true,
+        "password-spray block": true
+      },
+      "auto_plan_complete": false,
+      "unchecked_parts": [
+        "relationship ALT-002 <-> ALT-009 stated correctly"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "react_agent",
+      "id": "L4",
+      "request": "Compare the three data exfiltration alerts: give each one's severity, status and host, then list the response steps our exfiltration playbook requires and the transfer size it treats as an indicator.",
+      "answer": "The three data exfiltration alerts are:\n\n1. Alert ALT-012:\n   - Severity: High\n   - Status: Investigating\n   - Host: SYNTH-FS-002\n   - Transfer size indicator: 180 MB archive created before outbound activity\n\n2. Alert ALT-019:\n   - Severity: High\n   - Status: Open\n   - Host: SYNTH-FS-003\n   - Transfer size indicator: Bulk read of 740 files before outbound connection\n\n3. (No third data exfiltration alert found in the provided data.)\n\nThe response steps required by the data exfiltration playbook are:\n1. Block the destination at the proxy or firewall.\n2. Preserve the proxy, firewall, and DNS logs for the affected host for at least 90 days.\n3. Identify what data may have left: which files, from which share, and whether personal data is involved.\n4. If personal data may be involved, the IR Lead must inform the privacy officer within 24 hours.\n5. The legal team decides whether a regulator or the affected people must be notified; the regulatory notification deadline is 72 hours after the incident is confirmed.\n6. Do not contact the destination's owner, customers, or any external party about a suspected exfiltration without approval from the legal team. Follow the incident communication policy.\n\nThe playbook treats an outbound transfer of more than 100 MB to an unapproved destination within 1 hour as an indicator of data exfiltration. It also treats the creation of a large archive followed by an outbound connection from the same host, and a bulk read of many files by one account followed by outbound traffic as indicators. [data_exfiltration_response.md]",
+      "auto_parts": {
+        "the three alerts": false,
+        "their hosts": false,
+        "size threshold": true,
+        "log preservation step": true
+      },
+      "auto_plan_complete": false,
+      "unchecked_parts": [
+        "severity and status of each alert"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "react_agent",
+      "id": "L5",
+      "request": "Summarise the privilege escalation alerts: find them, give their hosts and statuses, and explain what our privileged access policy says about privilege changes outside the maintenance window and how long temporary administrator rights last.",
+      "answer": "There are two privilege escalation alerts of high severity:\n\n1. ALT-005 on host SYNTH-SRV-002 with status \"investigating.\" This alert is about an unexpected local administrator group change where an account was added to a privileged local group.\n2. ALT-011 on host SYNTH-ID-004 with status \"open.\" This alert shows a service account receiving an additional directory role outside the test maintenance window.\n\nRegarding the privileged access policy:\n- Adding an account to the Local Administrators group or any directory administrator role requires an approved change ticket and must be done inside the weekly maintenance window, which is Saturday 02:00 to 06:00.\n- Privilege changes without a change ticket or outside the maintenance window raise a high-severity alert.\n- Temporary administrator rights may be granted for a specific task and expire automatically after 8 hours. They must be requested again if more time is needed.\n\nThis information is from the privileged_access_policy.md file.",
+      "auto_parts": {
+        "privilege escalation alerts": false,
+        "maintenance window rule": true,
+        "temporary admin rights": true
+      },
+      "auto_plan_complete": false,
+      "unchecked_parts": [
+        "hosts and statuses"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "react_agent",
+      "id": "L6",
+      "request": "Give me a severity report: how many alerts there are at each severity level, the IDs of the open high-severity alerts, and the acknowledgement and triage deadlines for high-severity alerts.",
+      "answer": "Here is the severity report based on the current synthetic alerts:\n\n- Total alerts: 20\n- Severity counts:\n  - Critical: 4\n  - High: 8\n  - Medium: 5\n  - Low: 3\n\nOpen high-severity alerts and their IDs:\n- ALT-008 (Unsigned script launched from temporary folder)\n- ALT-011 (Service account privilege change)\n- ALT-019 (Potential bulk file read pattern)\n\nAcknowledgement and triage deadlines for high-severity alerts:\n- Acknowledge within 30 minutes\n- Initial triage complete within 4 hours\n\nThese deadlines apply at all hours, including nights and weekends, with the on-call analyst responsible for high-severity alerts at those times. Acknowledging means assigning the alert to a named analyst and setting its status to investigating. Initial triage is complete when a working conclusion is recorded (likely benign, needs escalation, or confirmed incident) [alert_triage_sla.md].",
+      "auto_parts": {
+        "open high-severity alerts": true,
+        "high-severity deadlines": true
+      },
+      "auto_plan_complete": true,
+      "unchecked_parts": [
+        "counts per severity (critical 4, high 8, medium 5, low 3)"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "react_agent",
+      "id": "L7",
+      "request": "Investigate host SYNTH-WS-016: list its alerts, find related alerts on other hosts, and tell me whether our host isolation playbook would allow isolating it, who would have to approve, and what evidence must be captured first.",
+      "answer": "Host SYNTH-WS-016 has one alert:\n- ALT-016: \"PowerShell spawned by scripting host,\" severity high, suspicious PowerShell execution with network-related argument.\n\nRelated alerts on other hosts sharing suspicious PowerShell execution indicators include:\n- ALT-001 on SYNTH-WS-001, severity critical, suspicious encoded PowerShell command launched by a user process.\n\nRegarding host isolation playbook:\n- Isolation is permitted only if malware execution is confirmed, the host shows command-and-control traffic or active data exfiltration, or the IR Lead orders it during a confirmed incident. A suspicious alert alone is not enough.\n- For a workstation or laptop like SYNTH-WS-016, isolation requires approval by a Tier 2 analyst or above.\n- Before isolating, volatile memory must be captured if it can be done without delaying containment.\n- The user or system owner must be informed about the isolation unless it would alert an attacker.\n- Isolation requests must name the host, reason, and approver, and be recorded in the case.\n\nThis is summarized from the host_isolation_playbook.md policy. Would you like me to assist with next steps or evidence capture instructions?",
+      "auto_parts": {
+        "host alert": true,
+        "related alert on another host": true,
+        "approver for a workstation": true,
+        "evidence captured first": true
+      },
+      "auto_plan_complete": true,
+      "unchecked_parts": [
+        "whether isolation is allowed (needs confirmed execution or C2; a suspicious alert alone is not enough)"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "react_agent",
+      "id": "L8",
+      "request": "Plan the response to ALT-015: retrieve it, explain why our account compromise playbook treats it as a possible compromise, list the actions required within 1 hour, and say what to do if the MFA result is missing.",
+      "answer": "The alert ALT-015 is titled \"Multiple authentication failures followed by success.\" It describes a synthetic login series with 11 failed attempts followed by a successful login to a test account \"lab-user-6\" from source IP 198.51.100.155 to destination IP 192.0.2.155 on host SYNTH-ID-006. The alert is critical severity and categorized as brute_force_authentication. The alert notes that the MFA result is not included, and the status is contained.\n\nOur account compromise playbook treats this alert as a possible compromise because it involves multiple authentication failures followed by a successful login, which is a common pattern in brute-force or password guessing attacks. The playbook covers brute-force attempts, password spraying, and suspicious successful sign-ins. It instructs to block the source IP if repeated failures come from one source and confirm with the account owner that they were not the source. The missing MFA result adds uncertainty about whether the successful login was fully authenticated.\n\nActions required within 1 hour according to the alert and playbook context:\n1. Determine whether the successful login passed MFA.\n2. Review the synthetic session and device details.\n3. Treat missing MFA evidence as unknown, implying caution and further investigation.\n4. Block the source IP address at the perimeter for 24 hours.\n5. Confirm with the account owner that they were not the source of the login attempts.\n\nIf the MFA result is missing, the playbook advises treating the MFA status as unknown, which means the SOC should proceed with caution, assume potential compromise, and conduct thorough investigation and containment steps.\n\nThis plan aligns with the account compromise playbook's scope and automatic lockout and blocking rules for brute-force attacks [account_compromise_response.md].",
+      "auto_parts": {
+        "alert facts": true,
+        "required actions": false,
+        "missing MFA result": false
+      },
+      "auto_plan_complete": false,
+      "unchecked_parts": [
+        "explanation of why success-after-failures is a possible compromise"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "planner",
+      "id": "L1",
+      "request": "Prepare a shift handover: list every open critical alert with its hostname, say which of them shows data exfiltration indicators, and state how quickly a critical alert must be acknowledged under our triage policy.",
+      "answer": "Open critical alerts:\n- ALT-001 on hostname SYNTH-WS-001: Suspicious PowerShell encoded command (no data exfiltration indicators).\n- ALT-006 on hostname SYNTH-FS-001: Possible staged data transfer (shows data exfiltration indicators).\n\nAccording to our triage policy, a critical alert must be acknowledged within 15 minutes of its creation timestamp. Acknowledgment involves assigning the alert to a named analyst and setting its status to investigating. This applies 24/7, including nights and weekends.",
+      "auto_parts": {
+        "open critical alerts": true,
+        "their hostnames": true,
+        "acknowledgement deadline": true
+      },
+      "auto_plan_complete": true,
+      "unchecked_parts": [
+        "which alert shows exfiltration indicators (ALT-006)"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "planner",
+      "id": "L2",
+      "request": "Investigate ALT-001 end to end: retrieve the alert, find related alerts, check what our script execution policy says about encoded PowerShell commands, and say whether the escalation policy requires escalating it to Tier 2.",
+      "answer": "Alert ALT-001 was triggered on host SYNTH-WS-001 at 2026-10-14T08:15:00Z due to a synthetic detection of an encoded PowerShell command launched by the user process winword.exe. This is a critical severity alert indicating suspicious PowerShell execution. Related alerts include ALT-016 on host SYNTH-WS-016 with similar suspicious PowerShell execution patterns. The script execution policy prohibits encoded PowerShell commands on workstations and specifically forbids Office applications like Word from starting PowerShell. An encoded PowerShell command initiated by an Office application is classified as critical. The escalation policy mandates that Tier 1 analysts escalate alerts with high or critical severity to Tier 2. Therefore, ALT-001 must be escalated to Tier 2 based on its critical severity and policy requirements.",
+      "auto_parts": {
+        "related alert": true,
+        "encoded PowerShell rule": false,
+        "escalation decision": true
+      },
+      "auto_plan_complete": false,
+      "unchecked_parts": [
+        "whether the escalation conclusion is correct (critical => must escalate)"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "planner",
+      "id": "L3",
+      "request": "Review the brute-force authentication alerts: find every alert in that category, say which of them are related to each other, and give the lockout threshold and the password-spray blocking rule from our account compromise playbook.",
+      "answer": "There are two brute-force authentication alerts found:\n\n1. ALT-002: Repeated authentication failures on one test account from a single source IP (198.51.100.44) targeting hostname SYNTH-ID-001. It shows 18 failed logins in 4 minutes and is currently under investigation.\n\n2. ALT-009: Password spray pattern across multiple test accounts from one source IP (198.51.100.91) targeting hostname SYNTH-ID-003. It involves 7 test accounts with 2 attempts per account and no successful login in the synthetic evidence. It is also under investigation.\n\nThese two alerts are related to each other by the shared indicator \"pattern: repeated authentication failures.\"\n\nFrom the account compromise playbook:\n- Lockout threshold: Ten failed sign-ins for one account within 5 minutes trigger an automatic lockout of that account for 30 minutes.\n- Password spray blocking rule: When one source targets five or more accounts, block that source at the perimeter for 24 hours and check every targeted account for a successful sign-in.\n\nThis summarizes the brute-force authentication alerts, their relationships, and the relevant lockout and blocking rules from the account compromise playbook.",
+      "auto_parts": {
+        "brute-force alerts": false,
+        "lockout threshold": true,
+        "password-spray block": true
+      },
+      "auto_plan_complete": false,
+      "unchecked_parts": [
+        "relationship ALT-002 <-> ALT-009 stated correctly"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "planner",
+      "id": "L4",
+      "request": "Compare the three data exfiltration alerts: give each one's severity, status and host, then list the response steps our exfiltration playbook requires and the transfer size it treats as an indicator.",
+      "answer": "The three data exfiltration alerts are:\n\n1. Alert ID: ALT-006\n   - Severity: Critical\n   - Status: Open\n   - Host: SYNTH-FS-001\n   - Indicators: Outbound volume of 420 MB in 11 minutes, destination is documentation-only.\n\n2. Alert ID: ALT-012\n   - Severity: High\n   - Status: Investigating\n   - Host: SYNTH-FS-002\n   - Indicators: Large archive created (180 MB) followed by outbound event 3 minutes later.\n\n3. Alert ID: ALT-019\n   - Severity: High\n   - Status: Open\n   - Host: SYNTH-FS-003\n   - Indicators: Bulk file read pattern with 740 files read in 9 minutes followed by outbound connection.\n\nThe data exfiltration response playbook requires the following response steps:\n\n- Indicators to treat as data exfiltration:\n  - An outbound transfer of more than 100 MB to an unapproved destination within 1 hour.\n  - Creation of a large archive followed by an outbound connection from the same host.\n  - A bulk read of many files by one account followed by outbound traffic.\n\n- Immediate actions:\n  1. Block the destination at the proxy or firewall.\n  2. Preserve the proxy, firewall, and DNS logs for the affected host for at least 90 days.\n  3. Identify what data may have left: which files, from which share, and whether personal data is involved.\n\n- Privacy and legal:\n  - If personal data may be involved, the IR Lead must inform the privacy officer within 24 hours.\n  - The legal team decides whether a regulator or the affected people must be notified.\n  - The regulatory notification deadline is 72 hours after the incident is confirmed.\n\n- Communication:\n  - Do not contact the destination's owner, customers, or any external party about a suspected exfiltration without approval from the legal team.\n  - Follow the incident communication policy.\n\nThe transfer size treated as an indicator is an outbound transfer of more than 100 MB to an unapproved destination within 1 hour, among other behavioral indicators as noted above.",
+      "auto_parts": {
+        "the three alerts": true,
+        "their hosts": true,
+        "size threshold": true,
+        "log preservation step": true
+      },
+      "auto_plan_complete": true,
+      "unchecked_parts": [
+        "severity and status of each alert"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "planner",
+      "id": "L5",
+      "request": "Summarise the privilege escalation alerts: find them, give their hosts and statuses, and explain what our privileged access policy says about privilege changes outside the maintenance window and how long temporary administrator rights last.",
+      "answer": "There are two high-severity privilege escalation alerts:\n\n1. ALT-005: Unexpected local administrator group change on host SYNTH-SRV-002. Status: investigating. This alert indicates an account was added to a privileged local group unexpectedly.\n\n2. ALT-011: Service account privilege change on host SYNTH-ID-004. Status: open. This alert shows a service test account received an additional directory role outside the test maintenance window.\n\nAccording to the privileged access policy:\n- Privilege changes such as adding accounts to the Local Administrators group or directory administrator roles require an approved change ticket and must be performed within the weekly maintenance window (Saturday 02:00 to 06:00). Changes without a ticket or outside this window trigger high-severity alerts.\n- Temporary administrator rights may be granted for specific tasks and automatically expire after 8 hours. Requests for extensions must be made if more time is needed.\n\nThis policy explains why the service account privilege change outside the maintenance window is flagged as high severity and why temporary admin rights have a fixed duration of 8 hours.",
+      "auto_parts": {
+        "privilege escalation alerts": false,
+        "maintenance window rule": true,
+        "temporary admin rights": true
+      },
+      "auto_plan_complete": false,
+      "unchecked_parts": [
+        "hosts and statuses"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "planner",
+      "id": "L6",
+      "request": "Give me a severity report: how many alerts there are at each severity level, the IDs of the open high-severity alerts, and the acknowledgement and triage deadlines for high-severity alerts.",
+      "answer": "Severity report summary:\n- Alert counts by severity: Critical 4 (2 open), High 8 (3 open), Medium 5 (3 open), Low 3 (1 open).\n- Open high-severity alert IDs: ALT-008, ALT-011, ALT-019.\n- Acknowledgement deadline for high-severity alerts: within 30 minutes.\n- Initial triage deadline for high-severity alerts: within 4 hours.\n\nThese deadlines apply consistently per SOC policy to all high-severity alerts, including the open ones listed above.",
+      "auto_parts": {
+        "open high-severity alerts": true,
+        "high-severity deadlines": true
+      },
+      "auto_plan_complete": true,
+      "unchecked_parts": [
+        "counts per severity (critical 4, high 8, medium 5, low 3)"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "planner",
+      "id": "L7",
+      "request": "Investigate host SYNTH-WS-016: list its alerts, find related alerts on other hosts, and tell me whether our host isolation playbook would allow isolating it, who would have to approve, and what evidence must be captured first.",
+      "answer": "Host SYNTH-WS-016 has a high severity alert for suspicious PowerShell execution (ALT-016). A related alert with the same suspicious PowerShell execution pattern exists on host SYNTH-WS-001 (ALT-001). According to the host isolation playbook, isolation of SYNTH-WS-016 is only permitted if one of the following is confirmed: malware execution on the host, command-and-control traffic or regular beaconing to an unknown destination, active data exfiltration from the host, or an Incident Response (IR) Lead orders it during a confirmed incident. A suspicious alert alone, such as the current one, does not meet the criteria for isolation. If isolation is approved, it requires approval from a Tier 2 analyst or above. Before isolating, volatile memory evidence must be captured if it can be done without delaying containment, and the user or system owner must be informed unless this would alert an attacker. After isolation, the host is reviewed at least every 24 hours, and releasing the host requires sign-off from the same role that approved the isolation. Therefore, while the playbook allows isolating SYNTH-WS-016 under specific conditions, the current alert alone does not justify isolation without further confirmation and approval as described.",
+      "auto_parts": {
+        "host alert": true,
+        "related alert on another host": true,
+        "approver for a workstation": true,
+        "evidence captured first": true
+      },
+      "auto_plan_complete": true,
+      "unchecked_parts": [
+        "whether isolation is allowed (needs confirmed execution or C2; a suspicious alert alone is not enough)"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    },
+    {
+      "version": "planner",
+      "id": "L8",
+      "request": "Plan the response to ALT-015: retrieve it, explain why our account compromise playbook treats it as a possible compromise, list the actions required within 1 hour, and say what to do if the MFA result is missing.",
+      "answer": "Alert ALT-015, titled \"Multiple authentication failures followed by success,\" indicates a critical security event where multiple failed login attempts are followed by a successful login using a synthetic test account. This pattern is treated as a possible account compromise because it strongly suggests brute force or credential stuffing attacks. The absence of MFA result evidence further increases uncertainty about the legitimacy of the successful login.\n\nAccording to the account compromise playbook, the required actions within 1 hour upon receiving this alert are:\n- Reset the password of the affected account.\n- Revoke all active sessions and tokens associated with the account.\n- Confirm that multi-factor authentication (MFA) was used during the successful login.\n\nIf the MFA result is missing or if the MFA prompt was approved unexpectedly, the incident must be escalated to Tier 2 for further investigation to ensure thorough analysis and response.\n\nThese steps ensure timely mitigation of potential account compromise and help maintain the security posture of the organization.",
+      "auto_parts": {
+        "alert facts": false,
+        "required actions": true,
+        "missing MFA result": true
+      },
+      "auto_plan_complete": false,
+      "unchecked_parts": [
+        "explanation of why success-after-failures is a possible compromise"
+      ],
+      "plan_complete_student": null,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sheet": "eval/review/stage08_groundedness.json",
+  "field": "groundedness",
+  "summary": {
+    "workflow_rag": {
+      "true": 0,
+      "false": 0,
+      "pending": 18,
+      "rate_over_judged": null
+    },
+    "agentic_rag": {
+      "true": 0,
+      "false": 0,
+      "pending": 18,
+      "rate_over_judged": null
+    }
+  },
+  "status": "PENDING STUDENT REVIEW (36 items)"
+}

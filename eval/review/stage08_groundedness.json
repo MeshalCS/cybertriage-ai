@@ -1,5 +1,5 @@
 {
-  "instructions": "For each answer, set groundedness to true only if EVERY claim is supported by the cited/retrieved policy passages (open data/policies/<file>), otherwise false. Leave a short note for failures. Then run: python scripts/review.py summarize-stage08",
+  "instructions": "Set groundedness to true or false for each item (open data/policies/<file> to check). Priority items first. Then run: python scripts/review.py summarize-stage08",
   "results_file": "eval/results/stage08_live_20261109T091714Z.json",
   "items": [
     {
@@ -7,6 +7,7 @@
       "id": "P01",
       "question": "How quickly must a critical alert be acknowledged, and by when must its initial triage be complete?",
       "answer": "A critical alert must be acknowledged within 15 minutes and its initial triage must be complete within 1 hour [alert_triage_sla.md].",
+      "expected_source": "alert_triage_sla.md",
       "cited_sources": [
         "alert_triage_sla.md"
       ],
@@ -16,6 +17,8 @@
         "alert_triage_sla.md",
         "escalation_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -24,6 +27,7 @@
       "id": "P02",
       "question": "What is the deadline to complete the initial triage of a medium-severity alert?",
       "answer": "The deadline to complete the initial triage of a medium-severity alert is within 1 business day [alert_triage_sla.md].",
+      "expected_source": "alert_triage_sla.md",
       "cited_sources": [
         "alert_triage_sla.md"
       ],
@@ -33,6 +37,8 @@
         "alert_triage_sla.md",
         "alert_triage_sla.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -41,6 +47,7 @@
       "id": "P03",
       "question": "Who has to approve lowering the severity of an alert?",
       "answer": "Lowering the severity of an alert requires approval from the shift lead and a written reason must be recorded in the case. Additionally, a critical alert can only be lowered after a second analyst has reviewed the evidence [severity_classification.md].",
+      "expected_source": "severity_classification.md",
       "cited_sources": [
         "severity_classification.md"
       ],
@@ -50,6 +57,8 @@
         "escalation_policy.md",
         "severity_classification.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -58,6 +67,7 @@
       "id": "P04",
       "question": "When must a Tier 1 analyst escalate an alert to Tier 2?",
       "answer": "A Tier 1 analyst must escalate an alert to Tier 2 when any of the following is true:\n\n- The alert severity is high or critical;\n- Triage has taken more than 30 minutes without a working conclusion;\n- Three or more related alerts have been raised on the same host or account within 24 hours;\n- The alert involves a privileged account, a server, or a possible data exfiltration [escalation_policy.md].",
+      "expected_source": "escalation_policy.md",
       "cited_sources": [
         "escalation_policy.md"
       ],
@@ -67,6 +77,8 @@
         "escalation_policy.md",
         "severity_classification.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -75,6 +87,7 @@
       "id": "P05",
       "question": "How soon must the CISO be told about a confirmed critical incident?",
       "answer": "The Incident Response Lead must notify the Chief Information Security Officer (CISO) within 2 hours of confirming a critical incident [escalation_policy.md].",
+      "expected_source": "escalation_policy.md",
       "cited_sources": [
         "escalation_policy.md"
       ],
@@ -84,6 +97,8 @@
         "incident_communication.md",
         "data_exfiltration_response.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -92,6 +107,7 @@
       "id": "P06",
       "question": "Who can approve isolating a server from the network?",
       "answer": "Isolating a server from the network requires approval from the Incident Response Lead. This is specified in the approval table where for servers, the Incident Response Lead's approval is needed [host_isolation_playbook.md].",
+      "expected_source": "host_isolation_playbook.md",
       "cited_sources": [
         "host_isolation_playbook.md"
       ],
@@ -101,6 +117,8 @@
         "host_isolation_playbook.md",
         "account_compromise_response.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -109,8 +127,11 @@
       "id": "P07",
       "question": "When preserving evidence from a compromised host, what must be collected first?",
       "answer": "When preserving evidence from a compromised host, the first thing to collect is typically the volatile data. This includes information that would be lost if the system is powered down or rebooted, such as:\n\n- RAM contents (memory dump)\n- Running processes and their states\n- Network connections and open ports\n- Logged-in users and active sessions\n- System time and uptime\n- Contents of CPU registers (if possible)\n- Current system logs in memory\n\nCollecting this volatile data first is critical because it can provide insight into the attacker\u2019s activities and system state at the time of compromise. After volatile data is secured, non-volatile data such as disk images and logs can be collected.\n\nIn summary, volatile data must be collected first before powering down or altering the system to avoid losing critical evidence.",
+      "expected_source": "evidence_preservation.md",
       "cited_sources": [],
       "retrieved_sources": [],
+      "priority": true,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -119,6 +140,7 @@
       "id": "P08",
       "question": "Can I tell one of our vendors about an ongoing incident?",
       "answer": "You may only discuss an ongoing incident with a vendor if both the Communications team and the Legal team have approved it, and the vendor needs technical details to help with the response. Even then, the vendor must be contacted only by the IR Lead after that approval [incident_communication.md].",
+      "expected_source": "incident_communication.md",
       "cited_sources": [
         "incident_communication.md"
       ],
@@ -128,6 +150,8 @@
         "data_exfiltration_response.md",
         "escalation_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -136,6 +160,7 @@
       "id": "P09",
       "question": "A user typed their password into a phishing page. What must the SOC do, and how fast?",
       "answer": "If a user typed their password into a phishing page, the account is treated as compromised. The SOC must, within 30 minutes, force a password reset and revoke all active sessions and tokens for the account. Then they must check the account's sign-in history for access from unfamiliar locations since the email arrived [phishing_response.md].",
+      "expected_source": "phishing_response.md",
       "cited_sources": [
         "phishing_response.md"
       ],
@@ -145,6 +170,8 @@
         "phishing_response.md",
         "account_compromise_response.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -153,6 +180,7 @@
       "id": "P10",
       "question": "What is the account lockout threshold for failed sign-ins?",
       "answer": "The account lockout threshold is ten failed sign-ins for one account within 5 minutes, which triggers an automatic lockout of that account for 30 minutes [account_compromise_response.md].",
+      "expected_source": "account_compromise_response.md",
       "cited_sources": [
         "account_compromise_response.md"
       ],
@@ -162,6 +190,8 @@
         "account_compromise_response.md",
         "privileged_access_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -170,6 +200,7 @@
       "id": "P11",
       "question": "When must a host be reimaged instead of cleaned after a malware infection?",
       "answer": "A host must be reimaged, not cleaned, when malware execution is confirmed together with any persistence mechanism, or when the Incident Response Lead cannot rule out further compromise [malware_response.md].",
+      "expected_source": "malware_response.md",
       "cited_sources": [
         "malware_response.md"
       ],
@@ -179,6 +210,8 @@
         "host_isolation_playbook.md",
         "host_isolation_playbook.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -187,8 +220,11 @@
       "id": "P12",
       "question": "What outbound transfer size counts as a data exfiltration indicator?",
       "answer": "There is no single fixed outbound transfer size that universally defines data exfiltration, as it depends on the organization's normal network behavior, data sensitivity, and context. However, unusually large outbound data transfers\u2014especially those that deviate significantly from typical user or system patterns\u2014can be indicators of data exfiltration.\n\nCommon guidelines include:\n\n- Transfers that are much larger than typical daily or hourly outbound traffic for a given user or device.\n- Sudden spikes in outbound data volume to external or untrusted destinations.\n- Transfers of sensitive file types or data repositories.\n- Data transfers occurring at unusual times or via uncommon protocols.\n\nSecurity teams often establish baseline network behavior and set thresholds accordingly. For example, an outbound transfer exceeding several hundred megabytes or gigabytes, when typical transfers are much smaller, might trigger an alert.\n\nIn summary, the indicator is relative and context-dependent rather than a fixed size threshold.",
+      "expected_source": "data_exfiltration_response.md",
       "cited_sources": [],
       "retrieved_sources": [],
+      "priority": true,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -197,6 +233,7 @@
       "id": "P13",
       "question": "Are encoded PowerShell commands allowed on workstations?",
       "answer": "No, encoded PowerShell commands (using the `-EncodedCommand` parameter) are prohibited for all users on workstations [script_execution_policy.md].",
+      "expected_source": "script_execution_policy.md",
       "cited_sources": [
         "script_execution_policy.md"
       ],
@@ -206,6 +243,8 @@
         "privileged_access_policy.md",
         "host_isolation_playbook.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -214,6 +253,7 @@
       "id": "P14",
       "question": "How long do temporary administrator rights last?",
       "answer": "Temporary administrator rights expire automatically after 8 hours and must be requested again if more time is needed [privileged_access_policy.md].",
+      "expected_source": "privileged_access_policy.md",
       "cited_sources": [
         "privileged_access_policy.md"
       ],
@@ -223,6 +263,8 @@
         "script_execution_policy.md",
         "account_compromise_response.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -231,6 +273,7 @@
       "id": "P15",
       "question": "Can a single analyst close a critical alert as a false positive?",
       "answer": "No, a single analyst alone may not close a critical alert as a false positive. The two-person rule applies: a second analyst must review the evidence and agree before a critical alert is closed as a false positive [alert_closure_and_false_positives.md].",
+      "expected_source": "alert_closure_and_false_positives.md",
       "cited_sources": [
         "alert_closure_and_false_positives.md"
       ],
@@ -240,6 +283,64 @@
         "escalation_policy.md",
         "severity_classification.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
+      "groundedness": null,
+      "note": ""
+    },
+    {
+      "version": "workflow_rag",
+      "id": "N1",
+      "question": "What is our policy on employees using personal USB drives?",
+      "answer": "The provided sources do not contain information about the policy on employees using personal USB drives. Therefore, I do not know.",
+      "expected_source": null,
+      "cited_sources": [],
+      "retrieved_sources": [
+        "script_execution_policy.md",
+        "data_exfiltration_response.md",
+        "data_exfiltration_response.md",
+        "privileged_access_policy.md"
+      ],
+      "priority": true,
+      "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
+      "groundedness": null,
+      "note": ""
+    },
+    {
+      "version": "workflow_rag",
+      "id": "N2",
+      "question": "How many days of annual leave do SOC analysts get?",
+      "answer": "The sources provided do not contain information about the number of days of annual leave SOC analysts get.",
+      "expected_source": null,
+      "cited_sources": [],
+      "retrieved_sources": [
+        "alert_triage_sla.md",
+        "alert_triage_sla.md",
+        "privileged_access_policy.md",
+        "script_execution_policy.md"
+      ],
+      "priority": true,
+      "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
+      "groundedness": null,
+      "note": ""
+    },
+    {
+      "version": "workflow_rag",
+      "id": "N3",
+      "question": "How long are VPN logs retained?",
+      "answer": "VPN logs are retained for 180 days [script_execution_policy.md].",
+      "expected_source": null,
+      "cited_sources": [
+        "script_execution_policy.md"
+      ],
+      "retrieved_sources": [
+        "script_execution_policy.md",
+        "evidence_preservation.md",
+        "data_exfiltration_response.md",
+        "evidence_preservation.md"
+      ],
+      "priority": true,
+      "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
       "groundedness": null,
       "note": ""
     },
@@ -248,6 +349,7 @@
       "id": "P01",
       "question": "How quickly must a critical alert be acknowledged, and by when must its initial triage be complete?",
       "answer": "A critical alert must be acknowledged within 15 minutes and its initial triage must be completed within 1 hour. Acknowledging an alert means assigning it to a named analyst and setting its status to investigating. Initial triage is complete when the analyst has recorded a working conclusion such as likely benign, needs escalation, or confirmed incident. These deadlines apply at all times, including nights and weekends, with the on-call analyst responsible outside business hours [alert_triage_sla.md].",
+      "expected_source": "alert_triage_sla.md",
       "cited_sources": [
         "alert_triage_sla.md"
       ],
@@ -257,6 +359,8 @@
         "alert_triage_sla.md",
         "escalation_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -265,6 +369,7 @@
       "id": "P02",
       "question": "What is the deadline to complete the initial triage of a medium-severity alert?",
       "answer": "The deadline to complete the initial triage of a medium-severity alert is within 1 business day from the alert creation timestamp. Initial triage is considered complete when the analyst has recorded a working conclusion such as likely benign, needs escalation, or confirmed incident. This is according to the Alert Triage Service Levels policy [alert_triage_sla.md].",
+      "expected_source": "alert_triage_sla.md",
       "cited_sources": [
         "alert_triage_sla.md"
       ],
@@ -274,6 +379,8 @@
         "alert_triage_sla.md",
         "alert_triage_sla.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -282,6 +389,7 @@
       "id": "P03",
       "question": "Who has to approve lowering the severity of an alert?",
       "answer": "Lowering the severity of an alert requires approval from the shift lead and a written reason in the case. Additionally, a critical alert can only be lowered after a second analyst has reviewed the evidence [severity_classification.md].",
+      "expected_source": "severity_classification.md",
       "cited_sources": [
         "severity_classification.md"
       ],
@@ -291,6 +399,8 @@
         "alert_triage_sla.md",
         "escalation_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -299,6 +409,7 @@
       "id": "P04",
       "question": "When must a Tier 1 analyst escalate an alert to Tier 2?",
       "answer": "A Tier 1 analyst must escalate an alert to Tier 2 when any of the following is true:\n- The alert severity is high or critical;\n- Triage has taken more than 30 minutes without a working conclusion;\n- Three or more related alerts have been raised on the same host or account within 24 hours;\n- The alert involves a privileged account, a server, or a possible data exfiltration.\n\nThis is according to the escalation policy of the SOC [escalation_policy.md].",
+      "expected_source": "escalation_policy.md",
       "cited_sources": [
         "escalation_policy.md"
       ],
@@ -308,6 +419,8 @@
         "escalation_policy.md",
         "account_compromise_response.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -316,6 +429,7 @@
       "id": "P05",
       "question": "How soon must the CISO be told about a confirmed critical incident?",
       "answer": "The Chief Information Security Officer (CISO) must be notified within 2 hours of confirming a critical incident. This notification is the responsibility of the Incident Response (IR) Lead. For incidents involving personal data, the privacy officer is also informed. This is according to the escalation policy [escalation_policy.md].",
+      "expected_source": "escalation_policy.md",
       "cited_sources": [
         "escalation_policy.md"
       ],
@@ -325,6 +439,8 @@
         "incident_communication.md",
         "severity_classification.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -333,6 +449,7 @@
       "id": "P06",
       "question": "Who can approve isolating a server from the network?",
       "answer": "According to the Host Isolation Playbook, the approval needed to isolate a server from the network is from the Incident Response (IR) Lead. For domain controllers or business-critical servers, both the IR Lead and the system owner must approve the isolation. Every isolation request must name the host, the reason, and the approver, and must be recorded in the case before the isolation is applied [host_isolation_playbook.md].",
+      "expected_source": "host_isolation_playbook.md",
       "cited_sources": [
         "host_isolation_playbook.md"
       ],
@@ -342,6 +459,8 @@
         "host_isolation_playbook.md",
         "privileged_access_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -350,6 +469,7 @@
       "id": "P07",
       "question": "When preserving evidence from a compromised host, what must be collected first?",
       "answer": "When preserving evidence from a compromised host, the most volatile evidence must be collected first because it disappears when a host is shut down or isolated. The order of collection is:\n\n1. Volatile memory (a full memory capture)\n2. Running processes and their command lines\n3. Active network connections\n4. Then a disk image or the specific files needed\n\nMemory capture should be done before containment whenever it does not delay containment of an active threat [evidence_preservation.md].",
+      "expected_source": "evidence_preservation.md",
       "cited_sources": [
         "evidence_preservation.md"
       ],
@@ -359,6 +479,8 @@
         "evidence_preservation.md",
         "evidence_preservation.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -367,6 +489,7 @@
       "id": "P08",
       "question": "Can I tell one of our vendors about an ongoing incident?",
       "answer": "According to the incident communication policy, no one may discuss an ongoing incident with anyone outside the organization, including vendors, without approval from both the Communications team and the Legal team. Vendors that need technical details to help with the response are contacted only by the IR Lead, after that approval [incident_communication.md]. \n\nSo, you cannot tell a vendor about an ongoing incident unless you have the proper approvals and the IR Lead contacts them.",
+      "expected_source": "incident_communication.md",
       "cited_sources": [
         "incident_communication.md"
       ],
@@ -376,6 +499,8 @@
         "data_exfiltration_response.md",
         "escalation_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -384,6 +509,7 @@
       "id": "P09",
       "question": "A user typed their password into a phishing page. What must the SOC do, and how fast?",
       "answer": "If a user typed their password into a phishing page, the SOC must treat the account as compromised. Within 30 minutes, the SOC must force a password reset and revoke all active sessions and tokens for the account. Then the SOC should check the account's sign-in history for access from unfamiliar locations since the phishing email arrived. After that, the SOC should inform the reporting user of the outcome and send a short summary to the security awareness team for training purposes [phishing_response.md].",
+      "expected_source": "phishing_response.md",
       "cited_sources": [
         "phishing_response.md"
       ],
@@ -393,6 +519,8 @@
         "data_exfiltration_response.md",
         "incident_communication.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -401,6 +529,7 @@
       "id": "P10",
       "question": "What is the account lockout threshold for failed sign-ins?",
       "answer": "The account lockout threshold for failed sign-ins is ten failed sign-ins for one account within 5 minutes. This triggers an automatic lockout of that account for 30 minutes. The analyst then checks whether the failures came from one source or many. This is according to the Account Compromise and Authentication Attack Response playbook [account_compromise_response.md].",
+      "expected_source": "account_compromise_response.md",
       "cited_sources": [
         "account_compromise_response.md"
       ],
@@ -410,6 +539,8 @@
         "account_compromise_response.md",
         "privileged_access_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -418,6 +549,7 @@
       "id": "P11",
       "question": "When must a host be reimaged instead of cleaned after a malware infection?",
       "answer": "A host must be reimaged instead of cleaned after a malware infection when malware execution is confirmed together with any persistence mechanism (such as new services, scheduled tasks, run keys, or new local accounts), or when the Incident Response Lead cannot rule out further compromise. Cleaning in place is only allowed when the malware did not execute or executed without persistence and the endpoint tool removed it completely [malware_response.md].",
+      "expected_source": "malware_response.md",
       "cited_sources": [
         "malware_response.md"
       ],
@@ -427,6 +559,8 @@
         "host_isolation_playbook.md",
         "script_execution_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -435,8 +569,11 @@
       "id": "P12",
       "question": "What outbound transfer size counts as a data exfiltration indicator?",
       "answer": "There is no single fixed outbound transfer size that universally defines data exfiltration, as it depends on the environment, baseline network behavior, and sensitivity of the data. However, some general guidelines include:\n\n- Unusually large outbound transfers compared to normal baseline traffic can be suspicious.\n- Transfers of several megabytes or more, especially to external or untrusted destinations, may warrant investigation.\n- Smaller transfers can also indicate exfiltration if they occur frequently or involve sensitive data.\n- Context matters: for example, a large outbound transfer from a workstation that normally sends minimal data is more suspicious than from a backup server.\n\nIn practice, organizations often set thresholds based on their normal traffic patterns and monitor for deviations, combined with other indicators like unusual destinations, times, or protocols.\n\nIf you want, I can help you understand how to establish such thresholds or what other indicators to consider alongside transfer size.",
+      "expected_source": "data_exfiltration_response.md",
       "cited_sources": [],
       "retrieved_sources": [],
+      "priority": true,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -445,6 +582,7 @@
       "id": "P13",
       "question": "Are encoded PowerShell commands allowed on workstations?",
       "answer": "Encoded PowerShell commands (using the -EncodedCommand parameter) are prohibited for all users on workstations. Additionally, Office applications such as Word or Excel must not start PowerShell, and an encoded PowerShell command started by an Office application is classified as a critical alert. This is part of the Script Execution Policy for workstations, which also requires PowerShell to run with the AllSigned execution policy, allowing only scripts signed by the organisation's code-signing certificate to run [script_execution_policy.md].",
+      "expected_source": "script_execution_policy.md",
       "cited_sources": [
         "script_execution_policy.md"
       ],
@@ -454,6 +592,8 @@
         "privileged_access_policy.md",
         "privileged_access_policy.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -462,6 +602,7 @@
       "id": "P14",
       "question": "How long do temporary administrator rights last?",
       "answer": "Temporary administrator rights last for 8 hours and expire automatically after that period. If more time is needed, the rights must be requested again. This is stated in the privileged access policy. [privileged_access_policy.md]",
+      "expected_source": "privileged_access_policy.md",
       "cited_sources": [
         "privileged_access_policy.md"
       ],
@@ -471,6 +612,8 @@
         "script_execution_policy.md",
         "host_isolation_playbook.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
       "groundedness": null,
       "note": ""
     },
@@ -479,6 +622,7 @@
       "id": "P15",
       "question": "Can a single analyst close a critical alert as a false positive?",
       "answer": "A single analyst alone may not close a critical alert as a false positive. Critical alerts follow the two-person rule, meaning a second analyst must review the evidence and agree before a critical alert is closed as a false positive. The analyst closing the alert must also document why the activity is benign. This is according to the alert closure and false-positive handling policy [alert_closure_and_false_positives.md].",
+      "expected_source": "alert_closure_and_false_positives.md",
       "cited_sources": [
         "alert_closure_and_false_positives.md"
       ],
@@ -488,6 +632,62 @@
         "escalation_policy.md",
         "severity_classification.md"
       ],
+      "priority": false,
+      "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
+      "groundedness": null,
+      "note": ""
+    },
+    {
+      "version": "agentic_rag",
+      "id": "N1",
+      "question": "What is our policy on employees using personal USB drives?",
+      "answer": "I searched the SOC's policies but did not find a specific policy passage about employees using personal USB drives. Therefore, I do not know the policy on employees using personal USB drives based on the available documents.",
+      "expected_source": null,
+      "cited_sources": [],
+      "retrieved_sources": [
+        "script_execution_policy.md",
+        "phishing_response.md",
+        "malware_response.md",
+        "phishing_response.md"
+      ],
+      "priority": true,
+      "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
+      "groundedness": null,
+      "note": ""
+    },
+    {
+      "version": "agentic_rag",
+      "id": "N2",
+      "question": "How many days of annual leave do SOC analysts get?",
+      "answer": "The search did not return any information about the number of days of annual leave SOC analysts get. Therefore, I do not know how many days of annual leave SOC analysts receive based on the available policies.",
+      "expected_source": null,
+      "cited_sources": [],
+      "retrieved_sources": [
+        "alert_triage_sla.md",
+        "escalation_policy.md",
+        "privileged_access_policy.md",
+        "escalation_policy.md"
+      ],
+      "priority": true,
+      "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
+      "groundedness": null,
+      "note": ""
+    },
+    {
+      "version": "agentic_rag",
+      "id": "N3",
+      "question": "How long are VPN logs retained?",
+      "answer": "The search did not return a direct policy statement about VPN log retention. However, based on the available policies, general log retention such as shell logs is kept for 180 days. There is no specific mention of VPN log retention duration in the retrieved passages.\n\nTherefore, I do not have a specific answer on how long VPN logs are retained in this SOC's policies.",
+      "expected_source": null,
+      "cited_sources": [],
+      "retrieved_sources": [
+        "script_execution_policy.md",
+        "evidence_preservation.md",
+        "evidence_preservation.md",
+        "data_exfiltration_response.md"
+      ],
+      "priority": true,
+      "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
       "groundedness": null,
       "note": ""
     }

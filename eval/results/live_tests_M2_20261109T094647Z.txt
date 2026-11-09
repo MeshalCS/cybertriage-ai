@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.10.0, pytest-9.1.1, pluggy-1.6.0 -- /Users/meshal/agentic_workflow_tutorial/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/meshal/agentic_workflow_tutorial
+plugins: anyio-4.15.1, langsmith-0.14.8
+collecting ... collected 100 items / 96 deselected / 4 selected
+
+tests/test_stage08.py::test_live_retrieval_finds_escalation_policy PASSED [ 25%]
+tests/test_stage10.py::test_live_complexity_router[What is password spraying?-simple] PASSED [ 50%]
+tests/test_stage10.py::test_live_complexity_router[What is the severity of ALT-002?-predictable] PASSED [ 75%]
+tests/test_stage10.py::test_live_complexity_router[Investigate every open critical alert, correlate related alerts and tell me what our escalation policy requires for each.-complex] PASSED [100%]
+
+======================= 4 passed, 96 deselected in 6.62s =======================

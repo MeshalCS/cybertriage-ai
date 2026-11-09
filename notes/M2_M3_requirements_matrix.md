@@ -1,6 +1,6 @@
 # M2/M3 Requirements Audit and Traceability Matrix (Stages 6–13)
 
-Audit date: 2026-11-09, written **before** any Stage 6–13 implementation. The status column is updated as evidence is produced; the final verdicts are in `notes/M2_final_audit.md` and `notes/M3_final_audit.md`.
+Audit date: 2026-11-09, written **before** any Stage 6–13 implementation (commit `79f4636`). The status column is updated as evidence is produced: Stages 6–10 updated after M2 (evidence in `notes/M2_final_audit.md`); Stages 11–13 are updated after M3 (`notes/M3_final_audit.md`).
 
 ## 1. Sources inspected
 
@@ -38,66 +38,66 @@ Legend for status: `NOT STARTED` → `IMPLEMENTED` → `TESTED` → `EXPERIMENT 
 
 | Item | Official requirement (tutorial) | Planned implementation and evidence | Status |
 |---|---|---|---|
-| Objective | "Make the agent remember the conversation using checkpointers and threads." | `build_stage06_graph(checkpointer=None)` — Stage 5 router + ReAct loop compiled with a checkpointer | NOT STARTED |
+| Objective | "Make the agent remember the conversation using checkpointers and threads." | `build_stage06_graph(checkpointer=None)` — Stage 5 router + ReAct loop compiled with a checkpointer | PASS |
 | Limitation | Graph forgets the previous turn (Stage 1 "What is my name?") | M1 evidence: `stage01_live_*` memory test | — |
-| Components | `InMemorySaver`, `SqliteSaver`, `thread_id`, `get_state_history`, `trim_messages` | Default `InMemorySaver`; `SqliteSaver` in `run.py` and in the restart experiment; trimming (last 20 messages, `token_counter=len`, `start_on="human"`) in the agent and general-answer nodes | NOT STARTED |
-| Task 1 | Compile with a checkpointer; `thread_id` on every call | `run.py` builds `config={"configurable":{"thread_id":...}}` | NOT STARTED |
-| Task 2 | `/new` command starts a new thread | `run.py` | NOT STARTED |
-| Task 3 | Switch to `SqliteSaver`; memory survives a restart | `run.py --sqlite memory.db --thread <id>`; experiment uses two separate processes | NOT STARTED |
-| Task 4 | Print `get_state(config).values` and `len(get_state_history(config))` after three turns | `/state`, `/history` commands; recorded in the experiment | NOT STARTED |
-| Experiment | Same 4-turn conversation: no checkpointer / same thread / new thread per turn → which facts recalled. Then input tokens per turn over 15 turns, with and without trimming | `eval/stage06_conversations.json`; `scripts/run_experiments.py --stage 6`; tokens from callbacks (real `usage_metadata`) | NOT STARTED |
-| Tests | memory within thread; new thread forgets | `tests/test_stage06.py` (+ SQLite restart, trimming bound, history length) | NOT STARTED |
-| Reflection | What exactly does a checkpoint contain? Why is a thread the wrong place to store a student's completed courses? | Drafts in `notes/stage06.md` | NOT STARTED |
-| Acceptance | Recall within a thread, none in a new thread; recall after restart with SQLite; untrimmed input tokens grow, trimmed tokens plateau | Live raw file + tests | NOT STARTED |
+| Components | `InMemorySaver`, `SqliteSaver`, `thread_id`, `get_state_history`, `trim_messages` | Default `InMemorySaver`; `SqliteSaver` in `run.py` and in the restart experiment; trimming (last 20 messages, `token_counter=len`, `start_on="human"`) in the agent and general-answer nodes | PASS |
+| Task 1 | Compile with a checkpointer; `thread_id` on every call | `run.py` builds `config={"configurable":{"thread_id":...}}` | PASS |
+| Task 2 | `/new` command starts a new thread | `run.py` | PASS |
+| Task 3 | Switch to `SqliteSaver`; memory survives a restart | `run.py --sqlite memory.db --thread <id>`; experiment uses two separate processes | PASS |
+| Task 4 | Print `get_state(config).values` and `len(get_state_history(config))` after three turns | `/state`, `/history` commands; recorded in the experiment | PASS |
+| Experiment | Same 4-turn conversation: no checkpointer / same thread / new thread per turn → which facts recalled. Then input tokens per turn over 15 turns, with and without trimming | `eval/stage06_conversations.json`; `scripts/run_experiments.py --stage 6`; tokens from callbacks (real `usage_metadata`) | PASS |
+| Tests | memory within thread; new thread forgets | `tests/test_stage06.py` (+ SQLite restart, trimming bound, history length) | PASS |
+| Reflection | What exactly does a checkpoint contain? Why is a thread the wrong place to store a student's completed courses? | Drafts in `notes/stage06.md` | NEEDS STUDENT REVIEW |
+| Acceptance | Recall within a thread, none in a new thread; recall after restart with SQLite; untrimmed input tokens grow, trimmed tokens plateau | Live raw file + tests | PASS |
 
 ### Stage 7 — Long-term memory (M2)
 
 | Item | Official requirement | Planned implementation and evidence | Status |
 |---|---|---|---|
-| Objective | "Remember facts about a user across conversations, and keep users separated." | `build_stage07_graph()` with `context_schema=Context`, store, `load_profile`, `remember` | NOT STARTED |
-| Components | `InMemoryStore`, `context_schema`, `Runtime`, `runtime.store` | `Context(user_id)` dataclass; namespace `("analysts", user_id)`, key `profile`; `SqliteStore` option in `run.py` | NOT STARTED |
-| Task 1 | `profile: dict` in state and in the agent system prompt; `Context`, `load_profile`, `remember`; `START → load_profile → agent`, final answer `→ remember → END` | Domain profile: role/team, alerts already reviewed, preferences | NOT STARTED |
-| Task 2 | `context=Context(user_id=...)` in `run.py`; ask for user ID at start-up | `run.py` prompt / `--user` | NOT STARTED |
-| Task 3 | New thread still knows the stored facts | Experiment + test | NOT STARTED |
-| Task 4 | `/forget` deletes the profile (Stage 14 relies on it) | `run.py` `/forget` → `store.delete` | NOT STARTED |
-| Experiment | Two users, two threads each; A's facts appear in A's new thread and never in B's; tell a wrong fact, correct it, check what is stored | `eval/stage07_memory_scenarios.json`; store dump in raw results | NOT STARTED |
-| Tests | profile survives a new thread | `tests/test_stage07.py` (+ user separation, correction, forget) | NOT STARTED |
-| Reflection | Which facts belong in the checkpointer vs the store? Risk of writing memory every turn? Why must `user_id` come from context? | `notes/stage07.md` | NOT STARTED |
+| Objective | "Remember facts about a user across conversations, and keep users separated." | `build_stage07_graph()` with `context_schema=Context`, store, `load_profile`, `remember` | PASS |
+| Components | `InMemoryStore`, `context_schema`, `Runtime`, `runtime.store` | `Context(user_id)` dataclass; namespace `("analysts", user_id)`, key `profile`; `SqliteStore` option in `run.py` | PASS |
+| Task 1 | `profile: dict` in state and in the agent system prompt; `Context`, `load_profile`, `remember`; `START → load_profile → agent`, final answer `→ remember → END` | Domain profile: role/team, alerts already reviewed, preferences | PASS |
+| Task 2 | `context=Context(user_id=...)` in `run.py`; ask for user ID at start-up | `run.py` prompt / `--user` | PASS |
+| Task 3 | New thread still knows the stored facts | Experiment + test | PASS |
+| Task 4 | `/forget` deletes the profile (Stage 14 relies on it) | `run.py` `/forget` → `store.delete` | PASS |
+| Experiment | Two users, two threads each; A's facts appear in A's new thread and never in B's; tell a wrong fact, correct it, check what is stored | `eval/stage07_memory_scenarios.json`; store dump in raw results | PASS |
+| Tests | profile survives a new thread | `tests/test_stage07.py` (+ user separation, correction, forget) | PASS |
+| Reflection | Which facts belong in the checkpointer vs the store? Risk of writing memory every turn? Why must `user_id` come from context? | `notes/stage07.md` | NEEDS STUDENT REVIEW |
 
 ### Stage 8 — Retrieval (RAG) (M2)
 
 | Item | Official requirement | Planned implementation and evidence | Status |
 |---|---|---|---|
-| Objective | "Ground answers in documents, with citations, and compare workflow RAG with agentic RAG." | `app/rag.py`, `retrieve`/`grounded_answer` nodes, `search_policies` tool | NOT STARTED |
-| Components | `InMemoryVectorStore`, `OpenAIEmbeddings`, retrieval node or tool | `text-embedding-3-small`; store built lazily per chunk size; deterministic offline embeddings in tests | NOT STARTED |
-| Task 1 | 10–15 policy documents in `data/policies/` (Markdown, real or realistic) | 12 synthetic SOC policy/playbook documents for a fictional organisation, labelled synthetic | NOT STARTED |
-| Task 2–4 | `retrieved_docs` in state; route `policy` intent to `retrieve → grounded_answer`; add `search_policies` to `TOOLS` | Sixth intent `policy` (C-10); agent tool list grows | NOT STARTED |
-| Experiment | 15 policy questions with correct source; no RAG vs workflow RAG vs agentic RAG; retrieval hit rate (top 4), groundedness (student), citation correctness, tokens; chunk size 400 / 800 / 1600 | `eval/stage08_policy_questions.json` (+3 no-answer probes for the "I don't know" observation) | NOT STARTED |
-| Tests | retrieval finds the right policy | `tests/test_stage08.py` | NOT STARTED |
-| Reflection | When is workflow RAG better than agentic RAG? How did chunk size change hit rate? What to do when retrieval returns nothing relevant? | `notes/stage08.md` | NOT STARTED |
+| Objective | "Ground answers in documents, with citations, and compare workflow RAG with agentic RAG." | `app/rag.py`, `retrieve`/`grounded_answer` nodes, `search_policies` tool | PASS |
+| Components | `InMemoryVectorStore`, `OpenAIEmbeddings`, retrieval node or tool | `text-embedding-3-small`; store built lazily per chunk size; deterministic offline embeddings in tests | PASS |
+| Task 1 | 10–15 policy documents in `data/policies/` (Markdown, real or realistic) | 12 synthetic SOC policy/playbook documents for a fictional organisation, labelled synthetic | PASS |
+| Task 2–4 | `retrieved_docs` in state; route `policy` intent to `retrieve → grounded_answer`; add `search_policies` to `TOOLS` | Sixth intent `policy` (C-10); agent tool list grows | PASS |
+| Experiment | 15 policy questions with correct source; no RAG vs workflow RAG vs agentic RAG; retrieval hit rate (top 4), groundedness (student), citation correctness, tokens; chunk size 400 / 800 / 1600 | `eval/stage08_policy_questions.json` (+3 no-answer probes for the "I don't know" observation) | PASS (groundedness: NEEDS STUDENT REVIEW) |
+| Tests | retrieval finds the right policy | `tests/test_stage08.py` | PASS |
+| Reflection | When is workflow RAG better than agentic RAG? How did chunk size change hit rate? What to do when retrieval returns nothing relevant? | `notes/stage08.md` | NEEDS STUDENT REVIEW |
 
 ### Stage 9 — Planning (M2)
 
 | Item | Official requirement | Planned implementation and evidence | Status |
 |---|---|---|---|
-| Objective | "Separate planning from execution for long tasks, with replanning when a step changes the situation." | `app/planning.py` (`Plan`, `Decision`, `planner`, `make_executor`, `replanner`, `should_continue`) | NOT STARTED |
-| Components | `plan` / `past_steps` state, `operator.add` reducer, compiled graph inside a node | Executor invokes the ReAct agent compiled without a checkpointer (C-12) | NOT STARTED |
-| Task 1–3 | Compile the Stage 5 agent as `react_graph`; wire `planner → executor → replanner` with `should_continue`; route the planning intent | `investigation` intent → planner (C-10); step cap of 6 | NOT STARTED |
-| Task 4 | Stream with `stream_mode="updates"`; save one full plan trace to `notes/` | `notes/stage09_plan_trace.md` | NOT STARTED |
-| Experiment | 8 long requests: Stage 5 agent vs planner; plan completion, tool calls, tokens, latency; one request where planning is worse | `eval/stage09_long_requests.json` with per-part completion criteria | NOT STARTED |
-| Tests | `should_continue` | `tests/test_stage09.py` (+ reducer, reset, replanner, full loop with fakes) | NOT STARTED |
-| Reflection | Open-loop failure of a fixed plan and how the replanner addresses it; why `past_steps` needs a reducer and `plan` does not | `notes/stage09.md` | NOT STARTED |
+| Objective | "Separate planning from execution for long tasks, with replanning when a step changes the situation." | `app/planning.py` (`Plan`, `Decision`, `planner`, `make_executor`, `replanner`, `should_continue`) | PASS |
+| Components | `plan` / `past_steps` state, `operator.add` reducer, compiled graph inside a node | Executor invokes the ReAct agent compiled without a checkpointer (C-12) | PASS |
+| Task 1–3 | Compile the Stage 5 agent as `react_graph`; wire `planner → executor → replanner` with `should_continue`; route the planning intent | `investigation` intent → planner (C-10); step cap of 6 | PASS |
+| Task 4 | Stream with `stream_mode="updates"`; save one full plan trace to `notes/` | `notes/stage09_plan_trace.md` | PASS |
+| Experiment | 8 long requests: Stage 5 agent vs planner; plan completion, tool calls, tokens, latency; one request where planning is worse | `eval/stage09_long_requests.json` with per-part completion criteria | PASS (unchecked parts: NEEDS STUDENT REVIEW) |
+| Tests | `should_continue` | `tests/test_stage09.py` (+ reducer, reset, replanner, full loop with fakes) | PASS |
+| Reflection | Open-loop failure of a fixed plan and how the replanner addresses it; why `past_steps` needs a reducer and `plan` does not | `notes/stage09.md` | NEEDS STUDENT REVIEW |
 
 ### Stage 10 — Hybrid architecture (M2)
 
 | Item | Official requirement | Planned implementation and evidence | Status |
 |---|---|---|---|
-| Objective | "Route each type of request to the cheapest architecture that solves it, and prove the choice with data." | `classify_complexity` + subgraphs | NOT STARTED |
-| Components | Subgraphs as nodes; router over architectures | direct / workflow (intent router + one tool round or workflow RAG) / planner (agent executor); I/O schemas (C-17) | NOT STARTED |
-| Task 1–3 | Builder functions returning compiled subgraphs sharing `State`; structured complexity classifier; four versions: direct LLM, workflow only, agent only, hybrid | `app/graph.py` builders | NOT STARTED |
-| Experiment (headline) | All four versions on the same 30 requests (10 per class): task success, tokens, latency, cost per request; table + one chart; best reliability for the cost | `eval/stage10_requests.json`; rule-based task success (labelled automatic) + student review field; SVG chart (C-18) | NOT STARTED |
-| Tests | complexity router (3 examples) | `tests/test_stage10.py` (+ subgraph routing, reducer-duplication regression) | NOT STARTED |
-| Reflection | Where did the hybrid lose to a single architecture? Cost of a misroute in each direction? | `notes/stage10.md` | NOT STARTED |
+| Objective | "Route each type of request to the cheapest architecture that solves it, and prove the choice with data." | `classify_complexity` + subgraphs | PASS |
+| Components | Subgraphs as nodes; router over architectures | direct / workflow (intent router + one tool round or workflow RAG) / planner (agent executor); I/O schemas (C-17) | PASS |
+| Task 1–3 | Builder functions returning compiled subgraphs sharing `State`; structured complexity classifier; four versions: direct LLM, workflow only, agent only, hybrid | `app/graph.py` builders | PASS |
+| Experiment (headline) | All four versions on the same 30 requests (10 per class): task success, tokens, latency, cost per request; table + one chart; best reliability for the cost | `eval/stage10_requests.json`; rule-based task success (labelled automatic) + student review field; SVG chart (C-18) | PASS (task-success confirmation: NEEDS STUDENT REVIEW) |
+| Tests | complexity router (3 examples) | `tests/test_stage10.py` (+ subgraph routing, reducer-duplication regression) | PASS |
+| Reflection | Where did the hybrid lose to a single architecture? Cost of a misroute in each direction? | `notes/stage10.md` | NEEDS STUDENT REVIEW |
 
 ### Stage 11 — Human oversight (M3)
 
