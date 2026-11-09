@@ -8,6 +8,7 @@ are still pending and compute rates only from items the student judged.
     python scripts/review.py summarize-stage08      # groundedness
     python scripts/review.py summarize-stage09      # plan completion (student)
     python scripts/review.py summarize-stage10      # task success (student)
+    python scripts/review.py agreement-stage13      # LLM judge vs the student's hand grades
 """
 import argparse
 import json
@@ -107,11 +108,41 @@ def _summarise(sheet_name: str, field: str, group: str = "version") -> dict:
     return output
 
 
+def agreement_stage13() -> dict:
+    """Judge vs human on the blind Stage 13 sheet: raw agreement and Cohen's kappa over graded items only."""
+    sheet = json.loads((REVIEW_DIR / "stage13_hand_grading.json").read_text(encoding="utf-8"))
+    pairs, pending = [], 0
+    for item in sheet["items"]:
+        if item.get("human_correct") is None:
+            pending += 1
+            continue
+        result = json.loads((RESULTS_DIR / "stage13" / f"{item['version']}_run{item['run']}.json").read_text(encoding="utf-8"))
+        judge = next(row["correct"] for row in result["rows"] if row["id"] == item["id"])
+        pairs.append((bool(item["human_correct"]), bool(judge), item["version"], item["id"]))
+    output = {"sheet": "eval/review/stage13_hand_grading.json", "graded": len(pairs), "pending": pending}
+    if pairs:
+        n = len(pairs)
+        agree = sum(h == j for h, j, _, _ in pairs)
+        human_yes, judge_yes = sum(h for h, _, _, _ in pairs) / n, sum(j for _, j, _, _ in pairs) / n
+        expected = human_yes * judge_yes + (1 - human_yes) * (1 - judge_yes)
+        output.update({
+            "agreement": round(agree / n, 3),
+            "cohens_kappa": round((agree / n - expected) / (1 - expected), 3) if expected < 1 else None,
+            "confusion": {"human_yes_judge_yes": sum(h and j for h, j, _, _ in pairs), "human_yes_judge_no": sum(h and not j for h, j, _, _ in pairs),
+                          "human_no_judge_yes": sum((not h) and j for h, j, _, _ in pairs), "human_no_judge_no": sum((not h) and (not j) for h, j, _, _ in pairs)},
+            "disagreements": [{"version": v, "id": i, "human": h, "judge": j} for h, j, v, i in pairs if h != j],
+        })
+    output["status"] = "COMPLETE" if pending == 0 and pairs else f"PENDING STUDENT REVIEW ({pending} of {len(sheet['items'])} items ungraded)"
+    (REVIEW_DIR / "stage13_judge_agreement.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    return output
+
+
 COMMANDS = {
     "build-sheets": lambda: {"written": [str(p.relative_to(ROOT)) for p in (build_stage08_sheet(), build_stage09_sheet(), build_stage10_sheet())]},
     "summarize-stage08": lambda: _summarise("stage08_groundedness.json", "groundedness"),
     "summarize-stage09": lambda: _summarise("stage09_plan_completion.json", "plan_complete_student"),
     "summarize-stage10": lambda: _summarise("stage10_task_success.json", "task_success_student"),
+    "agreement-stage13": agreement_stage13,
 }
 
 

@@ -168,7 +168,7 @@ def run_traced(graph, inputs, config: dict, context=None, log=DEFAULT_LOG, *, ve
             for call in collector.calls
         ],
         "tool_calls": [{"name": call["name"], "args": call["args"], "node": _node_path(call["namespace"]) or call["node"],
-                        "error": call["error"]} for call in collector.tool_calls],
+                        "error": call["error"], "output_preview": call.get("output_preview")} for call in collector.tool_calls],
         "node_timings": collector.node_timings(),
     })
     values = values or {}

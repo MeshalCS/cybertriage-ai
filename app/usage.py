@@ -106,18 +106,20 @@ class UsageCollector(BaseCallbackHandler):
             }
 
     def on_tool_end(self, output, *, run_id, **kwargs):
-        self._finish_tool(run_id, error=None)
+        # A short preview of the result: validation errors are returned as output, not raised (Stage 13).
+        self._finish_tool(run_id, error=None, output=str(getattr(output, "content", output))[:300])
 
     def on_tool_error(self, error, *, run_id, **kwargs):
         self._finish_tool(run_id, error=repr(error))
 
-    def _finish_tool(self, run_id, error):
+    def _finish_tool(self, run_id, error, output=None):
         with self._lock:
             pending = self._tool_pending.pop(run_id, None)
             if pending is None:
                 return
             started = pending.pop("started")
-            self.tool_calls.append({**pending, "latency_s": round(time.perf_counter() - started, 4), "error": error})
+            self.tool_calls.append({**pending, "latency_s": round(time.perf_counter() - started, 4), "error": error,
+                                    "output_preview": output})
 
     def summary(self) -> dict:
         """Totals over all recorded calls. Token totals are None if any call lacked usage."""
