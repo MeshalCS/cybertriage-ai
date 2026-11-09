@@ -387,3 +387,83 @@ def build_workflow_rag_graph(chunk_size: int = DEFAULT_CHUNK_SIZE):
     builder.add_edge("retrieve", "grounded_answer")
     builder.add_edge("grounded_answer", END)
     return builder.compile()
+
+
+# ---------------------------------------------------------------- Stage 9: planning
+from app.planning import make_executor, planner, replanner, should_continue
+
+
+def build_agent_graph(tools=None, *, instructions: str = RAG_AGENT_INSTRUCTIONS, max_messages=MAX_HISTORY_MESSAGES):
+    """The Stage 5 ReAct loop (agent <-> tools) with the grown tool list, as its own graph.
+
+    Compiled without a checkpointer: used as ``react_graph`` inside the Stage 9 executor,
+    and as the plain-loop baseline in the Stage 9 experiment.
+    """
+    tools = RAG_TOOLS if tools is None else tools
+    builder = StateGraph(State)
+    builder.add_node("agent", make_agent_node(tools, instructions=instructions, max_messages=max_messages))
+    builder.add_node("tools", ToolNode(tools))
+    builder.add_edge(START, "agent")
+    builder.add_conditional_edges("agent", tools_condition)
+    builder.add_edge("tools", "agent")
+    return builder.compile()
+
+
+def _add_planning_nodes(builder, react_graph, done_node: str) -> None:
+    builder.add_node("planner", planner)
+    builder.add_node("executor", make_executor(react_graph))
+    builder.add_node("replanner", replanner)
+    builder.add_edge("planner", "executor")
+    builder.add_edge("executor", "replanner")
+    builder.add_conditional_edges("replanner", should_continue, {"executor": "executor", "__end__": done_node})
+
+
+def build_planner_graph(react_graph=None):
+    """Plan-then-execute on its own: START -> planner -> executor -> replanner -> (executor | END)."""
+    builder = StateGraph(State)
+    _add_planning_nodes(builder, react_graph or build_agent_graph(), END)
+    builder.add_edge(START, "planner")
+    return builder.compile()
+
+
+def build_stage09_graph(checkpointer=None, store=None, *, persist: bool = True, max_messages=MAX_HISTORY_MESSAGES):
+    """Stage 9: Stage 8 with multi-step ``investigation`` requests sent to the planner sub-flow.
+
+    investigation -> planner -> executor (ReAct agent) -> replanner -> (executor | remember).
+    The other intents keep their Stage 8 paths.
+    """
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("classify", make_intent_classifier(POLICY_AWARE_INTENT_DESCRIPTIONS))
+    builder.add_node(
+        "agent", make_agent_node(RAG_TOOLS, instructions=RAG_AGENT_INSTRUCTIONS, max_messages=max_messages, use_profile=True)
+    )
+    builder.add_node("tools", ToolNode(RAG_TOOLS))
+    builder.add_node("retrieve", make_retrieve_node())
+    builder.add_node("grounded_answer", grounded_answer)
+    builder.add_node(
+        "answer_general", make_answer_node(GENERAL_INSTRUCTIONS, max_messages=max_messages, use_profile=True)
+    )
+    builder.add_node("remember", remember)
+    _add_planning_nodes(builder, build_agent_graph(), "remember")
+    builder.add_edge(START, "load_profile")
+    builder.add_edge("load_profile", "classify")
+    builder.add_conditional_edges(
+        "classify",
+        lambda state: state["intent"],
+        {
+            "alert_explanation": "agent",
+            "severity_analysis": "agent",
+            "alert_statistics": "agent",
+            "investigation": "planner",
+            "policy": "retrieve",
+            "general": "answer_general",
+        },
+    )
+    builder.add_conditional_edges("agent", tools_condition, {"tools": "tools", "__end__": "remember"})
+    builder.add_edge("tools", "agent")
+    builder.add_edge("retrieve", "grounded_answer")
+    builder.add_edge("grounded_answer", "remember")
+    builder.add_edge("answer_general", "remember")
+    builder.add_edge("remember", END)
+    return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())

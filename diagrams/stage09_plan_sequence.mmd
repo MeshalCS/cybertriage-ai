@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor Analyst
+  participant P as planner
+  participant X as executor
+  participant A as ReAct agent (react_graph, no checkpointer)
+  participant RP as replanner
+  Analyst->>P: "Investigate ALT-001 end to end ..."
+  P-->>X: plan = [s1, s2, s3, s4]; past_steps reset
+  loop until the plan is empty (at most 8 executed steps)
+    X->>A: original request + completed results + current step
+    A-->>X: step result (tools ran inside the agent graph)
+    X->>RP: past_steps += (step, result)
+    RP-->>X: remaining steps, or done + final answer
+  end
+  RP-->>Analyst: final answer

@@ -42,7 +42,9 @@ class UsageCollector(BaseCallbackHandler):
 
     def __init__(self):
         self.calls: list[dict] = []
+        self.tool_calls: list[dict] = []
         self._pending: dict = {}
+        self._tool_pending: dict = {}
         self._lock = threading.Lock()
 
     def on_chat_model_start(self, serialized, messages, *, run_id, parent_run_id=None, tags=None, metadata=None, **kwargs):
@@ -89,6 +91,33 @@ class UsageCollector(BaseCallbackHandler):
             pending = self._pending.pop(run_id, None)
             if pending is not None:
                 self.calls.append({**pending, "error": repr(error), "usage_reported": False})
+
+    # Tool calls are recorded too, including those made inside a graph invoked from a node
+    # (for example the Stage 9 executor), which never appear in the outer graph's messages.
+    def on_tool_start(self, serialized, input_str, *, run_id, parent_run_id=None, tags=None, metadata=None, inputs=None, **kwargs):
+        metadata = metadata or {}
+        with self._lock:
+            self._tool_pending[run_id] = {
+                "name": (serialized or {}).get("name") or kwargs.get("name"),
+                "args": inputs if inputs is not None else input_str,
+                "node": metadata.get("langgraph_node"),
+                "namespace": metadata.get("langgraph_checkpoint_ns", ""),
+                "started": time.perf_counter(),
+            }
+
+    def on_tool_end(self, output, *, run_id, **kwargs):
+        self._finish_tool(run_id, error=None)
+
+    def on_tool_error(self, error, *, run_id, **kwargs):
+        self._finish_tool(run_id, error=repr(error))
+
+    def _finish_tool(self, run_id, error):
+        with self._lock:
+            pending = self._tool_pending.pop(run_id, None)
+            if pending is None:
+                return
+            started = pending.pop("started")
+            self.tool_calls.append({**pending, "latency_s": round(time.perf_counter() - started, 4), "error": error})
 
     def summary(self) -> dict:
         """Totals over all recorded calls. Token totals are None if any call lacked usage."""

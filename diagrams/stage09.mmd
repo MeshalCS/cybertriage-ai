@@ -1,0 +1,49 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	load_profile(load_profile)
+	classify(classify)
+	agent(agent)
+	tools(tools)
+	retrieve(retrieve)
+	grounded_answer(grounded_answer)
+	answer_general(answer_general)
+	remember(remember)
+	planner(planner)
+	replanner(replanner)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> load_profile;
+	agent -. &nbsp;__end__&nbsp; .-> remember;
+	agent -.-> tools;
+	answer_general --> remember;
+	classify -. &nbsp;alert_explanation&nbsp; .-> agent;
+	classify -. &nbsp;general&nbsp; .-> answer_general;
+	classify -. &nbsp;investigation&nbsp; .-> planner;
+	classify -. &nbsp;policy&nbsp; .-> retrieve;
+	executor\3a__end__ --> replanner;
+	grounded_answer --> remember;
+	load_profile --> classify;
+	planner --> executor\3a__start__;
+	replanner -.-> executor\3a__start__;
+	replanner -. &nbsp;__end__&nbsp; .-> remember;
+	retrieve --> grounded_answer;
+	tools --> agent;
+	remember --> __end__;
+	subgraph executor
+	executor\3a__start__(<p>__start__</p>)
+	executor\3aagent(agent)
+	executor\3atools(tools)
+	executor\3a__end__(<p>__end__</p>)
+	executor\3a__start__ --> executor\3aagent;
+	executor\3aagent -.-> executor\3a__end__;
+	executor\3aagent -.-> executor\3atools;
+	executor\3atools --> executor\3aagent;
+	end
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+

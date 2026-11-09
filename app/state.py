@@ -15,6 +15,8 @@ class State(TypedDict, total=False):
     model_usage: Annotated[list[dict], operator.add]
     profile: dict  # Stage 7: the analyst's long-term profile, loaded from the store
     retrieved_docs: list[dict]  # Stage 8: passages returned by the retrieval step
+    plan: list[str]  # Stage 9: steps still to do (overwritten by planner and replanner)
+    past_steps: Annotated[list[tuple[str, str]], operator.add]  # Stage 9: (step, result), appended
 
 
 @dataclass
