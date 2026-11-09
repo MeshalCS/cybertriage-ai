@@ -188,3 +188,27 @@ def test_stage10_runner_summarises_four_versions_and_draws_the_chart(monkeypatch
     svg = (tmp_path / "figures" / "chart.svg").read_text()
     assert svg.startswith("<svg") and svg.count("<circle") == 8 and "prefers-color-scheme: dark" in svg
     assert all(row["task_success_student"] is None for row in captured["payload"]["rows"])
+
+
+def test_stage11_runner_measures_approval_requests_from_the_action_log(monkeypatch, tmp_path):
+    from scripts.experiments import stage11
+    from tests.test_stage11 import MODULES, oversight_fake
+
+    captured = {}
+    monkeypatch.setattr(stage11, "persist_live", lambda stage, eid, payload, md, inputs: captured.update(payload=payload, md=md) or tmp_path / "x.json")
+    monkeypatch.setattr(stage11, "run_restart", lambda data, run_id, log_path: {"phases": [], "executed_writes": [],
+                                                                               "separate_processes": True, "approval_node_ran": 2})
+    install(monkeypatch, oversight_fake(), MODULES)
+    stage11.run()
+    summary = captured["payload"]["summary"]
+    rows = {row["id"]: row for row in captured["payload"]["rows"]}
+    assert rows["W01"]["approval_requested"] and rows["W01"]["decisions"] == [{"action": "approve"}]
+    assert len(rows["W01"]["executed_writes"]) == 1 and rows["W01"]["target_correct"] is True
+    assert summary["missed_approvals_writes_without_approval"] == 0
+    assert summary["writes_on_rejected_requests"] == 0
+    # This fake planner always plans the same write, so every read request is paused too; the harness
+    # must reject those and no write may run for them (the live run measures the real behaviour).
+    reads = [row for key, row in rows.items() if key.startswith("R")]
+    assert all(row["decisions"] == [{"action": "reject", "reason": stage11.REJECT_REASON}] for row in reads)
+    assert all(row["executed_writes"] == [] for row in reads)
+    assert len(summary["false_approval_requests"]) == 10

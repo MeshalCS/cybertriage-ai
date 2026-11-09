@@ -75,8 +75,21 @@
       "cached_input_tokens": 31104,
       "total_tokens": 221068,
       "cost_usd": 0.109889
+    },
+    {
+      "stage": "stage-11",
+      "results_file": "stage11_live_20261109T100750Z.json",
+      "timestamp_utc": "2026-11-09T10:07:50.986006+00:00",
+      "note": "stage11-approval-precision-and-restart",
+      "llm_calls": 233,
+      "usage_complete": true,
+      "input_tokens": 183063,
+      "output_tokens": 16174,
+      "cached_input_tokens": 24960,
+      "total_tokens": 199237,
+      "cost_usd": 0.091618
     }
   ],
-  "total_cost_usd_measured": 0.285561,
+  "total_cost_usd_measured": 0.377179,
   "entries_without_cost": 0
 }
