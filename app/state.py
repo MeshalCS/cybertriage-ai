@@ -1,5 +1,6 @@
 """ONE state class. Add a field when a stage needs it. Never start a new class."""
 import operator
+from dataclasses import dataclass
 from typing import Annotated
 from typing_extensions import TypedDict
 from langchain_core.messages import AnyMessage
@@ -12,3 +13,11 @@ class State(TypedDict, total=False):
     draft: str
     intent: str
     model_usage: Annotated[list[dict], operator.add]
+    profile: dict  # Stage 7: the analyst's long-term profile, loaded from the store
+
+
+@dataclass
+class Context:
+    """Who is using the graph. Set by the application at login, never by the model (Stage 7)."""
+
+    user_id: str

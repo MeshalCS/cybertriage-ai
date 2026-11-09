@@ -4,6 +4,7 @@ Stages 1-5 answer one request per invoke (no memory). From Stage 6 the runner ke
 conversation thread in a checkpointer (SQLite by default, so it survives a restart).
 """
 import argparse
+import re
 import uuid
 from contextlib import contextmanager
 
@@ -19,9 +20,12 @@ from app.graph import (
     build_stage04_graph,
     build_stage05_graph,
     build_stage06_graph,
+    build_stage07_graph,
     invoke_stage05,
     invoke_with_budget,
 )
+from app.nodes import PROFILE_KEY, profile_namespace
+from app.state import Context
 
 
 GRAPH_BUILDERS = {
@@ -34,8 +38,12 @@ GRAPH_BUILDERS = {
 # Stage 6+: builders take a checkpointer and every call carries a thread_id.
 MEMORY_BUILDERS = {
     6: build_stage06_graph,
+    7: build_stage07_graph,
 }
+# Stage 7+: a long-term store and a runtime Context(user_id) chosen at start-up.
+CONTEXT_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 7}
 LATEST_STAGE = max(MEMORY_BUILDERS)
+USER_ID_PATTERN = re.compile(r"^[A-Za-z0-9_.@-]{1,64}$")
 
 
 def parse_args(argv=None):
@@ -49,6 +57,7 @@ def parse_args(argv=None):
     parser.add_argument("--thread", help="Stage 6+: continue this thread id (for example after a restart)")
     parser.add_argument("--db", default="memory.db", help="Stage 6+: SQLite checkpoint file (default: memory.db)")
     parser.add_argument("--in-memory", action="store_true", help="Stage 6+: keep checkpoints in RAM only")
+    parser.add_argument("--user", help="Stage 7+: analyst id (asked at start-up when omitted)")
     return parser.parse_args(argv)
 
 
@@ -103,11 +112,13 @@ def format_state(values: dict, width: int = 160) -> str:
 class MemorySession:
     """One analyst's terminal session over a checkpointed graph."""
 
-    def __init__(self, graph, thread_id=None, recursion_limit: int = 12, write=print):
+    def __init__(self, graph, thread_id=None, recursion_limit: int = 12, write=print, context=None, store=None):
         self.graph = graph
         self.thread_id = thread_id or new_thread_id()
         self.recursion_limit = recursion_limit
         self.write = write
+        self.context = context  # Stage 7+: Context(user_id) set by the application, never by the model
+        self.store = store
 
     @property
     def config(self) -> dict:
@@ -131,11 +142,24 @@ class MemorySession:
             count = len(list(self.graph.get_state_history(self.config)))
             self.write(f"history> {count} checkpoints in thread {self.thread_id}")
             return True
+        if command in {"/profile", "/forget"}:
+            if self.context is None or self.store is None:
+                self.write(f"{command[1:]}> long-term memory starts at Stage 7")
+                return True
+            namespace = profile_namespace(self.context.user_id)
+            if command == "/forget":
+                self.store.delete(namespace, PROFILE_KEY)
+                self.write(f"forget> deleted the stored profile of {self.context.user_id}")
+            else:
+                item = self.store.get(namespace, PROFILE_KEY)
+                self.write(f"profile> {self.context.user_id}: {item.value if item else '(none stored)'}")
+            return True
         try:
             result = invoke_with_budget(
                 self.graph,
                 {"messages": [HumanMessage(content=command)]},
                 self.config,
+                context=self.context,
                 recursion_limit=self.recursion_limit,
             )
         except RuntimeError as error:
@@ -150,26 +174,56 @@ class MemorySession:
 
 
 @contextmanager
-def open_checkpointer(db_path: str, in_memory: bool):
+def open_persistence(db_path: str, in_memory: bool):
+    """Yield (checkpointer, store). SQLite keeps both conversations and profiles across restarts."""
     if in_memory:
-        yield InMemorySaver()
+        from langgraph.store.memory import InMemoryStore
+
+        yield InMemorySaver(), InMemoryStore()
         return
     from langgraph.checkpoint.sqlite import SqliteSaver
+    from langgraph.store.sqlite import SqliteStore
 
-    with SqliteSaver.from_conn_string(db_path) as saver:
-        yield saver
+    with SqliteSaver.from_conn_string(db_path) as saver, SqliteStore.from_conn_string(db_path) as store:
+        store.setup()
+        yield saver, store
+
+
+def ask_user_id(read, write, given=None) -> str:
+    """The terminal's stand-in for a login: the app, not the model, decides who the user is."""
+    user_id = (given or "").strip()
+    while not USER_ID_PATTERN.fullmatch(user_id):
+        if user_id:
+            write("user> use 1-64 letters, digits, '.', '_', '-' or '@'")
+        user_id = read("analyst id> ").strip()
+    return user_id
 
 
 def run_memory_session(args, read=input, write=print) -> None:
-    with open_checkpointer(args.db, args.in_memory) as checkpointer:
-        graph = MEMORY_BUILDERS[args.stage](checkpointer=checkpointer)
-        session = MemorySession(graph, thread_id=args.thread, recursion_limit=args.recursion_limit, write=write)
+    with open_persistence(args.db, args.in_memory) as (checkpointer, store):
+        context = None
+        if args.stage in CONTEXT_STAGES:
+            context = Context(user_id=ask_user_id(read, write, args.user))
+            graph = MEMORY_BUILDERS[args.stage](checkpointer=checkpointer, store=store)
+        else:
+            graph = MEMORY_BUILDERS[args.stage](checkpointer=checkpointer)
+        session = MemorySession(
+            graph,
+            thread_id=args.thread,
+            recursion_limit=args.recursion_limit,
+            write=write,
+            context=context,
+            store=store if context else None,
+        )
         where = "RAM only" if args.in_memory else args.db
         write(f"thread> {session.thread_id} (checkpoints: {where}; resume with --thread {session.thread_id})")
+        if context:
+            write(f"user> {context.user_id}")
         if args.question:
             session.handle(args.question)
             return
-        write("commands: /new starts a new thread, /state, /history, exit")
+        extra = ", /profile, /forget" if context else ""
+        write(f"commands: /new starts a new thread, /state, /history{extra}, exit")
         while True:
             try:
                 text = read("you> ")

@@ -1,0 +1,22 @@
+classDiagram
+  class Checkpointer {
+    +thread_id
+    +state snapshots per super-step
+  }
+  class Store {
+    +namespace ("analysts", user_id)
+    +get(ns, "profile")
+    +put(ns, "profile", value)
+    +delete(ns, "profile")
+  }
+  class Context {
+    +str user_id
+  }
+  class AnalystProfile {
+    +str role
+    +list reviewed_alerts
+    +list preferences
+  }
+  Checkpointer "1" --> "*" State : one conversation
+  Store "1" --> "*" AnalystProfile : one per analyst
+  Context ..> Store : selects the namespace (set by the app, not the model)

@@ -272,3 +272,41 @@ def invoke_with_budget(graph, inputs, config=None, *, context=None, recursion_li
             _close_incomplete_turn(graph, run_config, notice)
             return {**graph.get_state(run_config).values, "error": "recursion_limit"}
         return {"messages": [notice], "error": "recursion_limit"}
+
+
+# ---------------------------------------------------------------- Stage 7: long-term memory
+from langgraph.store.memory import InMemoryStore
+
+from app.nodes import load_profile, remember
+from app.state import Context
+
+
+def build_stage07_graph(checkpointer=None, store=None, *, persist: bool = True, max_messages=MAX_HISTORY_MESSAGES):
+    """Stage 7: Stage 6 plus a per-analyst profile in a long-term store.
+
+    START -> load_profile -> classify -> (agent <-> tools | answer_general) -> remember -> END.
+    The analyst comes from ``context=Context(user_id=...)`` at invoke time, never from the chat.
+    """
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("classify", make_classifier_node(REVISED_INTENT_DESCRIPTIONS))
+    builder.add_node(
+        "agent", make_agent_node(TOOLS, instructions=REACT_INSTRUCTIONS, max_messages=max_messages, use_profile=True)
+    )
+    builder.add_node("tools", ToolNode(TOOLS))
+    builder.add_node(
+        "answer_general", make_answer_node(GENERAL_INSTRUCTIONS, max_messages=max_messages, use_profile=True)
+    )
+    builder.add_node("remember", remember)
+    builder.add_edge(START, "load_profile")
+    builder.add_edge("load_profile", "classify")
+    builder.add_conditional_edges(
+        "classify",
+        lambda state: state["intent"],
+        {**{intent: "agent" for intent in DATA_INTENTS}, "general": "answer_general"},
+    )
+    builder.add_conditional_edges("agent", tools_condition, {"tools": "tools", "__end__": "remember"})
+    builder.add_edge("tools", "agent")
+    builder.add_edge("answer_general", "remember")
+    builder.add_edge("remember", END)
+    return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())

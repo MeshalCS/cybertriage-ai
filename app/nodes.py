@@ -218,18 +218,24 @@ def trim_history(messages: list, max_messages: int | None = MAX_HISTORY_MESSAGES
     return messages[last_human:]
 
 
-def make_agent_node(tools, *, instructions: str = REACT_INSTRUCTIONS, max_messages=MAX_HISTORY_MESSAGES):
-    """ReAct agent node that sees a trimmed conversation history (Stage 6)."""
+def make_agent_node(
+    tools, *, instructions: str = REACT_INSTRUCTIONS, max_messages=MAX_HISTORY_MESSAGES, use_profile: bool = False
+):
+    """ReAct agent node that sees a trimmed conversation history (Stage 6).
+
+    ``use_profile=True`` (Stage 7) adds the analyst's stored profile to the system prompt.
+    """
 
     def agent(state: State) -> dict:
+        system = instructions + (profile_prompt(state.get("profile")) if use_profile else "")
         history = trim_history(state["messages"], max_messages)
-        reply = get_model().bind_tools(tools).invoke([SystemMessage(content=instructions), *history])
+        reply = get_model().bind_tools(tools).invoke([SystemMessage(content=system), *history])
         return {"messages": [reply]}
 
     return agent
 
 
-def make_answer_node(instructions: str, *, max_messages=MAX_HISTORY_MESSAGES):
+def make_answer_node(instructions: str, *, max_messages=MAX_HISTORY_MESSAGES, use_profile: bool = False):
     """Plain answer node (no tools) over a trimmed conversation history (Stage 6)."""
 
     def answer(state: State) -> dict:
@@ -239,6 +245,7 @@ def make_answer_node(instructions: str, *, max_messages=MAX_HISTORY_MESSAGES):
                 "All alert records are synthetic training data, never real incidents. "
                 f"{instructions} Do not claim access to local records or invent alert "
                 "facts. State uncertainty when data is unavailable."
+                + (profile_prompt(state.get("profile")) if use_profile else "")
             )
         )
         history = trim_history(state["messages"], max_messages)
@@ -247,3 +254,101 @@ def make_answer_node(instructions: str, *, max_messages=MAX_HISTORY_MESSAGES):
         return {"messages": [reply]}
 
     return answer
+
+
+# ---------------------------------------------------------------- Stage 7: long-term memory
+import re as _re
+
+from langgraph.runtime import Runtime
+
+from app.state import Context
+
+PROFILE_NAMESPACE = "analysts"
+PROFILE_KEY = "profile"
+REMEMBER_WINDOW = 6  # last N human/assistant text messages shown to the profile extractor
+
+
+class AnalystProfile(BaseModel):
+    """Facts an analyst has stated about themselves (the tutorial's student profile)."""
+
+    role: str | None = Field(default=None, description="The analyst's role or team, as the analyst stated it")
+    reviewed_alerts: list[str] = Field(
+        default_factory=list, description="Alert IDs (format ALT-001) the analyst says they have already reviewed"
+    )
+    preferences: list[str] = Field(
+        default_factory=list, description="How the analyst wants answers presented (format, length, focus)"
+    )
+
+
+def profile_namespace(user_id: str) -> tuple[str, str]:
+    return (PROFILE_NAMESPACE, user_id)
+
+
+def normalize_profile(profile: AnalystProfile) -> dict:
+    """Keep only well-formed, de-duplicated alert IDs; drop empty strings."""
+    alerts = []
+    for alert_id in profile.reviewed_alerts:
+        candidate = alert_id.strip().upper()
+        if _re.fullmatch(r"ALT-\d{3}", candidate) and candidate not in alerts:
+            alerts.append(candidate)
+    preferences = [item.strip() for item in profile.preferences if item and item.strip()]
+    role = profile.role.strip() if profile.role and profile.role.strip() else None
+    return {"role": role, "reviewed_alerts": sorted(alerts), "preferences": preferences}
+
+
+def profile_prompt(profile: dict | None) -> str:
+    if not profile or not any(profile.values()):
+        return "\nLong-term memory: no stored profile for this analyst."
+    parts = []
+    if profile.get("role"):
+        parts.append(f"role/team: {profile['role']}")
+    if profile.get("reviewed_alerts"):
+        parts.append("already reviewed alerts: " + ", ".join(profile["reviewed_alerts"]))
+    if profile.get("preferences"):
+        parts.append("answer preferences: " + "; ".join(profile["preferences"]))
+    return (
+        "\nLong-term memory about this analyst (stated by the analyst in earlier conversations; "
+        "use it to personalise answers, not as alert evidence): " + " | ".join(parts) + "."
+    )
+
+
+def conversation_text(messages: list, window: int = REMEMBER_WINDOW) -> str:
+    """Recent human/assistant text only. Tool messages and bare tool-call messages are left out,
+    so tool output never becomes a 'fact the analyst stated' and no orphan tool message is sent."""
+    lines = []
+    for message in messages:
+        if isinstance(message, HumanMessage):
+            lines.append(f"Analyst: {message.content}")
+        elif isinstance(message, AIMessage) and message.content:
+            lines.append(f"Assistant: {message.content}")
+    return "\n".join(lines[-window:])
+
+
+def load_profile(state: State, runtime: Runtime[Context]) -> dict:
+    item = runtime.store.get(profile_namespace(runtime.context.user_id), PROFILE_KEY)
+    return {"profile": item.value if item else {}}
+
+
+def remember(state: State, runtime: Runtime[Context]) -> dict:
+    """Update the analyst's profile from the latest exchange and save it in the store."""
+    namespace = profile_namespace(runtime.context.user_id)
+    old = runtime.store.get(namespace, PROFILE_KEY)
+    current = old.value if old else {}
+    extractor = get_model().with_structured_output(AnalystProfile)
+    updated = extractor.invoke(
+        [
+            SystemMessage(
+                content=(
+                    f"Current analyst profile: {current}. Update it with facts the analyst stated "
+                    "about themselves in the conversation below: their role or team, alert IDs they "
+                    "say they have already reviewed, and how they want answers presented. Keep "
+                    "existing facts unless the analyst corrected them; when they correct a fact, "
+                    "replace it. Do not add facts that appear only in the assistant's replies or in "
+                    "alert data. Return the complete profile."
+                )
+            ),
+            HumanMessage(content=conversation_text(state["messages"])),
+        ]
+    )
+    runtime.store.put(namespace, PROFILE_KEY, normalize_profile(updated))
+    return {}

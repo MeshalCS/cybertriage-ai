@@ -1,0 +1,27 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	load_profile(load_profile)
+	classify(classify)
+	agent(agent)
+	tools(tools)
+	answer_general(answer_general)
+	remember(remember)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> load_profile;
+	agent -. &nbsp;__end__&nbsp; .-> remember;
+	agent -.-> tools;
+	answer_general --> remember;
+	classify -. &nbsp;alert_explanation&nbsp; .-> agent;
+	classify -. &nbsp;general&nbsp; .-> answer_general;
+	load_profile --> classify;
+	tools --> agent;
+	remember --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
