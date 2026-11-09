@@ -1,0 +1,67 @@
+"""Offline checks of the Stage 6+ experiment runners (fake model, no API calls)."""
+import re
+
+from langchain_core.messages import AIMessage
+
+from app.nodes import IntentClassification
+from app.usage import UsageCollector, call_cost_usd, price_for
+from scripts.experiments import common, stage06
+from tests.fakes import FakeChat, human_texts, install
+
+
+def recalling_fake():
+    def respond(messages, tools):
+        humans = human_texts(messages)
+        earlier = " ".join(humans[:-1])
+        name = re.search(r"my name is (\w+)", earlier, re.I)
+        return AIMessage(content=f"Known: {name.group(1) if name else 'nothing'}; ALT-002 on SYNTH-ID-001" if "ALT-002" in earlier else
+                         f"Known: {name.group(1) if name else 'nothing'}")
+
+    return FakeChat(respond=respond, structured=lambda schema, messages: IntentClassification(intent="general"))
+
+
+def test_four_turn_conditions_record_recall_per_condition(monkeypatch):
+    install(monkeypatch, recalling_fake())
+    data = common.read_json(stage06.INPUTS)
+    rows, snapshot = stage06.run_four_turn_conditions(data, "test")
+    assert [row["condition"] for row in rows].count("same_thread") == 4
+    turn4 = {row["condition"]: row for row in rows if row["turn"] == 4}
+    assert turn4["same_thread"]["recall_checks"]["name"] is True
+    assert turn4["no_checkpointer"]["recall_checks"]["name"] is False
+    assert turn4["new_thread_per_turn"]["recall_checks"]["name"] is False
+    assert snapshot["message_count"] == 6 and snapshot["state_history_length"] > 0
+    assert all("_result" not in row for row in rows)
+
+
+def test_trimming_rows_cap_history_only_when_enabled(monkeypatch):
+    install(monkeypatch, recalling_fake())
+    data = common.read_json(stage06.INPUTS)
+    rows = stage06.run_trimming(data, "test")
+    trimmed = [row for row in rows if row["setting"] == "trimmed"]
+    untrimmed = [row for row in rows if row["setting"] == "untrimmed"]
+    assert len(trimmed) == len(untrimmed) == 15
+    assert max(row["max_history_messages_sent"] for row in trimmed) <= 20
+    assert untrimmed[-1]["max_history_messages_sent"] == 29
+    assert untrimmed[-1]["recall_checks"]["name"] is True  # turn 1 is still in the untrimmed history
+    assert trimmed[-1]["recall_checks"]["name"] is False  # turn 1 was trimmed away
+
+
+def test_usage_summary_is_none_when_usage_is_missing():
+    collector = UsageCollector()
+    collector.calls = [{"usage_reported": True, "input_tokens": 10, "output_tokens": 5, "cached_input_tokens": 0, "model": "gpt-4.1-mini-2025-04-14"},
+                       {"usage_reported": False}]
+    assert collector.summary()["input_tokens"] is None
+    collector.calls = collector.calls[:1]
+    assert collector.summary()["total_tokens"] == 15
+
+
+def test_cost_uses_the_cached_input_price():
+    assert price_for("gpt-4.1-mini-2025-04-14")["output"] == 1.60
+    assert price_for("unknown-model") is None
+    cost = call_cost_usd("gpt-4.1-mini", 1_000_000, 1_000_000, cached_tokens=500_000)
+    assert round(cost, 6) == round(0.5 * 0.40 + 0.5 * 0.10 + 1.60, 6)
+
+
+def test_fact_checks_and_citations():
+    assert common.fact_checks("Your name is Sara", {"name": ["sara"], "team": ["identity"]}) == {"name": True, "team": False}
+    assert common.cited_sources("See [escalation_policy.md] and [triage_sla.md].") == ["escalation_policy.md", "triage_sla.md"]

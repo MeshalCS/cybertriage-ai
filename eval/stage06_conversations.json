@@ -1,0 +1,39 @@
+{
+  "stage": "stage-06",
+  "experiment": "stage06-checkpointer-threads-and-trimming",
+  "model": "${OPENAI_MODEL:-gpt-4.1-mini}",
+  "notes": "Recall checks are case-insensitive substring checks on the answer of the listed turn. They are automatic, not human judgements.",
+  "four_turn_conversation": [
+    {"turn": 1, "text": "Hi, my name is Sara and I work on the identity team.", "recall_checks": {}},
+    {"turn": 2, "text": "Please look up alert ALT-002.", "recall_checks": {}},
+    {"turn": 3, "text": "Which host was that alert raised on?", "recall_checks": {"host_of_ALT-002": ["SYNTH-ID-001"]}},
+    {"turn": 4, "text": "What is my name, which team am I on, and which alert ID did we just look at?", "recall_checks": {"name": ["Sara"], "team": ["identity"], "alert_id": ["ALT-002"]}}
+  ],
+  "conditions": ["no_checkpointer", "same_thread", "new_thread_per_turn"],
+  "fifteen_turn_conversation": [
+    "My name is Sara.",
+    "Look up ALT-001.",
+    "What is the severity of ALT-002?",
+    "How many critical alerts are there?",
+    "Which alerts are on host SYNTH-WS-014?",
+    "Find alerts related to ALT-016.",
+    "What is password spraying?",
+    "Look up ALT-012.",
+    "List the high-severity alerts.",
+    "What does ALT-005 describe?",
+    "Is ALT-009 related to any other alert?",
+    "What is lateral movement?",
+    "Look up ALT-019.",
+    "Summarize what we discussed about ALT-001.",
+    "What is my name?"
+  ],
+  "fifteen_turn_recall_checks": {
+    "15": {"name": ["Sara"]}
+  },
+  "trimming_settings": {"trimmed": 20, "untrimmed": null},
+  "restart_test": {
+    "first_process": "My name is Sara and I am investigating ALT-002.",
+    "second_process": "What is my name, and which alert am I investigating?",
+    "recall_checks": {"name": ["Sara"], "alert_id": ["ALT-002"]}
+  }
+}

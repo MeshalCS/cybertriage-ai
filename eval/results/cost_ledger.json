@@ -1,0 +1,20 @@
+{
+  "description": "Measured API usage of M2/M3 live experiments (from usage_metadata; not estimated).",
+  "entries": [
+    {
+      "stage": "stage-06",
+      "results_file": "stage06_live_20261109T085542Z.json",
+      "timestamp_utc": "2026-11-09T08:55:42.331488+00:00",
+      "note": "stage06-checkpointer-threads-and-trimming",
+      "llm_calls": 110,
+      "usage_complete": true,
+      "input_tokens": 118537,
+      "output_tokens": 4250,
+      "cached_input_tokens": 54784,
+      "total_tokens": 122787,
+      "cost_usd": 0.03778
+    }
+  ],
+  "total_cost_usd_measured": 0.03778,
+  "entries_without_cost": 0
+}

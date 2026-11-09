@@ -546,6 +546,21 @@ def run_stage05() -> Path:
 RUNNERS = {1: run_stage01, 2: run_stage02, 3: run_stage03, 4: run_stage04, 5: run_stage05}
 
 
+def _stage_module_runner(stage: int):
+    """Stage 6+ runners live in scripts/experiments/stageNN.py and are imported on demand."""
+
+    def runner() -> Path:
+        import importlib
+
+        return importlib.import_module(f"scripts.experiments.stage{stage:02d}").run()
+
+    return runner
+
+
+M2_M3_STAGES = (6,)
+RUNNERS.update({stage: _stage_module_runner(stage) for stage in M2_M3_STAGES})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=int, choices=RUNNERS)

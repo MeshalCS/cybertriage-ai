@@ -1,0 +1,83 @@
+{
+  "stage": "stage-06",
+  "experiment_id": "stage06-checkpointer-threads-and-trimming",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-11-09T08:55:42.322950+00:00",
+  "inputs_file": "eval/stage06_conversations.json",
+  "latest_live_results_file": "stage06_live_20261109T085542Z.json",
+  "latest_live_summary": {
+    "four_turn": {
+      "no_checkpointer_turn3": {
+        "host_of_ALT-002": false
+      },
+      "no_checkpointer_turn4": {
+        "name": false,
+        "team": false,
+        "alert_id": false
+      },
+      "same_thread_turn3": {
+        "host_of_ALT-002": true
+      },
+      "same_thread_turn4": {
+        "name": true,
+        "team": true,
+        "alert_id": true
+      },
+      "new_thread_per_turn_turn3": {
+        "host_of_ALT-002": false
+      },
+      "new_thread_per_turn_turn4": {
+        "name": false,
+        "team": false,
+        "alert_id": false
+      }
+    },
+    "state_after_three_turns": {
+      "after_turn": 3,
+      "thread_id": "s6-20261109T085347Z-same",
+      "message_count": 8,
+      "state_history_length": 14
+    },
+    "fifteen_turn_answer_node_input_tokens": {
+      "trimmed": [
+        67,
+        735,
+        1500,
+        1990,
+        2463,
+        3242,
+        1283,
+        3117,
+        4716,
+        3208,
+        6169,
+        2781,
+        6256,
+        2913,
+        2806
+      ],
+      "untrimmed": [
+        67,
+        741,
+        1504,
+        1980,
+        2461,
+        3269,
+        1695,
+        4235,
+        6285,
+        4090,
+        8691,
+        4400,
+        9637,
+        5070,
+        5092
+      ]
+    },
+    "restart_recall_checks": {
+      "name": true,
+      "alert_id": true
+    }
+  }
+}
