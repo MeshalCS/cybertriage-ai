@@ -62,8 +62,21 @@
       "cached_input_tokens": 71680,
       "total_tokens": 200598,
       "cost_usd": 0.074172
+    },
+    {
+      "stage": "stage-10",
+      "results_file": "stage10_live_20261109T094240Z.json",
+      "timestamp_utc": "2026-11-09T09:42:40.482121+00:00",
+      "note": "stage10-direct-vs-workflow-vs-agent-vs-hybrid",
+      "llm_calls": 314,
+      "usage_complete": true,
+      "input_tokens": 195410,
+      "output_tokens": 25658,
+      "cached_input_tokens": 31104,
+      "total_tokens": 221068,
+      "cost_usd": 0.109889
     }
   ],
-  "total_cost_usd_measured": 0.175672,
+  "total_cost_usd_measured": 0.285561,
   "entries_without_cost": 0
 }

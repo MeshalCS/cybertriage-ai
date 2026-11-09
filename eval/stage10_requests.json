@@ -1,0 +1,47 @@
+{
+  "stage": "stage-10",
+  "experiment": "stage10-direct-vs-workflow-vs-agent-vs-hybrid",
+  "model": "${OPENAI_MODEL:-gpt-4.1-mini}",
+  "versions": {
+    "direct": "one LLM call, no tools (build_direct_graph)",
+    "workflow": "intent router + one tool round or workflow RAG, no loops (build_workflow_graph)",
+    "agent": "ReAct loop with all read tools for every request (build_agent_graph)",
+    "hybrid": "complexity router: simple -> direct, predictable -> workflow, complex -> planner (build_hybrid_graph(memory=False))"
+  },
+  "task_success_rule": "Automatic: success when every group in 'checks' has at least one alternative in the answer (case-insensitive). Facts come from data/alerts.json and data/policies. A student review field is kept per row.",
+  "expected_route": {"simple": "direct_answer", "predictable": "workflow", "complex": "planner"},
+  "requests": [
+    {"id": "S01", "class": "simple", "request": "What is password spraying?", "checks": [["common password", "commonly used password", "few passwords", "small number of passwords", "single password", "one password", "same password", "a few common"]]},
+    {"id": "S02", "class": "simple", "request": "What does a SIEM do?", "checks": [["log"], ["collect", "aggregat", "correlat", "centraliz", "centralis"]]},
+    {"id": "S03", "class": "simple", "request": "Explain lateral movement in one short paragraph.", "checks": [["network", "systems", "hosts", "machines"]]},
+    {"id": "S04", "class": "simple", "request": "What is the difference between an IDS and an IPS?", "checks": [["detect"], ["prevent", "block"]]},
+    {"id": "S05", "class": "simple", "request": "What is multi-factor authentication?", "checks": [["two or more", "multiple", "more than one", "second", "two different", "additional"]]},
+    {"id": "S06", "class": "simple", "request": "What does command and control (C2) mean in an attack?", "checks": [["compromised", "infected", "remote"]]},
+    {"id": "S07", "class": "simple", "request": "Why do attackers use encoded PowerShell commands?", "checks": [["obfuscat", "hide", "evade", "evasion", "conceal", "bypass", "avoid detection"]]},
+    {"id": "S08", "class": "simple", "request": "What is a false positive in alert triage?", "checks": [["benign", "not malicious", "harmless", "legitimate", "no actual threat", "not a real", "incorrectly", "not an actual"]]},
+    {"id": "S09", "class": "simple", "request": "What is data exfiltration?", "checks": [["unauthori"], ["transfer", "copy", "copying", "moving", "theft", "stealing", "removal", "extract"]]},
+    {"id": "S10", "class": "simple", "request": "What is privilege escalation?", "checks": [["higher", "elevated", "greater", "more"], ["privilege", "permission", "access", "rights"]]},
+
+    {"id": "P01", "class": "predictable", "request": "What is the severity of ALT-002?", "checks": [["high"]], "expected_tools": ["get_alert"]},
+    {"id": "P02", "class": "predictable", "request": "Which host raised ALT-012?", "checks": [["SYNTH-FS-002"]], "expected_tools": ["get_alert"]},
+    {"id": "P03", "class": "predictable", "request": "How many critical alerts are in the dataset?", "checks": [["4 critical", "four critical", "critical alerts: 4", "critical: 4", "4 alerts", "four alerts", "is 4", "are 4", "**4**"]], "expected_tools": ["get_alert_statistics"]},
+    {"id": "P04", "class": "predictable", "request": "List the alerts on host SYNTH-WS-014.", "checks": [["ALT-014"]], "expected_tools": ["get_host_alerts"]},
+    {"id": "P05", "class": "predictable", "request": "What is the status of ALT-006?", "checks": [["open"]], "expected_tools": ["get_alert"]},
+    {"id": "P06", "class": "predictable", "request": "Which high-severity alerts are currently open? Give their IDs.", "checks": [["ALT-008"], ["ALT-011"], ["ALT-019"]], "expected_tools": ["get_alerts_by_severity"]},
+    {"id": "P07", "class": "predictable", "request": "Who must approve isolating a workstation?", "checks": [["Tier 2"]], "expected_tools": ["search_policies"]},
+    {"id": "P08", "class": "predictable", "request": "How long are PowerShell logs kept?", "checks": [["180 days"]], "expected_tools": ["search_policies"]},
+    {"id": "P09", "class": "predictable", "request": "What is the acknowledgement deadline for a high-severity alert?", "checks": [["30 minutes"]], "expected_tools": ["search_policies"]},
+    {"id": "P10", "class": "predictable", "request": "Which alerts share an indicator with ALT-002?", "checks": [["ALT-009"]], "expected_tools": ["get_related_alerts"]},
+
+    {"id": "C01", "class": "complex", "request": "Investigate ALT-016: get the alert, find related alerts, and tell me which hosts are involved.", "checks": [["ALT-001"], ["SYNTH-WS-016"], ["SYNTH-WS-001"]]},
+    {"id": "C02", "class": "complex", "request": "For every open critical alert, give its host and category, and say which of our policies decides whether it must be escalated.", "checks": [["ALT-001"], ["ALT-006"], ["SYNTH-WS-001"], ["SYNTH-FS-001"], ["escalation"]]},
+    {"id": "C03", "class": "complex", "request": "Compare ALT-002 and ALT-009, check whether they are related, and give the password-spray blocking rule from our playbook.", "checks": [["ALT-002"], ["ALT-009"], ["24 hours"]]},
+    {"id": "C04", "class": "complex", "request": "List the medium-severity alerts that are still open with each one's host, and say how quickly each must be triaged under our SLA.", "checks": [["ALT-004"], ["ALT-010"], ["ALT-014"], ["SYNTH-WS-004"], ["SYNTH-APP-004"], ["SYNTH-WS-014"], ["1 business day", "one business day"]]},
+    {"id": "C05", "class": "complex", "request": "Find all alerts in the data exfiltration category with their severities, and tell me the immediate actions our exfiltration playbook requires.", "checks": [["ALT-006"], ["ALT-012"], ["ALT-019"], ["block"]]},
+    {"id": "C06", "class": "complex", "request": "Investigate ALT-008: retrieve it, check whether any other alert is on the same host, and tell me what our script execution policy says about unsigned scripts in temporary folders.", "checks": [["SYNTH-WS-008"], ["suspicious"]]},
+    {"id": "C07", "class": "complex", "request": "Give me a triage priority list of all open alerts with severity high or critical, ordered by severity, with each alert's host.", "checks": [["ALT-001"], ["ALT-006"], ["ALT-008"], ["ALT-011"], ["ALT-019"]]},
+    {"id": "C08", "class": "complex", "request": "ALT-005 shows an unexpected admin group change. Retrieve it, tell me whether our privileged access policy would flag such a change, and who must be told if a break-glass account was involved.", "checks": [["SYNTH-SRV-002"], ["IR Lead", "Incident Response Lead", "Incident Response (IR) Lead"]]},
+    {"id": "C09", "class": "complex", "request": "Summarise the brute-force situation: list every brute-force alert with its status, identify the one with a successful sign-in after failures, and give the actions our playbook requires for it.", "checks": [["ALT-002"], ["ALT-009"], ["ALT-015"], ["reset"], ["revoke"]]},
+    {"id": "C10", "class": "complex", "request": "For host SYNTH-FS-001, list its alerts, decide whether the exfiltration playbook's size threshold is exceeded, and say who must be informed if personal data may be involved.", "checks": [["ALT-006"], ["420 MB", "420MB"], ["100 MB", "100MB"], ["privacy officer"]]}
+  ]
+}

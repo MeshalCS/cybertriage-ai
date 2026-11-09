@@ -1,0 +1,190 @@
+{
+  "stage": "stage-10",
+  "experiment_id": "stage10-direct-vs-workflow-vs-agent-vs-hybrid",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-11-09T09:42:40.461927+00:00",
+  "inputs_file": "eval/stage10_requests.json",
+  "latest_live_results_file": "stage10_live_20261109T094240Z.json",
+  "latest_live_summary": {
+    "versions": {
+      "direct": {
+        "requests": 30,
+        "task_success_rate": 0.367,
+        "by_class": {
+          "simple": 1.0,
+          "predictable": 0.1,
+          "complex": 0.0
+        },
+        "mean_tokens": 228.5,
+        "mean_latency_seconds": 1.73,
+        "mean_cost_usd": 0.0002583,
+        "cost_per_1000_requests_usd": 0.258,
+        "mean_llm_calls": 1.0,
+        "tool_calls": 0,
+        "errors": 0,
+        "usage": {
+          "llm_calls": 30,
+          "usage_complete": true,
+          "input_tokens": 2684,
+          "output_tokens": 4171,
+          "cached_input_tokens": 0,
+          "total_tokens": 6855,
+          "cost_usd": 0.007748
+        },
+        "by_class_mean_tokens": {
+          "simple": 217.9,
+          "predictable": 166.0,
+          "complex": 301.6
+        },
+        "by_class_mean_latency": {
+          "simple": 1.902,
+          "predictable": 1.222,
+          "complex": 2.067
+        }
+      },
+      "workflow": {
+        "requests": 30,
+        "task_success_rate": 0.867,
+        "by_class": {
+          "simple": 1.0,
+          "predictable": 1.0,
+          "complex": 0.6
+        },
+        "mean_tokens": 1297.8,
+        "mean_latency_seconds": 3.182,
+        "mean_cost_usd": 0.0007349,
+        "cost_per_1000_requests_usd": 0.735,
+        "mean_llm_calls": 2.53,
+        "tool_calls": 27,
+        "errors": 0,
+        "usage": {
+          "llm_calls": 76,
+          "usage_complete": true,
+          "input_tokens": 33537,
+          "output_tokens": 5396,
+          "cached_input_tokens": 0,
+          "total_tokens": 38933,
+          "cost_usd": 0.022048
+        },
+        "by_class_mean_tokens": {
+          "simple": 506.5,
+          "predictable": 1103.5,
+          "complex": 2283.3
+        },
+        "by_class_mean_latency": {
+          "simple": 2.253,
+          "predictable": 2.859,
+          "complex": 4.434
+        }
+      },
+      "agent": {
+        "requests": 30,
+        "task_success_rate": 0.9,
+        "by_class": {
+          "simple": 0.9,
+          "predictable": 1.0,
+          "complex": 0.8
+        },
+        "mean_tokens": 2413.8,
+        "mean_latency_seconds": 2.724,
+        "mean_cost_usd": 0.000985,
+        "cost_per_1000_requests_usd": 0.985,
+        "mean_llm_calls": 2.2,
+        "tool_calls": 45,
+        "errors": 0,
+        "usage": {
+          "llm_calls": 66,
+          "usage_complete": true,
+          "input_tokens": 67800,
+          "output_tokens": 4613,
+          "cached_input_tokens": 16512,
+          "total_tokens": 72413,
+          "cost_usd": 0.02955
+        },
+        "by_class_mean_tokens": {
+          "simple": 1160.4,
+          "predictable": 1269.6,
+          "complex": 4811.3
+        },
+        "by_class_mean_latency": {
+          "simple": 2.142,
+          "predictable": 1.923,
+          "complex": 4.106
+        }
+      },
+      "hybrid": {
+        "requests": 30,
+        "task_success_rate": 0.933,
+        "by_class": {
+          "simple": 1.0,
+          "predictable": 1.0,
+          "complex": 0.8
+        },
+        "mean_tokens": 3428.9,
+        "mean_latency_seconds": 6.443,
+        "mean_cost_usd": 0.0016848,
+        "cost_per_1000_requests_usd": 1.685,
+        "mean_llm_calls": 4.73,
+        "tool_calls": 44,
+        "errors": 0,
+        "usage": {
+          "llm_calls": 142,
+          "usage_complete": true,
+          "input_tokens": 91389,
+          "output_tokens": 11478,
+          "cached_input_tokens": 14592,
+          "total_tokens": 102867,
+          "cost_usd": 0.050543
+        },
+        "by_class_mean_tokens": {
+          "simple": 438.4,
+          "predictable": 1320.5,
+          "complex": 8527.8
+        },
+        "by_class_mean_latency": {
+          "simple": 2.35,
+          "predictable": 4.067,
+          "complex": 12.913
+        }
+      }
+    },
+    "routing": {
+      "accuracy": 0.967,
+      "confusion": {
+        "simple": {
+          "simple": 10
+        },
+        "predictable": {
+          "predictable": 10
+        },
+        "complex": {
+          "complex": 9,
+          "predictable": 1
+        }
+      },
+      "misroutes": [
+        {
+          "id": "C04",
+          "class": "complex",
+          "predicted": "predictable",
+          "direction": "too simple",
+          "hybrid_success": true,
+          "hybrid_tokens": 2832,
+          "hybrid_latency": 5.887
+        }
+      ],
+      "hybrid_failed_where_another_version_succeeded": [
+        {
+          "id": "C08",
+          "class": "complex",
+          "route": "planner",
+          "won_by": [
+            "workflow",
+            "agent"
+          ]
+        }
+      ]
+    }
+  }
+}

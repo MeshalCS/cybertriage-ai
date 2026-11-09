@@ -151,3 +151,40 @@ def test_stage09_runner_compares_versions_and_writes_a_plan_trace(monkeypatch, t
     trace = (tmp_path / "trace.md").read_text()
     assert "`planner`" in trace and "`replanner`" in trace
     assert captured["payload"]["usage_total"]["llm_calls"] > 0
+
+
+def test_stage10_runner_summarises_four_versions_and_draws_the_chart(monkeypatch, tmp_path, offline_rag):
+    from app.nodes import AnalystProfile, Complexity, PolicyAwareIntentClassification
+    from app.planning import Decision, Plan
+    from scripts.experiments import stage10
+
+    def structured(schema, messages):
+        text = messages[-1].content
+        if schema is Complexity:
+            level = "simple" if text.startswith(("What is", "Why", "Explain", "What does")) else (
+                "complex" if len(text) > 80 else "predictable")
+            return Complexity(level=level)
+        if schema is PolicyAwareIntentClassification:
+            return PolicyAwareIntentClassification(intent="alert_explanation")
+        if schema is Plan:
+            return Plan(steps=["one step"])
+        if schema is Decision:
+            return Decision(done=True, final_answer="ALT-001 ALT-006 SYNTH-WS-001")
+        return AnalystProfile()
+
+    captured = {}
+    monkeypatch.setattr(stage10, "persist_live", lambda stage, eid, payload, md, inputs: captured.update(payload=payload, md=md) or tmp_path / "x.json")
+    monkeypatch.setattr(stage10, "FIGURE", tmp_path / "figures" / "chart.svg")
+    monkeypatch.setattr(stage10, "ROOT", tmp_path)
+    install(monkeypatch, FakeChat(respond=lambda messages, tools: AIMessage(content="high SYNTH-FS-002 ALT-014"), structured=structured,
+                                  fake_model_name="gpt-4.1-mini-fake"),
+            ("app.nodes", "app.planning"))
+    stage10.run()
+    versions = captured["payload"]["summary"]["versions"]
+    assert set(versions) == {"direct", "workflow", "agent", "hybrid"}
+    assert all(s["requests"] == 30 for s in versions.values())
+    routing = captured["payload"]["summary"]["routing"]
+    assert sum(sum(row.values()) for row in routing["confusion"].values()) == 30
+    svg = (tmp_path / "figures" / "chart.svg").read_text()
+    assert svg.startswith("<svg") and svg.count("<circle") == 8 and "prefers-color-scheme: dark" in svg
+    assert all(row["task_success_student"] is None for row in captured["payload"]["rows"])
