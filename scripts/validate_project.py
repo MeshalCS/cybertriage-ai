@@ -29,6 +29,8 @@ INPUT_CHECKS = {
     "eval/stage09_long_requests.json": lambda d: len(d["requests"]) == 8,
     "eval/stage10_requests.json": lambda d: len(d["requests"]) == 30 and all(
         sum(r["class"] == c for r in d["requests"]) == 10 for c in ("simple", "predictable", "complex")),
+    "eval/stage11_approval_requests.json": lambda d: sum(r["expects_write"] for r in d["requests"]) == 10
+        and sum(not r["expects_write"] for r in d["requests"]) == 10,
 }
 M2_FILES = [
     "notes/M2_M3_requirements_matrix.md", "notes/stage06.md", "notes/stage07.md", "notes/stage08.md", "notes/stage09.md",
@@ -40,6 +42,13 @@ M2_FILES = [
     "tests/test_stage10.py", "tests/test_experiments_m2.py", "eval/results/cost_ledger.json",
     "eval/review/stage08_groundedness.json",
 ] + [f"diagrams/stage{n:02d}.mmd" for n in range(6, 11)]
+M3_FILES = [
+    "notes/stage11.md", "notes/stage12.md", "notes/stage13.md", "notes/M3_progress_note.md", "notes/M3_report.md",
+    "notes/M3_final_audit.md", "notes/M3_student_review_packet.md", "app/monitor.py", "eval/summary.py",
+    "eval/run_eval.py", "eval/testset.jsonl", "scripts/check_langsmith.py", "tests/test_stage11.py",
+    "tests/test_stage12.py", "tests/test_stage13.py", "eval/results/stage13/report.json", "eval/results/stage13/report.md",
+    "eval/review/stage13_hand_grading.json",
+] + [f"diagrams/stage{n:02d}.mmd" for n in range(11, 14)]
 # Fields that only a human may fill. They must stay null until the student reviews them.
 HUMAN_FIELDS = {6: [], 7: [], 8: ["groundedness"], 9: ["plan_complete_student"], 10: ["task_success_student"]}
 REVIEW_SHEETS = {8: "stage08_groundedness.json", 9: "stage09_plan_completion.json", 10: "stage10_task_success.json"}
@@ -76,9 +85,14 @@ def check_inputs() -> None:
 
 
 def check_files(last: int) -> None:
-    required = M2_FILES if last >= 10 else []
-    missing = [path for path in required if not (ROOT / path).is_file()]
-    report("FAIL" if missing else "PASS", f"required M2 evidence files ({len(required)})", ", ".join(missing))
+    for label, required in (("M2", M2_FILES if last >= 10 else []), ("M3", M3_FILES if last >= 13 else [])):
+        if required:
+            missing = [path for path in required if not (ROOT / path).is_file()]
+            report("FAIL" if missing else "PASS", f"required {label} evidence files ({len(required)})", ", ".join(missing))
+    if last >= 13:
+        cases = [json.loads(line) for line in (ROOT / "eval/testset.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        ok = len(cases) >= 40 and sum(c["should_abstain"] for c in cases) >= 5 and len({c["route"] for c in cases}) == 6
+        report("PASS" if ok else "FAIL", "Stage 13 test set: >= 40 cases, every route, >= 5 refusals", f"{len(cases)} cases")
 
 
 def check_tags(last: int) -> None:
@@ -109,6 +123,12 @@ def check_builders_unchanged(last: int) -> None:
     if last >= 10:
         builders[10] = ["build_stage10_graph", "build_hybrid_graph", "build_direct_graph", "build_workflow_graph",
                         "build_planner_subgraph", "build_architecture_versions"]
+    if last >= 11:
+        builders[11] = ["build_stage11_graph", "build_oversight_agent_graph", "build_oversight_planner_subgraph"]
+    if last >= 12:
+        builders[12] = ["build_stage12_graph"]
+    if last >= 13:
+        builders[13] = ["build_stage13_graph"]
     for n, names in builders.items():
         tagged = git("show", f"stage-{n:02d}:app/graph.py")
         changed, notes = [], []
@@ -130,9 +150,10 @@ def check_builders_unchanged(last: int) -> None:
 
 def check_results(last: int) -> None:
     ledger = json.loads((ROOT / "eval/results/cost_ledger.json").read_text(encoding="utf-8"))
-    total = ledger["total_cost_usd_measured"]
-    report("PASS" if total <= BUDGET_USD else "FAIL", "measured API spend within budget", f"USD {total:.4f} of {BUDGET_USD}")
-    for n in range(6, last + 1):
+    total = ledger.get("total_cost_usd_including_estimates", ledger["total_cost_usd_measured"])
+    report("PASS" if total <= BUDGET_USD else "FAIL", "API spend within budget (measured + labelled upper-bound estimates)",
+           f"USD {total:.4f} of {BUDGET_USD} (measured {ledger['total_cost_usd_measured']:.4f})")
+    for n in range(6, min(last, 12) + 1):
         manifest_path = ROOT / f"eval/results/stage{n:02d}.json"
         if not manifest_path.is_file():
             report("FAIL", f"Stage {n} results manifest")
@@ -155,6 +176,27 @@ def check_results(last: int) -> None:
             pending = sum(item.get(field) is None for item in items)
             report("NEEDS STUDENT REVIEW" if pending else "PASS", f"Stage {n} review sheet {sheet_path.name}",
                    f"{pending} of {len(items)} pending")
+
+
+def check_stage13(last: int) -> None:
+    if last < 13:
+        return
+    report_path = ROOT / "eval/results/stage13/report.json"
+    if not report_path.is_file():
+        report("FAIL", "Stage 13 evaluation report")
+        return
+    data = json.loads(report_path.read_text(encoding="utf-8"))
+    runs = {version: stats["runs"] for version, stats in data["versions"].items()}
+    complete = all(runs.get(v) == [1, 2, 3] for v in ("stage03", "stage05", "stage10", "stage12", "stage13"))
+    report("PASS" if complete else "FAIL", "Stage 13: versions 3, 5, 10, 12 and 13 evaluated 3 times each", str(runs))
+    report("PASS" if data.get("fix_comparison") else "FAIL", "Stage 13: fix re-evaluated against the previous version")
+    sheet = json.loads((ROOT / "eval/review/stage13_hand_grading.json").read_text(encoding="utf-8"))
+    pending = sum(item.get("human_correct") is None for item in sheet["items"])
+    report("NEEDS STUDENT REVIEW" if pending else "PASS", "Stage 13 judge validation (hand grading of 20 answers)",
+           f"{pending} of {len(sheet['items'])} pending")
+    check = subprocess.run([sys.executable, "scripts/check_langsmith.py"], cwd=ROOT, capture_output=True, text=True)
+    report({0: "PASS", 2: "BLOCKED"}.get(check.returncode, "FAIL"), "Stage 12 LangSmith tracing",
+           check.stdout.strip().splitlines()[-1][:120] if check.stdout.strip() else "")
 
 
 def check_security() -> None:
@@ -204,6 +246,7 @@ def main() -> int:
     check_tags(last)
     check_builders_unchanged(last)
     check_results(last)
+    check_stage13(last)
     check_security()
     if args.historical:
         check_historical_suites(last)

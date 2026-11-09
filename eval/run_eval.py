@@ -17,7 +17,9 @@ import random
 import statistics
 import subprocess
 import sys
+import time
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +46,22 @@ CATEGORIES = ("misroute", "wrong tool", "bad arguments", "retrieval miss", "hall
 GAVE_UP_MARKERS = ("could you please", "please provide", "please specify", "i don't have access", "i do not have access",
                    "step budget", "the plan was stopped", "i don't have specific", "i do not have specific")
 TOOL_ERROR_MARKERS = ("'error'", '"error"', "Error:")
+# Failures of the model API or the network say nothing about the system under test. A case that hits
+# one is retried with backoff; if it keeps failing, the run is aborted and NOT saved, so it is redone.
+# Matched against exception class names in the recorded repr (e.g. "OpenAIConnectionError('Connection error.')"),
+# not against message text, so an ordinary error that merely mentions a connection is still scored as a failure.
+INFRA_ERROR_MARKERS = ("APIConnectionError", "OpenAIConnectionError", "APITimeoutError", "RateLimitError",
+                       "InternalServerError", "ServiceUnavailableError", "ConnectError", "ConnectTimeout", "ReadTimeout")
+INFRA_BACKOFF_S = (20, 60, 180)
+ABORTED_DIR_NAME = "aborted"
+
+
+class InfrastructureError(RuntimeError):
+    """The model API was unreachable for a case even after retries; the run must not be saved."""
+
+
+def is_infrastructure_error(text) -> bool:
+    return bool(text) and any(marker in str(text) for marker in INFRA_ERROR_MARKERS)
 
 JUDGE_PROMPT = (
     "You grade a SOC alert-triage assistant that works on SYNTHETIC alert data and the SOC's written policies. "
@@ -61,10 +79,16 @@ class Verdict(BaseModel):
 
 def judge_answer(question: str, reference: str, answer: str, callbacks=None) -> Verdict:
     judge = llm.get_model().with_structured_output(Verdict)
-    return judge.invoke(
-        [SystemMessage(content=JUDGE_PROMPT), HumanMessage(content=f"QUESTION: {question}\nREFERENCE: {reference}\nANSWER: {answer}")],
-        {"callbacks": callbacks or []},
-    )
+    messages = [SystemMessage(content=JUDGE_PROMPT), HumanMessage(content=f"QUESTION: {question}\nREFERENCE: {reference}\nANSWER: {answer}")]
+    for attempt in range(len(INFRA_BACKOFF_S) + 1):
+        try:
+            return judge.invoke(messages, {"callbacks": callbacks or []})
+        except Exception as error:
+            if not is_infrastructure_error(repr(error)):
+                raise
+            if attempt == len(INFRA_BACKOFF_S):
+                raise InfrastructureError(f"judge unreachable: {error!r}") from error
+            time.sleep(INFRA_BACKOFF_S[attempt])
 
 
 def version_registry() -> dict:
@@ -172,20 +196,34 @@ def evaluate(version: str, run_index: int, cases: list[dict] | None = None, *, u
     graph = info["builder"]()
     TRACE_DIR.mkdir(parents=True, exist_ok=True)
     log = TRACE_DIR / f"{version}_run{run_index}.jsonl"
+    if log.exists():  # left by an aborted attempt: keep it as evidence, never mix it into this run
+        aborted = TRACE_DIR / ABORTED_DIR_NAME
+        aborted.mkdir(exist_ok=True)
+        log.rename(aborted / f"{log.stem}_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.jsonl")
     judge_usage = UsageCollector()
     rows = []
     for case in cases:
-        config = {"configurable": {"thread_id": f"eval-{version}-r{run_index}-{case['id']}"}} if info["checkpointed"] else {}
-        context = Context(user_id="eval") if info["checkpointed"] else None
-        records = [run_traced(graph, {"messages": [HumanMessage(case["input"])]}, config, context, log=log,
-                              version=version, recursion_limit=info["limit"])]
-        decisions = []
-        while records[-1]["_interrupts"] and len(decisions) < MAX_DECISIONS:
-            decision = ({"action": "approve"} if case["expects_write"]
-                        else {"action": "reject", "reason": "evaluation: this request did not ask for a change"})
-            decisions.append(decision)
-            records.append(run_traced(graph, Command(resume=decision), config, context, log=log, version=version, recursion_limit=info["limit"]))
+        for attempt in range(len(INFRA_BACKOFF_S) + 1):
+            suffix = f"-retry{attempt}" if attempt else ""
+            config = {"configurable": {"thread_id": f"eval-{version}-r{run_index}-{case['id']}{suffix}"}} if info["checkpointed"] else {}
+            context = Context(user_id="eval") if info["checkpointed"] else None
+            records = [run_traced(graph, {"messages": [HumanMessage(case["input"])]}, config, context, log=log,
+                                  version=version, recursion_limit=info["limit"])]
+            decisions = []
+            while records[-1]["_interrupts"] and len(decisions) < MAX_DECISIONS:
+                decision = ({"action": "approve"} if case["expects_write"]
+                            else {"action": "reject", "reason": "evaluation: this request did not ask for a change"})
+                decisions.append(decision)
+                records.append(run_traced(graph, Command(resume=decision), config, context, log=log, version=version, recursion_limit=info["limit"]))
+            infra = [record.get("error") for record in records if is_infrastructure_error(record.get("error"))]
+            if not infra:
+                break
+            if attempt == len(INFRA_BACKOFF_S):
+                raise InfrastructureError(f"{version} run {run_index}, case {case['id']}: {infra[0]}")
+            print(f"infrastructure error on {case['id']} ({infra[0][:80]}); retrying in {INFRA_BACKOFF_S[attempt]} s", file=sys.stderr)
+            time.sleep(INFRA_BACKOFF_S[attempt])
         row = score_case(case, info, records, decisions)
+        row["infrastructure_retries"] = attempt
         if use_judge and row["answer"]:
             verdict = judge_answer(case["input"], case["reference"], row["answer"], callbacks=[judge_usage])
             row["correct"], row["judge_reason"] = verdict.correct, verdict.reason
@@ -373,7 +411,11 @@ def run_default(versions: list[str] | None = None, runs: int = RUNS) -> dict:
             if (RESULTS_DIR / f"{version}_run{run_index}.json").is_file():
                 print(f"skip {version} run {run_index} (already saved)")
                 continue
-            result = evaluate(version, run_index)
+            try:
+                result = evaluate(version, run_index)
+            except InfrastructureError as error:
+                print(f"ABORTED {version} run {run_index}, nothing saved: {error}. Re-run to resume.", file=sys.stderr)
+                raise
             from scripts.experiments.common import append_ledger
 
             append_ledger(13, f"stage13/{version}_run{run_index}.json", run_usage(result), f"evaluation {version} run {run_index}")

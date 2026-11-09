@@ -125,3 +125,59 @@ def test_hand_grading_sheet_is_blind(monkeypatch, tmp_path):
     sheet = json.loads((tmp_path / "sheet.json").read_text())
     assert len(sheet["items"]) == 20 and {item["version"] for item in sheet["items"]} == {"stage03", "stage05", "stage10", "stage12"}
     assert all("correct" not in item and "judge_reason" not in item and item["human_correct"] is None for item in sheet["items"])
+
+
+class APIConnectionError(Exception):
+    """Stands in for openai.APIConnectionError (only the class name matters to the harness)."""
+
+
+def flaky_fake(failures: int, error=APIConnectionError):
+    state = {"left": failures}
+    base = judged_fake()
+
+    def respond(messages, tools):
+        if state["left"] > 0:
+            state["left"] -= 1
+            raise error("Connection error.")
+        return AIMessage(content="ALT-004 uses port 8448.")
+
+    return FakeChat(respond=respond, structured=base.structured, fake_model_name="gpt-4.1-mini-fake")
+
+
+def isolate_results(monkeypatch, tmp_path):
+    monkeypatch.setattr(run_eval, "RESULTS_DIR", tmp_path / "results")
+    monkeypatch.setattr(run_eval, "TRACE_DIR", tmp_path / "traces")
+    monkeypatch.setattr(run_eval, "ROOT", tmp_path)
+    monkeypatch.setattr(run_eval, "INFRA_BACKOFF_S", (0, 0, 0))
+    monkeypatch.setenv("CYBERTRIAGE_ACTION_LOG", str(tmp_path / "actions.jsonl"))
+
+
+def test_a_transient_api_failure_is_retried_and_the_run_saved(monkeypatch, tmp_path):
+    isolate_results(monkeypatch, tmp_path)
+    install(monkeypatch, flaky_fake(failures=1), ("app.nodes", "app.planning", "app.llm"))
+    cases = [case for case in run_eval.load_cases() if case["id"] == "G05"]
+    result = run_eval.evaluate("stage12", 1, cases)
+    assert result["rows"][0]["infrastructure_retries"] == 1 and result["rows"][0]["status"] == "ok"
+    assert (tmp_path / "results" / "stage12_run1.json").is_file()
+
+
+def test_a_persistent_api_failure_aborts_without_saving(monkeypatch, tmp_path):
+    isolate_results(monkeypatch, tmp_path)
+    install(monkeypatch, flaky_fake(failures=99), ("app.nodes", "app.planning", "app.llm"))
+    cases = [case for case in run_eval.load_cases() if case["id"] == "G05"]
+    with pytest.raises(run_eval.InfrastructureError):
+        run_eval.evaluate("stage12", 1, cases)
+    assert not (tmp_path / "results" / "stage12_run1.json").exists()
+    # a later attempt moves the partial trace aside instead of appending to it
+    install(monkeypatch, flaky_fake(failures=0), ("app.nodes", "app.planning", "app.llm"))
+    run_eval.evaluate("stage12", 1, cases)
+    assert list((tmp_path / "traces" / "aborted").glob("stage12_run1_*.jsonl"))
+    assert len((tmp_path / "traces" / "stage12_run1.jsonl").read_text().splitlines()) == 1
+
+
+def test_ordinary_errors_are_scored_as_system_failures_not_retried(monkeypatch, tmp_path):
+    isolate_results(monkeypatch, tmp_path)
+    install(monkeypatch, flaky_fake(failures=1, error=ValueError), ("app.nodes", "app.planning", "app.llm"))
+    cases = [case for case in run_eval.load_cases() if case["id"] == "G05"]
+    row = run_eval.evaluate("stage12", 1, cases)["rows"][0]
+    assert row["infrastructure_retries"] == 0 and row["status"] == "error" and row["correct"] is False

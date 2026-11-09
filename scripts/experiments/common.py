@@ -127,9 +127,14 @@ def append_ledger(stage: int, results_file: str, usage: dict, note: str = "") ->
     ledger["entries"].append(
         {"stage": f"stage-{stage:02d}", "results_file": results_file, "timestamp_utc": utc_now(), "note": note, **usage}
     )
-    costs = [entry.get("cost_usd") for entry in ledger["entries"]]
-    ledger["total_cost_usd_measured"] = round(sum(cost for cost in costs if cost is not None), 6)
-    ledger["entries_without_cost"] = sum(cost is None for cost in costs)
+    # Measured costs and labelled estimates are kept apart; the budget is checked on their sum.
+    costs = [(entry.get("cost_usd"), bool(entry.get("estimated_upper_bound"))) for entry in ledger["entries"]]
+    measured = round(sum(cost for cost, estimate in costs if cost is not None and not estimate), 6)
+    estimated = round(sum(cost for cost, estimate in costs if cost is not None and estimate), 6)
+    ledger["total_cost_usd_measured"] = measured
+    ledger["total_cost_usd_estimated_upper_bound_added"] = estimated
+    ledger["total_cost_usd_including_estimates"] = round(measured + estimated, 6)
+    ledger["entries_without_cost"] = sum(cost is None for cost, _ in costs)
     LEDGER_PATH.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
 
 
