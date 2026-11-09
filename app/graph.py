@@ -184,3 +184,91 @@ def build_prebuilt_agent(model=None):
             "Never present synthetic records as real incidents."
         ),
     )
+
+
+# ---------------------------------------------------------------- Stage 6+ (M2)
+# The Stage 1-5 builders above are kept unchanged (historical versions).
+from langchain_core.messages import ToolMessage
+from langgraph.checkpoint.memory import InMemorySaver
+
+from app.nodes import (
+    GENERAL_INSTRUCTIONS,
+    MAX_HISTORY_MESSAGES,
+    REACT_INSTRUCTIONS,
+    make_agent_node,
+    make_answer_node,
+)
+
+STEP_BUDGET_MESSAGE = (
+    "I could not complete this investigation within the configured "
+    "step budget. No conclusion should be inferred from this incomplete run."
+)
+DATA_INTENTS = ("alert_explanation", "severity_analysis", "alert_statistics", "investigation")
+
+
+def _compile(builder, checkpointer, persist: bool, **kwargs):
+    if not persist:
+        return builder.compile(**kwargs)
+    return builder.compile(checkpointer=checkpointer or InMemorySaver(), **kwargs)
+
+
+def build_stage06_graph(checkpointer=None, *, persist: bool = True, max_messages=MAX_HISTORY_MESSAGES):
+    """Stage 6: the Stage 5 router and ReAct loop, compiled with a checkpointer.
+
+    ``persist=False`` compiles without a checkpointer (the experiment's baseline).
+    ``max_messages=None`` turns history trimming off.
+    """
+    builder = StateGraph(State)
+    builder.add_node("classify", make_classifier_node(REVISED_INTENT_DESCRIPTIONS))
+    builder.add_node("agent", make_agent_node(TOOLS, instructions=REACT_INSTRUCTIONS, max_messages=max_messages))
+    builder.add_node("tools", ToolNode(TOOLS))
+    builder.add_node("answer_general", make_answer_node(GENERAL_INSTRUCTIONS, max_messages=max_messages))
+    builder.add_edge(START, "classify")
+    builder.add_conditional_edges(
+        "classify",
+        lambda state: state["intent"],
+        {**{intent: "agent" for intent in DATA_INTENTS}, "general": "answer_general"},
+    )
+    builder.add_conditional_edges("agent", tools_condition)
+    builder.add_edge("tools", "agent")
+    builder.add_edge("answer_general", END)
+    return _compile(builder, checkpointer, persist)
+
+
+def _close_incomplete_turn(graph, config: dict, notice: AIMessage) -> None:
+    """After a step-budget stop, answer any dangling tool call and end the turn.
+
+    Without this, the saved thread would end with an AI tool call that has no
+    ToolMessage, and the next model call on the same thread would be rejected.
+    Writing the update as the agent node lets the agent's own edge decide what
+    runs next; the notice has no tool calls, so the Stage 6 thread becomes idle.
+    """
+    state = graph.get_state(config)
+    messages = state.values.get("messages", [])
+    answered = {message.tool_call_id for message in messages if isinstance(message, ToolMessage)}
+    last = messages[-1] if messages else None
+    fills = []
+    if isinstance(last, AIMessage) and last.tool_calls:
+        fills = [
+            ToolMessage(content="Not executed: the step budget ran out.", tool_call_id=call["id"])
+            for call in last.tool_calls
+            if call["id"] not in answered
+        ]
+    as_node = "agent" if "agent" in graph.get_graph().nodes else None
+    graph.update_state(config, {"messages": [*fills, notice]}, as_node=as_node)
+
+
+def invoke_with_budget(graph, inputs, config=None, *, context=None, recursion_limit: int = 12) -> dict:
+    """Invoke any stage graph with a step budget and an explicit incomplete-run result."""
+    run_config = {**(config or {}), "recursion_limit": recursion_limit}
+    try:
+        if context is None:
+            return graph.invoke(inputs, run_config)
+        return graph.invoke(inputs, run_config, context=context)
+    except GraphRecursionError:
+        notice = AIMessage(content=STEP_BUDGET_MESSAGE)
+        thread_id = (run_config.get("configurable") or {}).get("thread_id")
+        if getattr(graph, "checkpointer", None) and thread_id:
+            _close_incomplete_turn(graph, run_config, notice)
+            return {**graph.get_state(run_config).values, "error": "recursion_limit"}
+        return {"messages": [notice], "error": "recursion_limit"}

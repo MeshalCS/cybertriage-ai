@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor Analyst
+  participant G as Stage 6 graph
+  participant CP as Checkpointer (InMemorySaver / SqliteSaver)
+  Analyst->>G: "Hi, my name is Sara ..." (thread t1)
+  G->>CP: save a checkpoint after every super-step
+  G-->>Analyst: reply
+  Analyst->>G: "Please look up alert ALT-002." (thread t1)
+  CP-->>G: load thread t1 (2 messages)
+  G->>G: classify -> agent -> tools(get_alert) -> agent
+  G-->>Analyst: ALT-002 summary
+  Analyst->>G: "Which host was that alert raised on?" (thread t1)
+  CP-->>G: load thread t1 (6 messages, incl. the ToolMessage)
+  G-->>Analyst: "SYNTH-ID-001"
+  Analyst->>G: same question (thread t2)
+  CP-->>G: empty state
+  G-->>Analyst: "Which alert do you mean?"

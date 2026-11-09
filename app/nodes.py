@@ -170,3 +170,80 @@ def react_agent(state: State) -> dict:
     )
     reply = get_model().bind_tools(TOOLS).invoke([prompt, *state["messages"]])
     return {"messages": [reply]}
+
+
+# ---------------------------------------------------------------- Stage 6+ (M2)
+# New node factories. The M1 node functions above are left unchanged so the
+# historical Stage 1-5 builders keep their exact behaviour.
+from langchain_core.messages import HumanMessage, trim_messages
+
+# Stage 6: keep at most this many messages before calling the model.
+# token_counter=len counts messages, not tokens (tutorial Stage 6 note).
+MAX_HISTORY_MESSAGES = 20
+
+REACT_INSTRUCTIONS = (
+    "You investigate synthetic cybersecurity alerts using read-only tools. "
+    "Use tool results as the source of alert facts, never present synthetic "
+    "records as real incidents, and stop when evidence is sufficient."
+)
+GENERAL_INSTRUCTIONS = (
+    "Answer the general cybersecurity concept without claiming access to local records."
+)
+
+
+def trim_history(messages: list, max_messages: int | None = MAX_HISTORY_MESSAGES) -> list:
+    """Return the most recent messages, starting on a human turn.
+
+    Starting on a human message keeps every AI tool call next to its ToolMessage.
+    If one turn alone is longer than the cap, keep that whole turn rather than
+    send a history that begins in the middle of a tool exchange.
+    """
+    messages = list(messages)
+    if not max_messages or len(messages) <= max_messages:
+        return messages
+    trimmed = trim_messages(
+        messages,
+        strategy="last",
+        max_tokens=max_messages,
+        token_counter=len,
+        start_on="human",
+        include_system=True,
+    )
+    if trimmed:
+        return trimmed
+    last_human = max(
+        (index for index, message in enumerate(messages) if isinstance(message, HumanMessage)),
+        default=0,
+    )
+    return messages[last_human:]
+
+
+def make_agent_node(tools, *, instructions: str = REACT_INSTRUCTIONS, max_messages=MAX_HISTORY_MESSAGES):
+    """ReAct agent node that sees a trimmed conversation history (Stage 6)."""
+
+    def agent(state: State) -> dict:
+        history = trim_history(state["messages"], max_messages)
+        reply = get_model().bind_tools(tools).invoke([SystemMessage(content=instructions), *history])
+        return {"messages": [reply]}
+
+    return agent
+
+
+def make_answer_node(instructions: str, *, max_messages=MAX_HISTORY_MESSAGES):
+    """Plain answer node (no tools) over a trimmed conversation history (Stage 6)."""
+
+    def answer(state: State) -> dict:
+        prompt = SystemMessage(
+            content=(
+                "You are a cybersecurity alert investigation assistant. "
+                "All alert records are synthetic training data, never real incidents. "
+                f"{instructions} Do not claim access to local records or invent alert "
+                "facts. State uncertainty when data is unavailable."
+            )
+        )
+        history = trim_history(state["messages"], max_messages)
+        result = get_model().invoke([prompt, *history])
+        reply = result if isinstance(result, AIMessage) else AIMessage(content=result.content)
+        return {"messages": [reply]}
+
+    return answer
