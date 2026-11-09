@@ -77,6 +77,11 @@ def measured_invoke(graph, text: str, config: dict | None = None, *, context=Non
             for message in new_messages
             for call in getattr(message, "tool_calls", [])
         ],
+        # Every tool execution seen by callbacks, including inside nested graphs (Stage 9 executor).
+        "tool_calls_all": [
+            {"name": call["name"], "args": call["args"], "node": call["node"], "error": call["error"]}
+            for call in collector.tool_calls
+        ],
         "new_messages": len(new_messages),
         "thread_messages_after": len(messages) if before or getattr(graph, "checkpointer", None) else None,
         "usage": collector.summary(),

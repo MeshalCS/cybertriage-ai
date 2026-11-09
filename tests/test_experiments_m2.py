@@ -131,3 +131,23 @@ def test_stage08_runner_scores_versions_chunk_sizes_and_routing(monkeypatch, tmp
     sheet = _json.loads((tmp_path / "stage08_groundedness.json").read_text())
     assert len(sheet["items"]) == 30 and all(item["groundedness"] is None for item in sheet["items"])
     assert summary["routing"]["policy_questions_total"] == 18
+
+
+def test_stage09_runner_compares_versions_and_writes_a_plan_trace(monkeypatch, tmp_path, offline_rag):
+    from scripts.experiments import stage09
+    from tests.test_stage09 import PLANNING_MODULES, planning_fake
+
+    captured = {}
+    monkeypatch.setattr(stage09, "persist_live", lambda stage, eid, payload, md, inputs: captured.update(payload=payload, md=md) or tmp_path / "x.json")
+    monkeypatch.setattr(stage09, "TRACE_PATH", tmp_path / "trace.md")
+    monkeypatch.setattr(stage09, "ROOT", tmp_path)
+    install(monkeypatch, planning_fake(), PLANNING_MODULES)
+    stage09.run()
+    summary = captured["payload"]["summary"]
+    assert summary["react_agent"]["requests"] == summary["planner"]["requests"] == 8
+    planner_rows = [row for row in captured["payload"]["rows"] if row["version"] == "planner"]
+    assert all(len(row["executed_steps"]) == 2 for row in planner_rows)
+    assert all(row["plan_complete_student"] is None for row in planner_rows)
+    trace = (tmp_path / "trace.md").read_text()
+    assert "`planner`" in trace and "`replanner`" in trace
+    assert captured["payload"]["usage_total"]["llm_calls"] > 0

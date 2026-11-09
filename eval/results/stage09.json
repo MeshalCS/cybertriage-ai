@@ -1,0 +1,42 @@
+{
+  "stage": "stage-09",
+  "experiment_id": "stage09-react-loop-vs-plan-execute-replan",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-11-09T09:26:58.462371+00:00",
+  "inputs_file": "eval/stage09_long_requests.json",
+  "latest_live_results_file": "stage09_live_20261109T092658Z.json",
+  "latest_live_summary": {
+    "react_agent": {
+      "requests": 8,
+      "plan_complete": 4,
+      "parts_complete": "19/25",
+      "tool_calls": 32,
+      "duplicate_tool_calls": 0,
+      "llm_calls": 26,
+      "total_tokens": 59582,
+      "mean_tokens": 7447.8,
+      "mean_latency_seconds": 5.56,
+      "cost_usd": 0.018853
+    },
+    "planner": {
+      "requests": 8,
+      "plan_complete": 4,
+      "parts_complete": "21/25",
+      "tool_calls": 58,
+      "duplicate_tool_calls": 11,
+      "llm_calls": 91,
+      "total_tokens": 130411,
+      "mean_tokens": 16301.4,
+      "mean_latency_seconds": 16.36,
+      "cost_usd": 0.050431
+    },
+    "planner_not_better_and_more_expensive": [
+      "L1",
+      "L2",
+      "L5",
+      "L6",
+      "L7"
+    ]
+  }
+}

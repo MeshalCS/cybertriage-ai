@@ -49,8 +49,21 @@
       "usage_complete": false,
       "total_tokens": 16263,
       "cost_usd": 0.000325
+    },
+    {
+      "stage": "stage-09",
+      "results_file": "stage09_live_20261109T092658Z.json",
+      "timestamp_utc": "2026-11-09T09:26:58.474316+00:00",
+      "note": "stage09-react-loop-vs-plan-execute-replan",
+      "llm_calls": 128,
+      "usage_complete": true,
+      "input_tokens": 187735,
+      "output_tokens": 12863,
+      "cached_input_tokens": 71680,
+      "total_tokens": 200598,
+      "cost_usd": 0.074172
     }
   ],
-  "total_cost_usd_measured": 0.1015,
+  "total_cost_usd_measured": 0.175672,
   "entries_without_cost": 0
 }

@@ -1,0 +1,62 @@
+{
+  "stage": "stage-09",
+  "experiment": "stage09-react-loop-vs-plan-execute-replan",
+  "model": "${OPENAI_MODEL:-gpt-4.1-mini}",
+  "versions": {
+    "react_agent": "Stage 5 ReAct loop with the grown tool list (RAG_TOOLS), no planner",
+    "planner": "planner -> executor (the same ReAct loop, one step at a time) -> replanner"
+  },
+  "completion_rule": "A part is complete when every group in all_of has at least one alternative in the final answer (case-insensitive). Plan completion = all parts complete. Automatic; 'unchecked' parts need student review.",
+  "requests": [
+    {"id": "L1", "request": "Prepare a shift handover: list every open critical alert with its hostname, say which of them shows data exfiltration indicators, and state how quickly a critical alert must be acknowledged under our triage policy.",
+     "parts": [
+       {"name": "open critical alerts", "all_of": [["ALT-001"], ["ALT-006"]]},
+       {"name": "their hostnames", "all_of": [["SYNTH-WS-001"], ["SYNTH-FS-001"]]},
+       {"name": "acknowledgement deadline", "all_of": [["15 minutes", "15-minute"]]}],
+     "unchecked": ["which alert shows exfiltration indicators (ALT-006)"]},
+    {"id": "L2", "request": "Investigate ALT-001 end to end: retrieve the alert, find related alerts, check what our script execution policy says about encoded PowerShell commands, and say whether the escalation policy requires escalating it to Tier 2.",
+     "parts": [
+       {"name": "related alert", "all_of": [["ALT-016"]]},
+       {"name": "encoded PowerShell rule", "all_of": [["prohibited", "not allowed", "not permitted", "forbidden"]]},
+       {"name": "escalation decision", "all_of": [["Tier 2"]]}],
+     "unchecked": ["whether the escalation conclusion is correct (critical => must escalate)"]},
+    {"id": "L3", "request": "Review the brute-force authentication alerts: find every alert in that category, say which of them are related to each other, and give the lockout threshold and the password-spray blocking rule from our account compromise playbook.",
+     "parts": [
+       {"name": "brute-force alerts", "all_of": [["ALT-002"], ["ALT-009"], ["ALT-015"]]},
+       {"name": "lockout threshold", "all_of": [["5 minutes", "five minutes"]]},
+       {"name": "password-spray block", "all_of": [["24 hours"]]}],
+     "unchecked": ["relationship ALT-002 <-> ALT-009 stated correctly"]},
+    {"id": "L4", "request": "Compare the three data exfiltration alerts: give each one's severity, status and host, then list the response steps our exfiltration playbook requires and the transfer size it treats as an indicator.",
+     "parts": [
+       {"name": "the three alerts", "all_of": [["ALT-006"], ["ALT-012"], ["ALT-019"]]},
+       {"name": "their hosts", "all_of": [["SYNTH-FS-001"], ["SYNTH-FS-002"], ["SYNTH-FS-003"]]},
+       {"name": "size threshold", "all_of": [["100 MB", "100MB"]]},
+       {"name": "log preservation step", "all_of": [["90 days"]]}],
+     "unchecked": ["severity and status of each alert"]},
+    {"id": "L5", "request": "Summarise the privilege escalation alerts: find them, give their hosts and statuses, and explain what our privileged access policy says about privilege changes outside the maintenance window and how long temporary administrator rights last.",
+     "parts": [
+       {"name": "privilege escalation alerts", "all_of": [["ALT-005"], ["ALT-011"], ["ALT-018"]]},
+       {"name": "maintenance window rule", "all_of": [["Saturday"]]},
+       {"name": "temporary admin rights", "all_of": [["8 hours", "eight hours"]]}],
+     "unchecked": ["hosts and statuses"]},
+    {"id": "L6", "request": "Give me a severity report: how many alerts there are at each severity level, the IDs of the open high-severity alerts, and the acknowledgement and triage deadlines for high-severity alerts.",
+     "parts": [
+       {"name": "open high-severity alerts", "all_of": [["ALT-008"], ["ALT-011"], ["ALT-019"]]},
+       {"name": "high-severity deadlines", "all_of": [["30 minutes"], ["4 hours", "four hours"]]}],
+     "unchecked": ["counts per severity (critical 4, high 8, medium 5, low 3)"]},
+    {"id": "L7", "request": "Investigate host SYNTH-WS-016: list its alerts, find related alerts on other hosts, and tell me whether our host isolation playbook would allow isolating it, who would have to approve, and what evidence must be captured first.",
+     "parts": [
+       {"name": "host alert", "all_of": [["ALT-016"]]},
+       {"name": "related alert on another host", "all_of": [["ALT-001"]]},
+       {"name": "approver for a workstation", "all_of": [["Tier 2"]]},
+       {"name": "evidence captured first", "all_of": [["volatile memory", "memory capture", "memory"]]}],
+     "unchecked": ["whether isolation is allowed (needs confirmed execution or C2; a suspicious alert alone is not enough)"]},
+    {"id": "L8", "request": "Plan the response to ALT-015: retrieve it, explain why our account compromise playbook treats it as a possible compromise, list the actions required within 1 hour, and say what to do if the MFA result is missing.",
+     "parts": [
+       {"name": "alert facts", "all_of": [["11 failures", "11 failed", "eleven"]]},
+       {"name": "required actions", "all_of": [["reset"], ["revoke"]]},
+       {"name": "missing MFA result", "all_of": [["Tier 2"]]}],
+     "unchecked": ["explanation of why success-after-failures is a possible compromise"]}
+  ],
+  "plan_trace_request": "L2"
+}
