@@ -18,6 +18,7 @@ class State(TypedDict, total=False):
     plan: list[str]  # Stage 9: steps still to do (overwritten by planner and replanner)
     past_steps: Annotated[list[tuple[str, str]], operator.add]  # Stage 9: (step, result), appended
     complexity: str  # Stage 10: simple / predictable / complex, chosen by the architecture router
+    approvals: Annotated[list[dict], operator.add]  # Stage 11: human decisions on write actions, appended
 
 
 # Stage 10: input/output views of State for the architecture subgraphs. They are not new
@@ -36,6 +37,13 @@ class ArchitectureOutput(TypedDict, total=False):
     intent: str
     retrieved_docs: list[dict]
     plan: list[str]
+
+
+class OversightOutput(ArchitectureOutput, total=False):
+    """Stage 11: the planner subgraph also returns the approval decisions made inside it.
+    They start empty in each call (ArchitectureInput excludes them), so appending is safe."""
+
+    approvals: Annotated[list[dict], operator.add]
 
 
 @dataclass

@@ -574,3 +574,65 @@ def build_architecture_versions() -> dict:
         "agent": build_agent_graph(),
         "hybrid": build_hybrid_graph(memory=False),
     }
+
+
+# ---------------------------------------------------------------- Stage 11: human oversight
+from app.nodes import OVERSIGHT_AGENT_INSTRUCTIONS, OVERSIGHT_COMPLEXITY_DESCRIPTIONS, approval, make_complexity_classifier, route_after_agent
+from app.planning import make_executor
+from app.state import OversightOutput
+from app.tools import WRITE_TOOL_LIST
+
+# Read tools (incl. search_policies) plus the two mocked write tools.
+OVERSIGHT_TOOLS = [*RAG_TOOLS, *WRITE_TOOL_LIST]
+
+
+def build_oversight_agent_graph(checkpointer=None, *, max_messages=MAX_HISTORY_MESSAGES):
+    """The ReAct loop with write tools behind an approval interrupt (tutorial Stage 11 wiring).
+
+    agent -> route_after_agent: no calls -> END, write tool -> approval, read tools -> tools.
+    approval -> Command(goto="tools" | "agent"). Needs a checkpointer to pause: pass one, or
+    use it inside a graph that has one (it then inherits the parent's).
+    """
+    builder = StateGraph(State)
+    builder.add_node("agent", make_agent_node(OVERSIGHT_TOOLS, instructions=OVERSIGHT_AGENT_INSTRUCTIONS, max_messages=max_messages))
+    builder.add_node("tools", ToolNode(OVERSIGHT_TOOLS))
+    builder.add_node("approval", approval, destinations=("tools", "agent"))
+    builder.add_edge(START, "agent")
+    builder.add_conditional_edges("agent", route_after_agent, {"approval": "approval", "tools": "tools", "__end__": END})
+    builder.add_edge("tools", "agent")
+    return builder.compile(checkpointer=checkpointer)
+
+
+def build_oversight_planner_subgraph(react_graph=None):
+    """The Stage 9 planner whose executor uses the approval-guarded agent; returns approval decisions."""
+    builder = StateGraph(State, input_schema=ArchitectureInput, output_schema=OversightOutput)
+    builder.add_node("planner", planner)
+    builder.add_node("executor", make_executor(react_graph or build_oversight_agent_graph(), collect_approvals=True))
+    builder.add_node("replanner", replanner)
+    builder.add_edge(START, "planner")
+    builder.add_edge("planner", "executor")
+    builder.add_edge("executor", "replanner")
+    builder.add_conditional_edges("replanner", should_continue, {"executor": "executor", "__end__": END})
+    return builder.compile()
+
+
+def build_stage11_graph(checkpointer=None, store=None, *, persist: bool = True):
+    """Stage 11: the Stage 10 hybrid with human approval before any write action.
+
+    Write requests are 'complex', so they reach the planner, whose agent can call the write
+    tools only through the approval interrupt. The direct and workflow paths have no write tools.
+    """
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("classify_complexity", make_complexity_classifier(OVERSIGHT_COMPLEXITY_DESCRIPTIONS))
+    builder.add_node("direct_answer", build_direct_graph())
+    builder.add_node("workflow", build_workflow_graph())
+    builder.add_node("planner", build_oversight_planner_subgraph())
+    builder.add_node("remember", remember)
+    builder.add_edge(START, "load_profile")
+    builder.add_edge("load_profile", "classify_complexity")
+    builder.add_conditional_edges("classify_complexity", route_by_complexity, ARCHITECTURE_ROUTES)
+    for node in ARCHITECTURE_ROUTES.values():
+        builder.add_edge(node, "remember")
+    builder.add_edge("remember", END)
+    return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())

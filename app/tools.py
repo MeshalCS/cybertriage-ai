@@ -199,3 +199,79 @@ def get_related_alerts(alert_id: str) -> dict:
 STAGE04_TOOLS = [get_alert, get_alert_statistics, get_host_alerts]
 STAGE05_TOOLS = [*STAGE04_TOOLS, get_alerts_by_severity, get_related_alerts]
 TOOLS = STAGE05_TOOLS
+
+
+
+# ---------------------------------------------------------------- Stage 11: write tools (mocked)
+# These tools stand for actions that change the world (case management, EDR containment).
+# They are mocked: they validate their arguments against the synthetic dataset, never modify
+# data/alerts.json, and append what they "did" to a local action log, which shows exactly
+# which writes ran and under which thread. They are only reachable through human approval.
+import os
+from datetime import timezone
+
+from langchain_core.runnables import RunnableConfig
+
+ACTION_LOG_ENV = "CYBERTRIAGE_ACTION_LOG"
+DEFAULT_ACTION_LOG = Path(__file__).resolve().parent.parent / "var" / "mock_actions.jsonl"
+WRITABLE_STATUSES = ("investigating", "contained", "resolved")
+
+
+def action_log_path() -> Path:
+	return Path(os.getenv(ACTION_LOG_ENV) or DEFAULT_ACTION_LOG)
+
+
+def _record_action(tool_name: str, args: dict, result: str, config: RunnableConfig | None) -> None:
+	path = action_log_path()
+	path.parent.mkdir(parents=True, exist_ok=True)
+	entry = {
+		"timestamp_utc": datetime.now(timezone.utc).isoformat(),
+		"tool": tool_name,
+		"args": args,
+		"result": result,
+		"thread_id": ((config or {}).get("configurable") or {}).get("thread_id"),
+	}
+	with path.open("a", encoding="utf-8") as log:
+		log.write(json.dumps(entry) + "\n")
+
+
+def read_action_log(path: Path | None = None) -> list[dict]:
+	path = path or action_log_path()
+	if not path.is_file():
+		return []
+	return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+@tool
+def update_alert_status(alert_id: str, status: str, note: str, config: RunnableConfig) -> str:
+	"""Change a synthetic alert's status in the case-management system (investigating, contained or resolved) and attach a note. This WRITES and requires analyst approval."""
+	normalized_id = alert_id.strip().upper()
+	normalized_status = status.strip().lower()
+	if not ALERT_ID_PATTERN.fullmatch(normalized_id):
+		return "Error: alert_id must use the format ALT-001. Nothing was changed."
+	if normalized_id not in {alert.alert_id for alert in load_alert_dataset().alerts}:
+		return f"Error: no synthetic alert {normalized_id}. Nothing was changed."
+	if normalized_status not in WRITABLE_STATUSES:
+		return f"Error: status must be one of {', '.join(WRITABLE_STATUSES)}. Nothing was changed."
+	if not note or len(note) > 500:
+		return "Error: a note of 1-500 characters is required. Nothing was changed."
+	result = f"MOCK: {normalized_id} status set to {normalized_status} (note: {note.strip()})"
+	_record_action("update_alert_status", {"alert_id": normalized_id, "status": normalized_status, "note": note.strip()}, result, config)
+	return result
+
+
+@tool
+def isolate_host(hostname: str, reason: str, config: RunnableConfig) -> str:
+	"""Network-isolate a synthetic host through the EDR console, giving the reason. This WRITES and requires analyst approval."""
+	normalized_host = hostname.strip().upper()
+	if normalized_host not in {alert.hostname.upper() for alert in load_alert_dataset().alerts}:
+		return f"Error: no synthetic host {normalized_host} in the dataset. Nothing was isolated."
+	if not reason or len(reason) > 500:
+		return "Error: a reason of 1-500 characters is required. Nothing was isolated."
+	result = f"MOCK: {normalized_host} isolated from the network (reason: {reason.strip()})"
+	_record_action("isolate_host", {"hostname": normalized_host, "reason": reason.strip()}, result, config)
+	return result
+
+
+WRITE_TOOL_LIST = [update_alert_status, isolate_host]
+WRITE_TOOLS = {tool_item.name for tool_item in WRITE_TOOL_LIST}

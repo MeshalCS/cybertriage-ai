@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor Analyst
+  participant H as Stage 11 hybrid (checkpointer)
+  participant X as planner / executor
+  participant A as agent loop
+  participant AP as approval node
+  participant CP as Checkpointer (SQLite)
+  actor Approver
+  Analyst->>H: "Isolate the host that raised ALT-016."
+  H->>X: complexity = complex -> planner
+  X->>A: step: isolate SYNTH-WS-016
+  A->>AP: tool_calls include isolate_host (a WRITE tool)
+  AP->>CP: interrupt(payload): state saved, run stops
+  H-->>Approver: result["__interrupt__"] = tool name + arguments
+  Note over H,CP: the program may stop here; the pending approval stays in SQLite
+  Approver->>H: Command(resume={"action": "approve" | "reject" | "edit"}) on the same thread
+  CP-->>AP: restore state; the node runs again from its first line
+  AP-->>A: approve/edit -> tools runs the write; reject -> "Rejected by analyst" ToolMessage
+  A-->>X: step result
+  X-->>Analyst: final answer (approvals recorded in state)

@@ -66,8 +66,12 @@ def planner(state) -> dict:
     return {"plan": steps or [_request(state)], "past_steps": Overwrite([])}
 
 
-def make_executor(react_graph, recursion_limit: int = EXECUTOR_RECURSION_LIMIT):
-    """Return a node that runs the first planned step with the ReAct agent."""
+def make_executor(react_graph, recursion_limit: int = EXECUTOR_RECURSION_LIMIT, *, collect_approvals: bool = False):
+    """Return a node that runs the first planned step with the ReAct agent.
+
+    ``collect_approvals=True`` (Stage 11) also returns the approval decisions made inside the
+    agent graph, so they reach the top-level state.
+    """
 
     def executor(state) -> dict:
         step = state["plan"][0]
@@ -81,8 +85,11 @@ def make_executor(react_graph, recursion_limit: int = EXECUTOR_RECURSION_LIMIT):
             out = react_graph.invoke({"messages": [HumanMessage(content=prompt)]}, {"recursion_limit": recursion_limit})
             result = out["messages"][-1].content or "(no text result)"
         except GraphRecursionError:
-            result = "Step stopped at the step budget; its result is incomplete."
-        return {"past_steps": [(step, result)]}
+            result, out = "Step stopped at the step budget; its result is incomplete.", {}
+        update = {"past_steps": [(step, result)]}
+        if collect_approvals:
+            update["approvals"] = list(out.get("approvals") or [])
+        return update
 
     return executor
 

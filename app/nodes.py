@@ -509,3 +509,88 @@ def workflow_answer(state: State) -> dict:
     history = trim_history(state["messages"], MAX_HISTORY_MESSAGES)
     reply = get_model().invoke([SystemMessage(content=WORKFLOW_ANSWER_INSTRUCTIONS), *history])
     return {"messages": [reply]}
+
+
+# ---------------------------------------------------------------- Stage 11: human oversight
+import sys
+
+from langchain_core.messages import ToolMessage as _ToolMessage
+from langgraph.types import Command, interrupt
+
+from app.tools import WRITE_TOOLS
+
+OVERSIGHT_AGENT_INSTRUCTIONS = (
+    RAG_AGENT_INSTRUCTIONS
+    + " You also have two write tools, update_alert_status and isolate_host. Call them only when "
+    "the analyst explicitly asks you to change something; never for questions, advice or drafts. "
+    "Every write is shown to a human analyst for approval before it runs. If a write is rejected, "
+    "do not retry it: tell the analyst it was not done and why."
+)
+
+OVERSIGHT_COMPLEXITY_DESCRIPTIONS = {
+    **COMPLEXITY_DESCRIPTIONS,
+    "complex": (
+        COMPLEXITY_DESCRIPTIONS["complex"]
+        + " Any request to change something (update an alert's status, isolate a host) is complex, "
+        "because it needs verification and human approval."
+    ),
+}
+
+
+def make_complexity_classifier(descriptions: dict[str, str]):
+    """Complexity router for any description set (Stage 11 adds write requests to 'complex')."""
+    levels = "\n".join(f"- {level}: {text}" for level, text in descriptions.items())
+
+    def classify_complexity(state: State) -> dict:
+        prompt = SystemMessage(
+            content=(
+                "Classify how much work the analyst's latest request needs, choosing the cheapest level "
+                f"that can fully answer it. Do not answer the request.\nLevels:\n{levels}"
+            )
+        )
+        result = get_model().with_structured_output(Complexity).invoke([prompt, state["messages"][-1]])
+        return {"complexity": result.level}
+
+    return classify_complexity
+
+
+def route_after_agent(state: State) -> str:
+    """Replaces tools_condition: no tool calls -> end; any write tool -> approval; read tools -> tools."""
+    last = state["messages"][-1]
+    if not getattr(last, "tool_calls", None):
+        return "__end__"
+    if any(call["name"] in WRITE_TOOLS for call in last.tool_calls):
+        return "approval"
+    return "tools"
+
+
+def _edited_calls(original: list[dict], decision: dict) -> list[dict]:
+    """Take only new arguments from an edit; tool names and call ids stay as the agent requested."""
+    edits = {call.get("id"): call.get("args") for call in decision.get("tool_calls") or [] if isinstance(call, dict)}
+    return [{**call, "args": edits.get(call["id"], call["args"])} for call in original]
+
+
+def approval(state: State) -> Command:
+    """Pause before any write and resume with a human decision: approve, edit or reject.
+
+    On resume this node runs again from its first line, so nothing with side effects may
+    happen before interrupt(). The print below shows the re-run (it appears twice).
+    """
+    last = state["messages"][-1]
+    calls = [{"name": call["name"], "args": call["args"], "id": call["id"]} for call in last.tool_calls]
+    print(f"[approval] node entered for {[call['name'] for call in calls]} "
+          "(this line runs again when the graph resumes)", file=sys.stderr)
+    decision = interrupt({"question": "Approve these actions?", "tool_calls": calls})
+    decision = decision if isinstance(decision, dict) else {"action": str(decision)}
+    action = decision.get("action")
+    if action == "approve":
+        return Command(goto="tools", update={"approvals": [{"action": "approve", "tool_calls": calls}]})
+    if action == "edit":
+        edited_calls = _edited_calls(last.tool_calls, decision)
+        edited = last.model_copy(update={"tool_calls": edited_calls})  # same id: replaces the message
+        record = {"action": "edit", "tool_calls": [{"name": c["name"], "args": c["args"], "id": c["id"]} for c in edited_calls]}
+        return Command(goto="tools", update={"messages": [edited], "approvals": [record]})
+    reason = decision.get("reason") or ("no reason given" if action == "reject" else f"unrecognised decision {action!r}")
+    rejection = [_ToolMessage(content=f"Rejected by analyst: {reason}", tool_call_id=call["id"]) for call in calls]
+    return Command(goto="agent", update={"messages": rejection,
+                                         "approvals": [{"action": "reject", "reason": reason, "tool_calls": calls}]})

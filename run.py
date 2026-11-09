@@ -4,6 +4,7 @@ Stages 1-5 answer one request per invoke (no memory). From Stage 6 the runner ke
 conversation thread in a checkpointer (SQLite by default, so it survives a restart).
 """
 import argparse
+import json
 import re
 import uuid
 from contextlib import contextmanager
@@ -11,6 +12,7 @@ from contextlib import contextmanager
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.errors import GraphRecursionError
+from langgraph.types import Command
 
 from app.graph import (
     build_graph,
@@ -24,6 +26,7 @@ from app.graph import (
     build_stage08_graph,
     build_stage09_graph,
     build_stage10_graph,
+    build_stage11_graph,
     invoke_stage05,
     invoke_with_budget,
 )
@@ -45,11 +48,16 @@ MEMORY_BUILDERS = {
     8: build_stage08_graph,
     9: build_stage09_graph,
     10: build_stage10_graph,
+    11: build_stage11_graph,
 }
 # Stage 7+: a long-term store and a runtime Context(user_id) chosen at start-up.
 CONTEXT_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 7}
 LATEST_STAGE = max(MEMORY_BUILDERS)
 USER_ID_PATTERN = re.compile(r"^[A-Za-z0-9_.@-]{1,64}$")
+# Stage 9+ graphs contain the planner (up to 1 + 2 x 8 steps inside its subgraph).
+PLANNER_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 9}
+# Stage 11+: write actions pause for a human decision.
+APPROVAL_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 11}
 
 
 def parse_args(argv=None):
@@ -59,12 +67,16 @@ def parse_args(argv=None):
     parser.add_argument("--stream", action="store_true", help="Stream Stage 2 node updates")
     parser.add_argument("--diagram", action="store_true", help="Print the compiled graph as Mermaid")
     parser.add_argument("--prebuilt", action="store_true", help="Use create_agent for Stage 5 comparison")
-    parser.add_argument("--recursion-limit", type=int, default=12)
+    parser.add_argument("--recursion-limit", type=int, default=None, help="step budget (default 12; 60 from Stage 9)")
     parser.add_argument("--thread", help="Stage 6+: continue this thread id (for example after a restart)")
     parser.add_argument("--db", default="memory.db", help="Stage 6+: SQLite checkpoint file (default: memory.db)")
     parser.add_argument("--in-memory", action="store_true", help="Stage 6+: keep checkpoints in RAM only")
     parser.add_argument("--user", help="Stage 7+: analyst id (asked at start-up when omitted)")
     return parser.parse_args(argv)
+
+
+def default_recursion_limit(stage: int) -> int:
+    return 60 if stage in PLANNER_STAGES else 12
 
 
 def build_selected_graph(stage: int, prebuilt: bool = False):
@@ -115,16 +127,84 @@ def format_state(values: dict, width: int = 160) -> str:
     return "\n".join(lines) if lines else "(empty state)"
 
 
+def make_terminal_decider(read, write):
+    """Ask the human at the terminal to approve, reject (with a reason) or edit a paused write."""
+
+    def decide(payload: dict) -> dict:
+        write("APPROVAL NEEDED> " + payload.get("question", "Approve these actions?"))
+        for call in payload.get("tool_calls", []):
+            write(f"  - {call['name']}({json.dumps(call['args'])})")
+        while True:
+            answer = read("approve / reject / edit? ").strip().lower()
+            if answer in {"approve", "a"}:
+                return {"action": "approve"}
+            if answer in {"reject", "r"}:
+                return {"action": "reject", "reason": read("reason> ").strip() or "rejected at the terminal"}
+            if answer in {"edit", "e"}:
+                calls = []
+                for call in payload.get("tool_calls", []):
+                    while True:
+                        raw = read(f"new JSON args for {call['name']} (Enter keeps {json.dumps(call['args'])})> ").strip()
+                        try:
+                            args = json.loads(raw) if raw else call["args"]
+                        except json.JSONDecodeError as error:
+                            write(f"edit> not valid JSON: {error}")
+                            continue
+                        if isinstance(args, dict):
+                            break
+                        write("edit> arguments must be a JSON object")
+                    calls.append({"name": call["name"], "args": args, "id": call["id"]})
+                return {"action": "edit", "tool_calls": calls}
+            write("approval> please answer approve, reject or edit")
+
+    return decide
+
+
 class MemorySession:
     """One analyst's terminal session over a checkpointed graph."""
 
-    def __init__(self, graph, thread_id=None, recursion_limit: int = 12, write=print, context=None, store=None):
+    def __init__(self, graph, thread_id=None, recursion_limit: int = 12, write=print, context=None, store=None, decide=None):
         self.graph = graph
         self.thread_id = thread_id or new_thread_id()
         self.recursion_limit = recursion_limit
         self.write = write
         self.context = context  # Stage 7+: Context(user_id) set by the application, never by the model
         self.store = store
+        self.decide = decide  # Stage 11+: payload -> {"action": "approve" | "reject" | "edit", ...}
+
+    def _invoke(self, inputs) -> dict:
+        return invoke_with_budget(self.graph, inputs, self.config, context=self.context, recursion_limit=self.recursion_limit)
+
+    def _resolve_interrupts(self, result: dict) -> dict:
+        """Stage 11: while the run is paused for approval, ask for a decision and resume the same thread."""
+        while result.get("__interrupt__"):
+            if self.decide is None:
+                self.write("approval> paused for approval, but this session cannot ask for decisions")
+                return result
+            decision = self.decide(result["__interrupt__"][0].value)
+            self.write(f"approval> {decision.get('action')}")
+            result = self._invoke(Command(resume=decision))
+        return result
+
+    def _report(self, result: dict) -> None:
+        messages = result.get("messages", [])
+        if messages:
+            self.write(f"agent> {messages[-1].content}")
+        if result.get("error"):
+            self.write(f"error> {result['error']}")
+
+    def resume_pending(self) -> bool:
+        """After a restart (--thread), finish an approval that was still waiting. Returns True if one was."""
+        state = self.graph.get_state(self.config)
+        if not state.interrupts:
+            return False
+        self.write("approval> this thread has a pending approval from an earlier session")
+        decision = self.decide(state.interrupts[0].value) if self.decide else None
+        if decision is None:
+            return True
+        self.write(f"approval> {decision.get('action')}")
+        self._report(self._resolve_interrupts(self._invoke(Command(resume=decision))))
+        return True
 
     @property
     def config(self) -> dict:
@@ -161,21 +241,11 @@ class MemorySession:
                 self.write(f"profile> {self.context.user_id}: {item.value if item else '(none stored)'}")
             return True
         try:
-            result = invoke_with_budget(
-                self.graph,
-                {"messages": [HumanMessage(content=command)]},
-                self.config,
-                context=self.context,
-                recursion_limit=self.recursion_limit,
-            )
+            result = self._resolve_interrupts(self._invoke({"messages": [HumanMessage(content=command)]}))
         except RuntimeError as error:
             self.write(f"run failed> {error}")
             return True
-        messages = result.get("messages", [])
-        if messages:
-            self.write(f"agent> {messages[-1].content}")
-        if result.get("error"):
-            self.write(f"error> {result['error']}")
+        self._report(result)
         return True
 
 
@@ -216,15 +286,18 @@ def run_memory_session(args, read=input, write=print) -> None:
         session = MemorySession(
             graph,
             thread_id=args.thread,
-            recursion_limit=args.recursion_limit,
+            recursion_limit=args.recursion_limit or default_recursion_limit(args.stage),
             write=write,
             context=context,
             store=store if context else None,
+            decide=make_terminal_decider(read, write) if args.stage in APPROVAL_STAGES else None,
         )
         where = "RAM only" if args.in_memory else args.db
         write(f"thread> {session.thread_id} (checkpoints: {where}; resume with --thread {session.thread_id})")
         if context:
             write(f"user> {context.user_id}")
+        if args.thread and args.stage in APPROVAL_STAGES:
+            session.resume_pending()
         if args.question:
             session.handle(args.question)
             return
@@ -274,7 +347,7 @@ def main():
                 graph,
                 args.stage,
                 question,
-                args.recursion_limit,
+                args.recursion_limit or default_recursion_limit(args.stage),
                 args.stream,
                 args.prebuilt,
             )
