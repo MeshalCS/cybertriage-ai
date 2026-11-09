@@ -58,7 +58,7 @@ Audit date: 2026-11-09. Scope: tutorial Stages 6–10 and the cross-cutting rule
 | S10-R | Reflections (2) | NEEDS STUDENT REVIEW | Drafts |
 | X-01 | One evolving `State`, no second state class | PASS | `app/state.py` (I/O views are filters of `State`, documented) |
 | X-02 | Earlier tests keep passing | PASS | 96 tests pass; every tag's own suite passes (`--historical`); historical builders unchanged since their tags |
-| X-03 | Commit and tag each stage; push the tags | PENDING → see section below | Tags `stage-06` `c8b90bd`, `stage-07` `63853ba`, `stage-08` `e7e9c05`, `stage-09` `005309f`, `stage-10` `6c43335` |
+| X-03 | Commit and tag each stage; push the tags | PASS | Tags `stage-06` `c8b90bd`, `stage-07` `63853ba`, `stage-08` `e7e9c05`, `stage-09` `005309f`, `stage-10` `6c43335` |
 | X-04 | 1–2 page progress note | NEEDS STUDENT REVIEW | `notes/M2_progress_note.md` (draft; reflections unconfirmed) |
 | X-05 | No API keys in the repository | PASS | Validator secret scan; `.env` untracked |
 | X-06 | AI tools disclosed; student can explain the work | NEEDS STUDENT REVIEW | `notes/ai_usage_disclosure.md`, `notes/architecture_guide.md`, `notes/defence_qa_M2_M3.md` |
@@ -67,7 +67,15 @@ Audit date: 2026-11-09. Scope: tutorial Stages 6–10 and the cross-cutting rule
 
 ## Push to the private submission repository
 
-PENDING: updated after the push has been verified.
+Verified 2026-11-09 after `git push submission main` (fast-forward `6bdac5b..ff72db2`, no force) and `git push submission stage-06 … stage-10`:
+
+| Ref | Local = remote |
+|---|---|
+| `main` | `ff72db2` |
+| `stage-01` … `stage-05` (M1, unchanged) | `83fafe7`, `ad464f3`, `de78120`, `7757631`, `269979d` |
+| `stage-06` … `stage-10` (M2) | `c8b90bd`, `63853ba`, `e7e9c05`, `005309f`, `6c43335` |
+
+`git ls-remote submission` matched every local ref. `origin/main` is still the public starter commit `be99d83`, and no project commit was ever pushed to `origin`. An anonymous GitHub API request for the repository returns HTTP 404, which is consistent with a private repository. Whether the instructor's collaborator invitation has been accepted cannot be checked without the owner's GitHub login (M1 recorded it as pending). This audit update is in a later commit on `main`.
 
 ## Items for the student
 
