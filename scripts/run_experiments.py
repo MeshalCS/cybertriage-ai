@@ -557,7 +557,7 @@ def _stage_module_runner(stage: int):
     return runner
 
 
-M2_M3_STAGES = (6,)
+M2_M3_STAGES = (6, 7)
 RUNNERS.update({stage: _stage_module_runner(stage) for stage in M2_M3_STAGES})
 
 

@@ -1,0 +1,50 @@
+{
+  "stage": "stage-07",
+  "experiment_id": "stage07-two-users-two-threads-and-correction",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-11-09T09:02:37.824048+00:00",
+  "inputs_file": "eval/stage07_memory_scenarios.json",
+  "latest_live_results_file": "stage07_live_20261109T090237Z.json",
+  "latest_live_summary": {
+    "steps": 8,
+    "must_include_all_passed": {
+      "A2": true,
+      "B2": true,
+      "A5": true,
+      "B3": true
+    },
+    "must_not_include_hits": {},
+    "final_profile_checks": {
+      "analyst-a": {
+        "expected_reviewed_present": true,
+        "absent_ids_absent": true,
+        "stored_reviewed_alerts": [
+          "ALT-002",
+          "ALT-009",
+          "ALT-011"
+        ]
+      },
+      "analyst-b": {
+        "expected_reviewed_present": true,
+        "absent_ids_absent": true,
+        "stored_reviewed_alerts": [
+          "ALT-001",
+          "ALT-008"
+        ]
+      }
+    },
+    "isolation": {
+      "analyst-a": {
+        "other_analyst_facts_in_stored_profile": [],
+        "other_analyst_facts_in_answers": []
+      },
+      "analyst-b": {
+        "other_analyst_facts_in_stored_profile": [],
+        "other_analyst_facts_in_answers": []
+      }
+    },
+    "forget_test_hits": [],
+    "remember_calls": 9
+  }
+}

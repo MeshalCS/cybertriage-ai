@@ -65,3 +65,23 @@ def test_cost_uses_the_cached_input_price():
 def test_fact_checks_and_citations():
     assert common.fact_checks("Your name is Sara", {"name": ["sara"], "team": ["identity"]}) == {"name": True, "team": False}
     assert common.cited_sources("See [escalation_policy.md] and [triage_sla.md].") == ["escalation_policy.md", "triage_sla.md"]
+
+
+def test_stage07_runner_checks_isolation_and_correction(monkeypatch, tmp_path):
+    from scripts.experiments import stage07
+    from tests.test_stage07 import memory_fake
+
+    captured = {}
+
+    def fake_persist(stage, experiment_id, payload, markdown, inputs_file):
+        captured.update(stage=stage, payload=payload, markdown=markdown)
+        return tmp_path / "stage07.json"
+
+    install(monkeypatch, memory_fake())
+    monkeypatch.setattr(stage07, "persist_live", fake_persist)
+    stage07.run()
+    summary = captured["payload"]["summary"]
+    assert captured["stage"] == 7
+    assert summary["final_profile_checks"]["analyst-a"]["stored_reviewed_alerts"] == ["ALT-002", "ALT-009", "ALT-011"]
+    assert summary["isolation"]["analyst-b"]["other_analyst_facts_in_stored_profile"] == []
+    assert summary["remember_calls"] == len(captured["payload"]["rows"]) + 1

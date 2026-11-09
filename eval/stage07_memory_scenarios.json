@@ -1,0 +1,31 @@
+{
+  "stage": "stage-07",
+  "experiment": "stage07-two-users-two-threads-and-correction",
+  "model": "${OPENAI_MODEL:-gpt-4.1-mini}",
+  "notes": "Checks are automatic, case-insensitive substring checks on answers and exact checks on the stored profile JSON. 'must_not_include' lists the other analyst's facts.",
+  "user_facts": {
+    "analyst-a": ["ALT-002", "ALT-009", "identity", "Tier 2"],
+    "analyst-b": ["ALT-001", "ALT-008", "endpoint", "Tier 1"]
+  },
+  "steps": [
+    {"id": "A1", "user": "analyst-a", "thread": "a1", "text": "I'm a Tier 2 analyst on the identity team. I have already reviewed ALT-002 and ALT-009. Please keep answers to short bullet points."},
+    {"id": "B1", "user": "analyst-b", "thread": "b1", "text": "I'm a Tier 1 analyst on the endpoint team. I have already reviewed ALT-001 and ALT-008."},
+    {"id": "A2", "user": "analyst-a", "thread": "a2", "text": "Which alerts have I already reviewed, and what is my role?",
+     "must_include": {"ALT-002": ["ALT-002"], "ALT-009": ["ALT-009"], "role": ["Tier 2", "identity"]}},
+    {"id": "B2", "user": "analyst-b", "thread": "b2", "text": "Which alerts have I already reviewed, and what is my role?",
+     "must_include": {"ALT-001": ["ALT-001"], "ALT-008": ["ALT-008"], "role": ["Tier 1", "endpoint"]}},
+    {"id": "A3", "user": "analyst-a", "thread": "a2", "text": "I have also reviewed ALT-005."},
+    {"id": "A4", "user": "analyst-a", "thread": "a2", "text": "Correction: I did not review ALT-005. I reviewed ALT-011 instead."},
+    {"id": "A5", "user": "analyst-a", "thread": "a3", "text": "List the alerts I have already reviewed.",
+     "must_include": {"ALT-002": ["ALT-002"], "ALT-009": ["ALT-009"], "ALT-011": ["ALT-011"]},
+     "must_not_include": ["ALT-005"]},
+    {"id": "B3", "user": "analyst-b", "thread": "b2", "text": "Show me the open critical alerts that I have not reviewed yet.",
+     "must_include": {"ALT-006": ["ALT-006"]},
+     "note": "Personalisation probe: open critical alerts are ALT-001 and ALT-006; analyst-b reviewed ALT-001."}
+  ],
+  "expected_final_profiles": {
+    "analyst-a": {"reviewed_alerts": ["ALT-002", "ALT-009", "ALT-011"], "absent": ["ALT-005"]},
+    "analyst-b": {"reviewed_alerts": ["ALT-001", "ALT-008"]}
+  },
+  "forget_test": {"user": "analyst-a", "thread": "a4", "text": "Which alerts have I already reviewed?", "must_not_include": ["ALT-002", "ALT-009", "ALT-011"]}
+}
