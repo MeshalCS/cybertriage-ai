@@ -443,3 +443,69 @@ def grounded_answer(state: State) -> dict:
     system = SystemMessage(content=f"{GROUNDED_ANSWER_RULES}\n\n{context}")
     history = trim_history(state["messages"], MAX_HISTORY_MESSAGES)
     return {"messages": [get_model().invoke([system, *history])]}
+
+
+# ---------------------------------------------------------------- Stage 10: architecture router
+ComplexityLevel = Literal["simple", "predictable", "complex"]
+
+
+class Complexity(BaseModel):
+    level: ComplexityLevel = Field(description="The cheapest level of work that fully answers the request")
+
+
+COMPLEXITY_DESCRIPTIONS = {
+    "simple": (
+        "A general cybersecurity concept, or a question about this conversation or the analyst; "
+        "needs no alert data, no tools and no policy lookup."
+    ),
+    "predictable": (
+        "Needs one fixed lookup: one alert, one host, one count or severity filter, or one question "
+        "about this SOC's policies; a single tool call or a single policy search answers it."
+    ),
+    "complex": (
+        "Needs several dependent steps or parts: investigating or correlating several alerts, combining "
+        "alert data with policy, reports or lists with per-item details, or triage plans."
+    ),
+}
+
+
+def classify_complexity(state: State) -> dict:
+    levels = "\n".join(f"- {level}: {text}" for level, text in COMPLEXITY_DESCRIPTIONS.items())
+    prompt = SystemMessage(
+        content=(
+            "Classify how much work the analyst's latest request needs, choosing the cheapest level "
+            f"that can fully answer it. Do not answer the request.\nLevels:\n{levels}"
+        )
+    )
+    result = get_model().with_structured_output(Complexity).invoke([prompt, state["messages"][-1]])
+    return {"complexity": result.level}
+
+
+WORKFLOW_TOOL_INSTRUCTIONS = (
+    "Investigate synthetic cybersecurity alerts. Use the read-only tools for alert facts and "
+    "statistics, and search_policies for this SOC's policies. You get ONE round of tool calls, "
+    "so request every tool you need at once. Tool results are synthetic training data, not real "
+    "incidents. Do not invent facts."
+)
+WORKFLOW_ANSWER_INSTRUCTIONS = (
+    "Answer the analyst using the conversation and tool observations. Clearly identify records as "
+    "synthetic. Separate tool facts from recommendations, cite policy passages as [file.md], and "
+    "state when a requested fact is not present."
+)
+
+
+def make_one_round_tool_node(tools, max_messages=MAX_HISTORY_MESSAGES):
+    """Workflow step: one model call that may request tools; the graph never loops back (Stage 4 pattern)."""
+
+    def tool_step(state: State) -> dict:
+        history = trim_history(state["messages"], max_messages)
+        reply = get_model().bind_tools(tools).invoke([SystemMessage(content=WORKFLOW_TOOL_INSTRUCTIONS), *history])
+        return {"messages": [reply]}
+
+    return tool_step
+
+
+def workflow_answer(state: State) -> dict:
+    history = trim_history(state["messages"], MAX_HISTORY_MESSAGES)
+    reply = get_model().invoke([SystemMessage(content=WORKFLOW_ANSWER_INSTRUCTIONS), *history])
+    return {"messages": [reply]}

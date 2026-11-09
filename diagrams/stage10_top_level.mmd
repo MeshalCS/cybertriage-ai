@@ -1,0 +1,27 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	classify_complexity(classify_complexity)
+	direct_answer(direct_answer)
+	workflow(workflow)
+	planner(planner)
+	load_profile(load_profile)
+	remember(remember)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> load_profile;
+	classify_complexity -. &nbsp;simple&nbsp; .-> direct_answer;
+	classify_complexity -. &nbsp;complex&nbsp; .-> planner;
+	classify_complexity -. &nbsp;predictable&nbsp; .-> workflow;
+	direct_answer --> remember;
+	load_profile --> classify_complexity;
+	planner --> remember;
+	workflow --> remember;
+	remember --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+

@@ -17,6 +17,25 @@ class State(TypedDict, total=False):
     retrieved_docs: list[dict]  # Stage 8: passages returned by the retrieval step
     plan: list[str]  # Stage 9: steps still to do (overwritten by planner and replanner)
     past_steps: Annotated[list[tuple[str, str]], operator.add]  # Stage 9: (step, result), appended
+    complexity: str  # Stage 10: simple / predictable / complex, chosen by the architecture router
+
+
+# Stage 10: input/output views of State for the architecture subgraphs. They are not new
+# state classes: each subgraph still runs on State. They limit what a subgraph receives
+# from the hybrid graph and what it returns. A subgraph that shares State returns its whole
+# final value for every field, and the parent applies its reducer to it again, so operator.add
+# fields (past_steps, model_usage) would be duplicated. Only fields that are safe to merge
+# are returned (messages are merged by id).
+class ArchitectureInput(TypedDict, total=False):
+    messages: Annotated[list[AnyMessage], add_messages]
+    profile: dict
+
+
+class ArchitectureOutput(TypedDict, total=False):
+    messages: Annotated[list[AnyMessage], add_messages]
+    intent: str
+    retrieved_docs: list[dict]
+    plan: list[str]
 
 
 @dataclass

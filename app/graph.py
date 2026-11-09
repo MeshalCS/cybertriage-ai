@@ -467,3 +467,110 @@ def build_stage09_graph(checkpointer=None, store=None, *, persist: bool = True, 
     builder.add_edge("answer_general", "remember")
     builder.add_edge("remember", END)
     return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())
+
+
+# ---------------------------------------------------------------- Stage 10: hybrid architecture
+from app.nodes import classify_complexity, make_one_round_tool_node, workflow_answer
+from app.state import ArchitectureInput, ArchitectureOutput
+
+ARCHITECTURE_ROUTES = {"simple": "direct_answer", "predictable": "workflow", "complex": "planner"}
+
+
+def build_direct_graph(max_messages=MAX_HISTORY_MESSAGES):
+    """Direct LLM architecture: one model call, no tools (Stage 1 with a system prompt and memory)."""
+    builder = StateGraph(State, input_schema=ArchitectureInput, output_schema=ArchitectureOutput)
+    builder.add_node(
+        "direct_answer", make_answer_node(GENERAL_INSTRUCTIONS, max_messages=max_messages, use_profile=True)
+    )
+    builder.add_edge(START, "direct_answer")
+    builder.add_edge("direct_answer", END)
+    return builder.compile()
+
+
+def _after_tool_step(state: State) -> str:
+    return "tools" if tools_condition(state) == "tools" else "__end__"
+
+
+def build_workflow_graph(max_messages=MAX_HISTORY_MESSAGES):
+    """Deterministic workflow architecture: fixed paths, no loops.
+
+    classify -> policy: retrieve -> grounded_answer | data: one tool round -> answer | general: answer.
+    The model fills in each step, but the code fixes which steps run (Stages 3, 4 and 8).
+    """
+    builder = StateGraph(State, input_schema=ArchitectureInput, output_schema=ArchitectureOutput)
+    builder.add_node("classify", make_intent_classifier(POLICY_AWARE_INTENT_DESCRIPTIONS))
+    builder.add_node("retrieve", make_retrieve_node())
+    builder.add_node("grounded_answer", grounded_answer)
+    builder.add_node("tool_step", make_one_round_tool_node(RAG_TOOLS, max_messages))
+    builder.add_node("tools", ToolNode(RAG_TOOLS))
+    builder.add_node("workflow_answer", workflow_answer)
+    builder.add_node(
+        "answer_general", make_answer_node(GENERAL_INSTRUCTIONS, max_messages=max_messages, use_profile=True)
+    )
+    builder.add_edge(START, "classify")
+    builder.add_conditional_edges(
+        "classify",
+        lambda state: state["intent"],
+        {**{intent: "tool_step" for intent in DATA_INTENTS}, "policy": "retrieve", "general": "answer_general"},
+    )
+    builder.add_edge("retrieve", "grounded_answer")
+    builder.add_edge("grounded_answer", END)
+    builder.add_conditional_edges("tool_step", _after_tool_step, {"tools": "tools", "__end__": END})
+    builder.add_edge("tools", "workflow_answer")
+    builder.add_edge("workflow_answer", END)
+    builder.add_edge("answer_general", END)
+    return builder.compile()
+
+
+def build_planner_subgraph(react_graph=None):
+    """The Stage 9 planner as a hybrid subgraph; its I/O views keep past_steps out of the parent."""
+    builder = StateGraph(State, input_schema=ArchitectureInput, output_schema=ArchitectureOutput)
+    _add_planning_nodes(builder, react_graph or build_agent_graph(), END)
+    builder.add_edge(START, "planner")
+    return builder.compile()
+
+
+def route_by_complexity(state: State) -> str:
+    return state["complexity"]
+
+
+def build_hybrid_graph(checkpointer=None, store=None, *, memory: bool = True, persist: bool = True):
+    """Route each request to the cheapest architecture: simple -> direct, predictable -> workflow,
+    complex -> planner. Each architecture is a compiled subgraph used as a node.
+
+    ``memory=False`` drops load_profile/remember and the checkpointer (the experiment version).
+    """
+    builder = StateGraph(State, context_schema=Context) if memory else StateGraph(State)
+    builder.add_node("classify_complexity", classify_complexity)
+    builder.add_node("direct_answer", build_direct_graph())
+    builder.add_node("workflow", build_workflow_graph())
+    builder.add_node("planner", build_planner_subgraph())
+    first, last = "classify_complexity", END
+    if memory:
+        builder.add_node("load_profile", load_profile)
+        builder.add_node("remember", remember)
+        builder.add_edge("load_profile", "classify_complexity")
+        builder.add_edge("remember", END)
+        first, last = "load_profile", "remember"
+    builder.add_edge(START, first)
+    builder.add_conditional_edges("classify_complexity", route_by_complexity, ARCHITECTURE_ROUTES)
+    for node in ARCHITECTURE_ROUTES.values():
+        builder.add_edge(node, last)
+    if not memory:
+        return builder.compile()
+    return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())
+
+
+def build_stage10_graph(checkpointer=None, store=None, *, persist: bool = True):
+    """Stage 10: the hybrid system with short- and long-term memory."""
+    return build_hybrid_graph(checkpointer, store, memory=True, persist=persist)
+
+
+def build_architecture_versions() -> dict:
+    """The four systems compared in the Stage 10 experiment (single-turn, no memory nodes)."""
+    return {
+        "direct": build_direct_graph(),
+        "workflow": build_workflow_graph(),
+        "agent": build_agent_graph(),
+        "hybrid": build_hybrid_graph(memory=False),
+    }

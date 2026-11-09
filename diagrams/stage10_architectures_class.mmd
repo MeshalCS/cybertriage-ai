@@ -1,0 +1,28 @@
+classDiagram
+  class HybridGraph {
+    +load_profile()
+    +classify_complexity()
+    +remember()
+  }
+  class DirectAnswer {
+    one LLM call, no tools
+  }
+  class WorkflowSubgraph {
+    classify intent
+    policy: retrieve -> grounded_answer
+    data: one tool round -> answer
+  }
+  class PlannerSubgraph {
+    planner -> executor -> replanner
+  }
+  class ReActAgent {
+    agent <-> tools (RAG_TOOLS)
+  }
+  class State
+  HybridGraph *-- DirectAnswer : simple
+  HybridGraph *-- WorkflowSubgraph : predictable
+  HybridGraph *-- PlannerSubgraph : complex
+  PlannerSubgraph ..> ReActAgent : executor invokes
+  DirectAnswer ..> State : ArchitectureInput / ArchitectureOutput
+  WorkflowSubgraph ..> State : ArchitectureInput / ArchitectureOutput
+  PlannerSubgraph ..> State : ArchitectureInput / ArchitectureOutput
