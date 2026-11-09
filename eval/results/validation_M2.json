@@ -1,0 +1,257 @@
+{
+  "milestone": "M2",
+  "historical_suites_run": true,
+  "counts": {
+    "PASS": 46,
+    "FAIL": 0,
+    "NEEDS STUDENT REVIEW": 3,
+    "BLOCKED": 0
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "check": "dataset schema",
+      "detail": "20 synthetic alerts"
+    },
+    {
+      "status": "PASS",
+      "check": "policy corpus has 10-15 documents",
+      "detail": "13"
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage06_conversations.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage07_memory_scenarios.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage08_policy_questions.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage09_long_requests.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage10_requests.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "required M2 evidence files (32)",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage tags stage-01..stage-10 distinct and in order",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-06 contains Stage 6 and not Stage 7",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-07 contains Stage 7 and not Stage 8",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-08 contains Stage 8 and not Stage 9",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-09 contains Stage 9 and not Stage 10",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-10 contains Stage 10 and not Stage 11",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 3 builders unchanged since stage-03",
+      "detail": "build_stage03_classifier_graph added in 2de34b9 after the tag"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 5 builders unchanged since stage-05",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 6 builders unchanged since stage-06",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 7 builders unchanged since stage-07",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 8 builders unchanged since stage-08",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 9 builders unchanged since stage-09",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 10 builders unchanged since stage-10",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "measured API spend within budget",
+      "detail": "USD 0.2856 of 5.0"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 6 live results",
+      "detail": "stage06_live_20261109T085542Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 7 live results",
+      "detail": "stage07_live_20261109T090237Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 8 live results",
+      "detail": "stage08_live_20261109T091714Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 8 raw 'groundedness' fields untouched",
+      "detail": "54 rows"
+    },
+    {
+      "status": "NEEDS STUDENT REVIEW",
+      "check": "Stage 8 review sheet stage08_groundedness.json",
+      "detail": "36 of 36 pending"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 9 live results",
+      "detail": "stage09_live_20261109T092658Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 9 raw 'plan_complete_student' fields untouched",
+      "detail": "16 rows"
+    },
+    {
+      "status": "NEEDS STUDENT REVIEW",
+      "check": "Stage 9 review sheet stage09_plan_completion.json",
+      "detail": "16 of 16 pending"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 10 live results",
+      "detail": "stage10_live_20261109T094240Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 10 raw 'task_success_student' fields untouched",
+      "detail": "120 rows"
+    },
+    {
+      "status": "NEEDS STUDENT REVIEW",
+      "check": "Stage 10 review sheet stage10_task_success.json",
+      "detail": "120 of 120 pending"
+    },
+    {
+      "status": "PASS",
+      "check": ".env is not tracked",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "no SQLite databases tracked",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "no API keys in tracked files",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "origin is the public tutorial",
+      "detail": "https://github.com/aniskoubaa/agentic_workflow_tutorial.git"
+    },
+    {
+      "status": "PASS",
+      "check": "project commits were never pushed to origin",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-01 own test suite",
+      "detail": "2 passed in 0.34s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-02 own test suite",
+      "detail": "4 passed in 0.36s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-03 own test suite",
+      "detail": "10 passed in 0.45s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-04 own test suite",
+      "detail": "15 passed in 0.47s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-05 own test suite",
+      "detail": "19 passed in 0.55s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-06 own test suite",
+      "detail": "44 passed in 1.19s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-07 own test suite",
+      "detail": "55 passed in 1.60s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-08 own test suite",
+      "detail": "72 passed, 1 skipped in 2.62s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-09 own test suite",
+      "detail": "82 passed, 1 skipped in 3.00s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-10 own test suite",
+      "detail": "96 passed, 4 skipped in 3.62s"
+    },
+    {
+      "status": "PASS",
+      "check": "current test suite",
+      "detail": "96 passed, 4 skipped in 3.49s"
+    }
+  ]
+}
