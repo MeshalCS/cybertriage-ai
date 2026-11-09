@@ -212,3 +212,24 @@ def test_stage11_runner_measures_approval_requests_from_the_action_log(monkeypat
     assert all(row["decisions"] == [{"action": "reject", "reason": stage11.REJECT_REASON}] for row in reads)
     assert all(row["executed_writes"] == [] for row in reads)
     assert len(summary["false_approval_requests"]) == 10
+
+
+def test_stage12_runner_traces_requests_and_analyses_the_log(monkeypatch, tmp_path, offline_rag):
+    from scripts.experiments import stage12
+    from tests.test_stage10 import hybrid_fake
+
+    captured = {}
+    (tmp_path / "eval" / "results").mkdir(parents=True)
+    monkeypatch.setattr(stage12, "ROOT", tmp_path)
+    monkeypatch.setattr(stage12, "TRACE_DIR", tmp_path / "eval" / "traces")
+    monkeypatch.setattr(stage12, "persist_live", lambda stage, eid, payload, md, inputs: captured.update(payload=payload, md=md) or tmp_path / "x.json")
+    monkeypatch.setenv("CYBERTRIAGE_ACTION_LOG", str(tmp_path / "actions.jsonl"))
+    fake = hybrid_fake("simple")
+    fake.fake_model_name = "gpt-4.1-mini-fake"
+    install(monkeypatch, fake, ("app.nodes", "app.planning"))
+    stage12.run()
+    payload = captured["payload"]
+    assert payload["summary"]["requests"] == 30 and payload["summary"]["trace_summary"]["runs"] == 30
+    assert payload["analysis"]["slowest_node"]["node"] and payload["analysis"]["most_expensive"]["run_id"]
+    assert all(row["first_run_id"] for row in payload["requests"])
+    assert list((tmp_path / "eval" / "results").glob("stage12_summary_*.txt"))

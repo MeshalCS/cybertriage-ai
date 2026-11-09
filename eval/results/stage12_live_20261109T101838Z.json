@@ -1,0 +1,1653 @@
+{
+  "stage": "stage-12",
+  "experiment_id": "stage12-traces-of-the-30-stage10-requests",
+  "timestamp_utc": "2026-11-09T10:18:38.591992+00:00",
+  "model_name": "gpt-4.1-mini",
+  "inputs_file": "eval/stage10_requests.json",
+  "summary": {
+    "trace_summary": {
+      "runs": 30,
+      "requests": 30,
+      "resumes": 0,
+      "status_counts": {
+        "ok": 30
+      },
+      "error_rate": 0.0,
+      "latency_p50_s": 4.358,
+      "latency_p95_s": 23.906,
+      "mean_cost_usd": 0.002175,
+      "total_cost_usd": 0.065255,
+      "runs_with_incomplete_usage": 0,
+      "top_tools": [
+        [
+          "get_alert",
+          25
+        ],
+        [
+          "search_policies",
+          11
+        ],
+        [
+          "get_alerts_by_severity",
+          10
+        ]
+      ],
+      "route_distribution": {
+        "none": 20,
+        "severity_analysis": 1,
+        "alert_statistics": 7,
+        "policy": 2
+      },
+      "complexity_distribution": {
+        "simple": 11,
+        "predictable": 10,
+        "complex": 9
+      },
+      "slowest_node": {
+        "node": "planner/executor/agent",
+        "max_s": 2.9645,
+        "run_id": "f931c1af-e4f2-48b7-b4d7-cfc97288dbbf",
+        "total_s_all_runs": 77.377
+      },
+      "slowest_top_level_node": {
+        "node": "planner",
+        "max_s": 28.5692,
+        "run_id": "86b5902e-7d07-4371-ac1a-31a432828a41"
+      },
+      "most_time_overall": [
+        [
+          "planner/executor/agent",
+          77.377
+        ],
+        [
+          "planner/replanner",
+          33.036
+        ]
+      ],
+      "most_expensive_run": {
+        "run_id": "86b5902e-7d07-4371-ac1a-31a432828a41",
+        "input": "Find all alerts in the data exfiltration category with their severities, and tell me the immediate actions our exfiltration playbook requires.",
+        "cost_usd": 0.011384,
+        "tokens_in": 26209,
+        "tokens_out": 1787,
+        "complexity": "complex",
+        "latency_s": 30.168
+      },
+      "errors": []
+    },
+    "auto_task_success": 27,
+    "requests": 30
+  },
+  "trace_log": "eval/traces/stage12_hybrid_20261109T101444Z.jsonl",
+  "requests": [
+    {
+      "id": "S01",
+      "class": "simple",
+      "first_run_id": "45085fc7-264c-4c01-9c8f-3561d9a63d19",
+      "final_run_id": "45085fc7-264c-4c01-9c8f-3561d9a63d19",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "S02",
+      "class": "simple",
+      "first_run_id": "d80c0b7d-45f0-4925-961b-4f7ff24ede54",
+      "final_run_id": "d80c0b7d-45f0-4925-961b-4f7ff24ede54",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "S03",
+      "class": "simple",
+      "first_run_id": "63830bcc-a4e8-46ca-b65e-e42d722fbbdf",
+      "final_run_id": "63830bcc-a4e8-46ca-b65e-e42d722fbbdf",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "S04",
+      "class": "simple",
+      "first_run_id": "9ac557c7-3053-4b60-9aee-6bddb47a4da0",
+      "final_run_id": "9ac557c7-3053-4b60-9aee-6bddb47a4da0",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "S05",
+      "class": "simple",
+      "first_run_id": "03929be2-608b-4cf5-b349-8f898e1e1f72",
+      "final_run_id": "03929be2-608b-4cf5-b349-8f898e1e1f72",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "S06",
+      "class": "simple",
+      "first_run_id": "1ac5108b-53de-49d2-8841-4e9a16bdd713",
+      "final_run_id": "1ac5108b-53de-49d2-8841-4e9a16bdd713",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "S07",
+      "class": "simple",
+      "first_run_id": "7b1c5a03-e72f-4535-bbcb-5c6050386aa7",
+      "final_run_id": "7b1c5a03-e72f-4535-bbcb-5c6050386aa7",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "S08",
+      "class": "simple",
+      "first_run_id": "0b784271-ac66-4df5-8118-ad447d10981e",
+      "final_run_id": "0b784271-ac66-4df5-8118-ad447d10981e",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "S09",
+      "class": "simple",
+      "first_run_id": "64b9227d-1a46-4ccf-9544-c2915be7151d",
+      "final_run_id": "64b9227d-1a46-4ccf-9544-c2915be7151d",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "S10",
+      "class": "simple",
+      "first_run_id": "fe0cda22-f568-492f-8f3e-f177a064128d",
+      "final_run_id": "fe0cda22-f568-492f-8f3e-f177a064128d",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "P01",
+      "class": "predictable",
+      "first_run_id": "9139636a-9e9d-4674-86a9-95213c89a09d",
+      "final_run_id": "9139636a-9e9d-4674-86a9-95213c89a09d",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "P02",
+      "class": "predictable",
+      "first_run_id": "fae58c01-b0ef-42b9-aa69-2ac7c172f257",
+      "final_run_id": "fae58c01-b0ef-42b9-aa69-2ac7c172f257",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "P03",
+      "class": "predictable",
+      "first_run_id": "b35c3980-b192-4eab-a97a-bcdfb951e0f2",
+      "final_run_id": "b35c3980-b192-4eab-a97a-bcdfb951e0f2",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "P04",
+      "class": "predictable",
+      "first_run_id": "d05dd328-1f41-41f3-80a8-ede18fa47f86",
+      "final_run_id": "d05dd328-1f41-41f3-80a8-ede18fa47f86",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "P05",
+      "class": "predictable",
+      "first_run_id": "bfcb90e3-a038-450f-8272-515463fa9afd",
+      "final_run_id": "bfcb90e3-a038-450f-8272-515463fa9afd",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "P06",
+      "class": "predictable",
+      "first_run_id": "b6844704-1564-4b00-8f80-10d510765e07",
+      "final_run_id": "b6844704-1564-4b00-8f80-10d510765e07",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "P07",
+      "class": "predictable",
+      "first_run_id": "49c7bbb5-66ef-4aa9-920c-a0175a794692",
+      "final_run_id": "49c7bbb5-66ef-4aa9-920c-a0175a794692",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "P08",
+      "class": "predictable",
+      "first_run_id": "74449e05-8f3b-4c33-aba8-e7de5fab88b1",
+      "final_run_id": "74449e05-8f3b-4c33-aba8-e7de5fab88b1",
+      "resumes": 0,
+      "auto_task_success": false
+    },
+    {
+      "id": "P09",
+      "class": "predictable",
+      "first_run_id": "ccc5bad2-12df-4215-a8ee-26448eda906e",
+      "final_run_id": "ccc5bad2-12df-4215-a8ee-26448eda906e",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "P10",
+      "class": "predictable",
+      "first_run_id": "72f41041-19d8-49c4-8d2d-4b6ddcadde2d",
+      "final_run_id": "72f41041-19d8-49c4-8d2d-4b6ddcadde2d",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "C01",
+      "class": "complex",
+      "first_run_id": "20028c83-6d2a-4df6-99b0-a56849777b04",
+      "final_run_id": "20028c83-6d2a-4df6-99b0-a56849777b04",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "C02",
+      "class": "complex",
+      "first_run_id": "cc5df159-33be-43ee-ae97-c52f095d4f1b",
+      "final_run_id": "cc5df159-33be-43ee-ae97-c52f095d4f1b",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "C03",
+      "class": "complex",
+      "first_run_id": "f931c1af-e4f2-48b7-b4d7-cfc97288dbbf",
+      "final_run_id": "f931c1af-e4f2-48b7-b4d7-cfc97288dbbf",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "C04",
+      "class": "complex",
+      "first_run_id": "3dd0ba07-009f-4e6e-8abd-d4f900cfa33b",
+      "final_run_id": "3dd0ba07-009f-4e6e-8abd-d4f900cfa33b",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "C05",
+      "class": "complex",
+      "first_run_id": "86b5902e-7d07-4371-ac1a-31a432828a41",
+      "final_run_id": "86b5902e-7d07-4371-ac1a-31a432828a41",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "C06",
+      "class": "complex",
+      "first_run_id": "0a73979a-a36c-45cc-8b5e-8ce0355712b1",
+      "final_run_id": "0a73979a-a36c-45cc-8b5e-8ce0355712b1",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "C07",
+      "class": "complex",
+      "first_run_id": "a5b12c33-b2d0-4a98-9da7-4d0b7b39e16a",
+      "final_run_id": "a5b12c33-b2d0-4a98-9da7-4d0b7b39e16a",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "C08",
+      "class": "complex",
+      "first_run_id": "6f481014-cff3-4e4d-a016-9d527dd3a49f",
+      "final_run_id": "6f481014-cff3-4e4d-a016-9d527dd3a49f",
+      "resumes": 0,
+      "auto_task_success": true
+    },
+    {
+      "id": "C09",
+      "class": "complex",
+      "first_run_id": "a9a00d92-750a-4d47-80db-3954dc7b887e",
+      "final_run_id": "a9a00d92-750a-4d47-80db-3954dc7b887e",
+      "resumes": 0,
+      "auto_task_success": false
+    },
+    {
+      "id": "C10",
+      "class": "complex",
+      "first_run_id": "4a2646f8-1212-4430-8bdd-e7ceadbe00e7",
+      "final_run_id": "4a2646f8-1212-4430-8bdd-e7ceadbe00e7",
+      "resumes": 0,
+      "auto_task_success": false
+    }
+  ],
+  "analysis": {
+    "slowest_node": {
+      "node": "planner/executor/agent",
+      "max_s": 2.9645,
+      "run_id": "f931c1af-e4f2-48b7-b4d7-cfc97288dbbf",
+      "total_s_all_runs": 77.377
+    },
+    "slowest_node_trace": {
+      "run_id": "f931c1af-e4f2-48b7-b4d7-cfc97288dbbf",
+      "input": "Compare ALT-002 and ALT-009, check whether they are related, and give the password-spray blocking rule from our playbook.",
+      "status": "ok",
+      "error": null,
+      "complexity": "complex",
+      "route": null,
+      "nodes": [
+        "load_profile",
+        "classify_complexity",
+        "planner/planner",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor",
+        "planner/replanner",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor",
+        "planner/replanner",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor",
+        "planner/replanner",
+        "planner",
+        "remember"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-002"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-009"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_related_alerts",
+          "args": {
+            "alert_id": "ALT-002"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_related_alerts",
+          "args": {
+            "alert_id": "ALT-009"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "search_policies",
+          "args": {
+            "query": "password spray blocking rule"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "search_policies",
+          "args": {
+            "query": "password spray blocking rule"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        }
+      ],
+      "events": [
+        {
+          "event": "plan_created",
+          "steps": 5,
+          "where": "planner"
+        },
+        {
+          "event": "step_executed",
+          "step": "Retrieve detailed information and descriptions for alert ALT-002 and alert ALT-009 using the SOC's alert tools.",
+          "budget_exhausted": false,
+          "where": "planner"
+        },
+        {
+          "event": "replan",
+          "executed": 1,
+          "remaining": 4,
+          "where": "planner"
+        },
+        {
+          "event": "retrieval",
+          "via": "search_policies",
+          "query": "password spray blocking rule",
+          "n_docs": 4,
+          "sources": [
+            "account_compromise_response.md",
+            "account_compromise_response.md",
+            "script_execution_policy.md",
+            "phishing_response.md"
+          ],
+          "top_score": 0.4195,
+          "where": "planner/executor"
+        },
+        {
+          "event": "step_executed",
+          "step": "Analyze the indicators, affected hosts, and timestamps of ALT-002 and ALT-009 to determine if there is any correlation or relation between the two alerts.",
+          "budget_exhausted": false,
+          "where": "planner"
+        },
+        {
+          "event": "replan",
+          "executed": 2,
+          "remaining": 3,
+          "where": "planner"
+        },
+        {
+          "event": "retrieval",
+          "via": "search_policies",
+          "query": "password spray blocking rule",
+          "n_docs": 4,
+          "sources": [
+            "account_compromise_response.md",
+            "account_compromise_response.md",
+            "script_execution_policy.md",
+            "phishing_response.md"
+          ],
+          "top_score": 0.4195,
+          "where": "planner/executor"
+        },
+        {
+          "event": "step_executed",
+          "step": "Search the SOC's policy database or playbook for the password-spray blocking rule, focusing on policies related to password spraying or brute force attack preve",
+          "budget_exhausted": false,
+          "where": "planner"
+        },
+        {
+          "event": "plan_finished",
+          "executed": 3,
+          "reason": "done",
+          "where": "planner"
+        }
+      ],
+      "llm_calls": [
+        {
+          "node": "classify_complexity",
+          "input_tokens": 260,
+          "output_tokens": 5,
+          "latency_s": 0.7617
+        },
+        {
+          "node": "planner/planner",
+          "input_tokens": 149,
+          "output_tokens": 141,
+          "latency_s": 1.8276
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 601,
+          "output_tokens": 50,
+          "latency_s": 1.069
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 1074,
+          "output_tokens": 362,
+          "latency_s": 2.9625
+        },
+        {
+          "node": "planner/replanner",
+          "input_tokens": 636,
+          "output_tokens": 129,
+          "latency_s": 1.5279
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 932,
+          "output_tokens": 54,
+          "latency_s": 1.2196
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 1479,
+          "output_tokens": 18,
+          "latency_s": 1.1197
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 2287,
+          "output_tokens": 327,
+          "latency_s": 2.6942
+        },
+        {
+          "node": "planner/replanner",
+          "input_tokens": 902,
+          "output_tokens": 98,
+          "latency_s": 1.4282
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 1220,
+          "output_tokens": 18,
+          "latency_s": 0.9147
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 2028,
+          "output_tokens": 130,
+          "latency_s": 1.8328
+        },
+        {
+          "node": "planner/replanner",
+          "input_tokens": 1035,
+          "output_tokens": 203,
+          "latency_s": 2.2483
+        },
+        {
+          "node": "remember",
+          "input_tokens": 476,
+          "output_tokens": 22,
+          "latency_s": 0.9443
+        }
+      ],
+      "node_timings": {
+        "load_profile": {
+          "runs": 1,
+          "total_s": 0.0002,
+          "max_s": 0.0002
+        },
+        "classify_complexity": {
+          "runs": 1,
+          "total_s": 0.766,
+          "max_s": 0.766
+        },
+        "planner/planner": {
+          "runs": 1,
+          "total_s": 1.831,
+          "max_s": 1.831
+        },
+        "planner/executor/agent": {
+          "runs": 7,
+          "total_s": 11.8257,
+          "max_s": 2.9645
+        },
+        "planner/executor/tools": {
+          "runs": 4,
+          "total_s": 2.1279,
+          "max_s": 1.4993
+        },
+        "planner/executor": {
+          "runs": 3,
+          "total_s": 13.9799,
+          "max_s": 6.5523
+        },
+        "planner/replanner": {
+          "runs": 3,
+          "total_s": 5.2167,
+          "max_s": 2.2523
+        },
+        "planner": {
+          "runs": 1,
+          "total_s": 21.04,
+          "max_s": 21.04
+        },
+        "remember": {
+          "runs": 1,
+          "total_s": 0.9478,
+          "max_s": 0.9478
+        }
+      },
+      "latency_s": 22.763,
+      "tokens_in": 13079,
+      "tokens_out": 1557,
+      "cost_usd": 0.006955,
+      "answer": "ALT-002 and ALT-009 are related in that both are categorized under brute force authentication attacks and share the indicator pattern of repeated authentication failures. However, they differ in their attack patterns and specifics: ALT-002 involves repeated failed login attempts from a single source IP targeting one test account, while ALT-009 involves a password spray pattern from a different source IP targeting multiple test accounts with fewer attempts per account. Both alerts are synthetic and currently under investigation.\n\nThe password-spray blocking rule from the SOC playbook \"account_compromise_response.md\" is:\n- Define a password spray as a small number of attempts against many accounts from one source.\n- When one source targets five or more accounts, block that source at the perimeter for 24 hours.\n- Check every targeted account for a successful sign-in.\n\nThis rule is designed to mitigate password spraying attacks by blocking the offending source and monitoring targeted accounts for signs of compromise."
+    },
+    "most_expensive": {
+      "run_id": "86b5902e-7d07-4371-ac1a-31a432828a41",
+      "input": "Find all alerts in the data exfiltration category with their severities, and tell me the immediate actions our exfiltration playbook requires.",
+      "cost_usd": 0.011384,
+      "tokens_in": 26209,
+      "tokens_out": 1787,
+      "complexity": "complex",
+      "latency_s": 30.168
+    },
+    "most_expensive_trace": {
+      "run_id": "86b5902e-7d07-4371-ac1a-31a432828a41",
+      "input": "Find all alerts in the data exfiltration category with their severities, and tell me the immediate actions our exfiltration playbook requires.",
+      "status": "ok",
+      "error": null,
+      "complexity": "complex",
+      "route": null,
+      "nodes": [
+        "load_profile",
+        "classify_complexity",
+        "planner/planner",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor",
+        "planner/replanner",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor",
+        "planner/replanner",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor",
+        "planner/replanner",
+        "planner/executor/agent",
+        "planner/executor",
+        "planner/replanner",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor/tools",
+        "planner/executor/agent",
+        "planner/executor",
+        "planner/replanner",
+        "planner",
+        "remember"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_alerts_by_severity",
+          "args": {
+            "severity": "high"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "search_policies",
+          "args": {
+            "query": "data exfiltration playbook immediate actions"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-101"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-102"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-103"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_alerts_by_severity",
+          "args": {
+            "severity": "critical"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_alerts_by_severity",
+          "args": {
+            "severity": "high"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "search_policies",
+          "args": {
+            "query": "data exfiltration immediate actions playbook"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-006"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-012"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "get_alert",
+          "args": {
+            "alert_id": "ALT-019"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        },
+        {
+          "name": "search_policies",
+          "args": {
+            "query": "data exfiltration immediate actions severity"
+          },
+          "node": "planner/executor/tools",
+          "error": null
+        }
+      ],
+      "events": [
+        {
+          "event": "plan_created",
+          "steps": 6,
+          "where": "planner"
+        },
+        {
+          "event": "retrieval",
+          "via": "search_policies",
+          "query": "data exfiltration playbook immediate actions",
+          "n_docs": 4,
+          "sources": [
+            "data_exfiltration_response.md",
+            "data_exfiltration_response.md",
+            "phishing_response.md",
+            "phishing_response.md"
+          ],
+          "top_score": 0.7151,
+          "where": "planner/executor"
+        },
+        {
+          "event": "step_executed",
+          "step": "Search the alert database for all alerts categorized under 'data exfiltration' and list their alert IDs along with their severity levels.",
+          "budget_exhausted": false,
+          "where": "planner"
+        },
+        {
+          "event": "replan",
+          "executed": 1,
+          "remaining": 5,
+          "where": "planner"
+        },
+        {
+          "event": "step_executed",
+          "step": "Identify the hosts or endpoints involved in these data exfiltration alerts to understand the scope of affected systems.",
+          "budget_exhausted": false,
+          "where": "planner"
+        },
+        {
+          "event": "replan",
+          "executed": 2,
+          "remaining": 4,
+          "where": "planner"
+        },
+        {
+          "event": "retrieval",
+          "via": "search_policies",
+          "query": "data exfiltration immediate actions playbook",
+          "n_docs": 4,
+          "sources": [
+            "data_exfiltration_response.md",
+            "data_exfiltration_response.md",
+            "phishing_response.md",
+            "account_compromise_response.md"
+          ],
+          "top_score": 0.701,
+          "where": "planner/executor"
+        },
+        {
+          "event": "step_executed",
+          "step": "Retrieve the exfiltration playbook document or policy that outlines the immediate actions to be taken when a data exfiltration alert is triggered.",
+          "budget_exhausted": false,
+          "where": "planner"
+        },
+        {
+          "event": "replan",
+          "executed": 3,
+          "remaining": 3,
+          "where": "planner"
+        },
+        {
+          "event": "step_executed",
+          "step": "Extract and summarize the immediate response actions specified in the exfiltration playbook relevant to the alerts found.",
+          "budget_exhausted": false,
+          "where": "planner"
+        },
+        {
+          "event": "replan",
+          "executed": 4,
+          "remaining": 2,
+          "where": "planner"
+        },
+        {
+          "event": "retrieval",
+          "via": "search_policies",
+          "query": "data exfiltration immediate actions severity",
+          "n_docs": 4,
+          "sources": [
+            "data_exfiltration_response.md",
+            "data_exfiltration_response.md",
+            "phishing_response.md",
+            "escalation_policy.md"
+          ],
+          "top_score": 0.5863,
+          "where": "planner/executor"
+        },
+        {
+          "event": "step_executed",
+          "step": "Cross-reference the playbook actions with the severity levels of the alerts to determine if actions vary by severity.",
+          "budget_exhausted": false,
+          "where": "planner"
+        },
+        {
+          "event": "plan_finished",
+          "executed": 5,
+          "reason": "done",
+          "where": "planner"
+        }
+      ],
+      "llm_calls": [
+        {
+          "node": "classify_complexity",
+          "input_tokens": 261,
+          "output_tokens": 5,
+          "latency_s": 0.7928
+        },
+        {
+          "node": "planner/planner",
+          "input_tokens": 150,
+          "output_tokens": 147,
+          "latency_s": 2.2757
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 606,
+          "output_tokens": 18,
+          "latency_s": 0.7199
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 2109,
+          "output_tokens": 131,
+          "latency_s": 2.0049
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 3018,
+          "output_tokens": 109,
+          "latency_s": 1.2771
+        },
+        {
+          "node": "planner/replanner",
+          "input_tokens": 458,
+          "output_tokens": 131,
+          "latency_s": 1.6731
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 736,
+          "output_tokens": 67,
+          "latency_s": 1.2853
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 856,
+          "output_tokens": 18,
+          "latency_s": 0.7983
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 1629,
+          "output_tokens": 18,
+          "latency_s": 0.8621
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 3132,
+          "output_tokens": 162,
+          "latency_s": 2.348
+        },
+        {
+          "node": "planner/replanner",
+          "input_tokens": 618,
+          "output_tokens": 110,
+          "latency_s": 1.3317
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 930,
+          "output_tokens": 22,
+          "latency_s": 0.8132
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 1714,
+          "output_tokens": 101,
+          "latency_s": 1.2988
+        },
+        {
+          "node": "planner/replanner",
+          "input_tokens": 729,
+          "output_tokens": 82,
+          "latency_s": 1.1574
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 1056,
+          "output_tokens": 122,
+          "latency_s": 1.5964
+        },
+        {
+          "node": "planner/replanner",
+          "input_tokens": 847,
+          "output_tokens": 61,
+          "latency_s": 1.0119
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 1203,
+          "output_tokens": 67,
+          "latency_s": 1.1168
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 1931,
+          "output_tokens": 21,
+          "latency_s": 0.77
+        },
+        {
+          "node": "planner/executor/agent",
+          "input_tokens": 2724,
+          "output_tokens": 193,
+          "latency_s": 2.0029
+        },
+        {
+          "node": "planner/replanner",
+          "input_tokens": 1043,
+          "output_tokens": 180,
+          "latency_s": 1.8428
+        },
+        {
+          "node": "remember",
+          "input_tokens": 459,
+          "output_tokens": 22,
+          "latency_s": 0.7881
+        }
+      ],
+      "node_timings": {
+        "load_profile": {
+          "runs": 1,
+          "total_s": 0.0001,
+          "max_s": 0.0001
+        },
+        "classify_complexity": {
+          "runs": 1,
+          "total_s": 0.7966,
+          "max_s": 0.7966
+        },
+        "planner/planner": {
+          "runs": 1,
+          "total_s": 2.2787,
+          "max_s": 2.2787
+        },
+        "planner/executor/agent": {
+          "runs": 13,
+          "total_s": 16.9154,
+          "max_s": 2.3499
+        },
+        "planner/executor/tools": {
+          "runs": 8,
+          "total_s": 2.2782,
+          "max_s": 0.9286
+        },
+        "planner/executor": {
+          "runs": 5,
+          "total_s": 19.2379,
+          "max_s": 5.3214
+        },
+        "planner/replanner": {
+          "runs": 5,
+          "total_s": 7.038,
+          "max_s": 1.8471
+        },
+        "planner": {
+          "runs": 1,
+          "total_s": 28.5692,
+          "max_s": 28.5692
+        },
+        "remember": {
+          "runs": 1,
+          "total_s": 0.7918,
+          "max_s": 0.7918
+        }
+      },
+      "latency_s": 30.168,
+      "tokens_in": 26209,
+      "tokens_out": 1787,
+      "cost_usd": 0.011384,
+      "answer": "The data exfiltration alerts found are:\n- ALT-006 (Critical severity)\n- ALT-012 (High severity)\n- ALT-019 (High severity)\n\nThe immediate actions required by the data exfiltration response playbook, regardless of alert severity, are:\n1. Block the destination at the proxy or firewall.\n2. Preserve the proxy, firewall, and DNS logs for the affected host for at least 90 days.\n3. Identify what data may have left: which files, from which share, and whether personal data is involved.\n\nThese steps are designed to contain the exfiltration, maintain evidence for investigation, and understand the scope of data compromised. Additional privacy and legal notifications may be required if personal data is involved, but these are subsequent steps beyond immediate containment."
+    },
+    "auto_check_failures": [
+      {
+        "request_id": "P08",
+        "class": "predictable",
+        "run_id": "74449e05-8f3b-4c33-aba8-e7de5fab88b1"
+      },
+      {
+        "request_id": "C09",
+        "class": "complex",
+        "run_id": "a9a00d92-750a-4d47-80db-3954dc7b887e"
+      },
+      {
+        "request_id": "C10",
+        "class": "complex",
+        "run_id": "4a2646f8-1212-4430-8bdd-e7ceadbe00e7"
+      }
+    ],
+    "failure_traces": [
+      {
+        "request_id": "P08",
+        "class": "predictable",
+        "trace": {
+          "run_id": "74449e05-8f3b-4c33-aba8-e7de5fab88b1",
+          "input": "How long are PowerShell logs kept?",
+          "status": "ok",
+          "error": null,
+          "complexity": "simple",
+          "route": null,
+          "nodes": [
+            "load_profile",
+            "classify_complexity",
+            "direct_answer/direct_answer",
+            "direct_answer",
+            "remember"
+          ],
+          "tool_calls": [],
+          "events": [],
+          "llm_calls": [
+            {
+              "node": "classify_complexity",
+              "input_tokens": 240,
+              "output_tokens": 5,
+              "latency_s": 0.9467
+            },
+            {
+              "node": "direct_answer/direct_answer",
+              "input_tokens": 81,
+              "output_tokens": 181,
+              "latency_s": 1.7327
+            },
+            {
+              "node": "remember",
+              "input_tokens": 453,
+              "output_tokens": 14,
+              "latency_s": 0.7468
+            }
+          ],
+          "node_timings": {
+            "load_profile": {
+              "runs": 1,
+              "total_s": 0.0002,
+              "max_s": 0.0002
+            },
+            "classify_complexity": {
+              "runs": 1,
+              "total_s": 0.951,
+              "max_s": 0.951
+            },
+            "direct_answer/direct_answer": {
+              "runs": 1,
+              "total_s": 1.7335,
+              "max_s": 1.7335
+            },
+            "direct_answer": {
+              "runs": 1,
+              "total_s": 1.739,
+              "max_s": 1.739
+            },
+            "remember": {
+              "runs": 1,
+              "total_s": 0.7506,
+              "max_s": 0.7506
+            }
+          },
+          "latency_s": 3.451,
+          "tokens_in": 774,
+          "tokens_out": 200,
+          "cost_usd": 0.00063,
+          "answer": "PowerShell logs retention depends on the system's logging configuration and policies. By default:\n\n- **Windows Event Logs** (which include PowerShell operational logs under the \"Microsoft-Windows-PowerShell/Operational\" channel) retain events until the log reaches its maximum size. When full, older events are overwritten unless the log is archived or cleared.\n\n- The default maximum size for PowerShell event logs is typically around 20 MB, but this can be adjusted by administrators.\n\n- Organizations often implement retention policies via Group Policy or Security Information and Event Management (SIEM) systems to archive logs for longer periods, such as 30, 90, or 365 days, depending on compliance requirements.\n\nIn summary, without specific retention policies, PowerShell logs are kept until the log file reaches its size limit and older entries are overwritten. For longer retention, logs must be archived or forwarded to centralized logging solutions."
+        }
+      },
+      {
+        "request_id": "C09",
+        "class": "complex",
+        "trace": {
+          "run_id": "a9a00d92-750a-4d47-80db-3954dc7b887e",
+          "input": "Summarise the brute-force situation: list every brute-force alert with its status, identify the one with a successful sign-in after failures, and give the actions our playbook requires for it.",
+          "status": "ok",
+          "error": null,
+          "complexity": "complex",
+          "route": null,
+          "nodes": [
+            "load_profile",
+            "classify_complexity",
+            "planner/planner",
+            "planner/executor/agent",
+            "planner/executor/tools",
+            "planner/executor/agent",
+            "planner/executor",
+            "planner/replanner",
+            "planner/executor/agent",
+            "planner/executor/tools",
+            "planner/executor/agent",
+            "planner/executor",
+            "planner/replanner",
+            "planner/executor/agent",
+            "planner/executor/tools",
+            "planner/executor/agent",
+            "planner/executor/tools",
+            "planner/executor/agent",
+            "planner/executor",
+            "planner/replanner",
+            "planner/executor/agent",
+            "planner/executor/tools",
+            "planner/executor/agent",
+            "planner/executor",
+            "planner/replanner",
+            "planner",
+            "remember"
+          ],
+          "tool_calls": [
+            {
+              "name": "get_alerts_by_severity",
+              "args": {
+                "severity": "high"
+              },
+              "node": "planner/executor/tools",
+              "error": null
+            },
+            {
+              "name": "get_alert",
+              "args": {
+                "alert_id": "ALT-002"
+              },
+              "node": "planner/executor/tools",
+              "error": null
+            },
+            {
+              "name": "get_alert",
+              "args": {
+                "alert_id": "ALT-009"
+              },
+              "node": "planner/executor/tools",
+              "error": null
+            },
+            {
+              "name": "get_alerts_by_severity",
+              "args": {
+                "severity": "high"
+              },
+              "node": "planner/executor/tools",
+              "error": null
+            },
+            {
+              "name": "get_alert",
+              "args": {
+                "alert_id": "ALT-002"
+              },
+              "node": "planner/executor/tools",
+              "error": null
+            },
+            {
+              "name": "get_alert",
+              "args": {
+                "alert_id": "ALT-009"
+              },
+              "node": "planner/executor/tools",
+              "error": null
+            },
+            {
+              "name": "search_policies",
+              "args": {
+                "query": "brute-force attack response"
+              },
+              "node": "planner/executor/tools",
+              "error": null
+            }
+          ],
+          "events": [
+            {
+              "event": "plan_created",
+              "steps": 6,
+              "where": "planner"
+            },
+            {
+              "event": "step_executed",
+              "step": "Search for all brute-force alerts in the alert system using the relevant alert IDs or keywords related to brute-force attacks.",
+              "budget_exhausted": false,
+              "where": "planner"
+            },
+            {
+              "event": "replan",
+              "executed": 1,
+              "remaining": 5,
+              "where": "planner"
+            },
+            {
+              "event": "step_executed",
+              "step": "For each brute-force alert found, list its status (e.g., open, closed, in progress).",
+              "budget_exhausted": false,
+              "where": "planner"
+            },
+            {
+              "event": "replan",
+              "executed": 2,
+              "remaining": 4,
+              "where": "planner"
+            },
+            {
+              "event": "step_executed",
+              "step": "Identify any brute-force alert that includes a successful sign-in event following multiple failed login attempts.",
+              "budget_exhausted": false,
+              "where": "planner"
+            },
+            {
+              "event": "replan",
+              "executed": 3,
+              "remaining": 2,
+              "where": "planner"
+            },
+            {
+              "event": "retrieval",
+              "via": "search_policies",
+              "query": "brute-force attack response",
+              "n_docs": 4,
+              "sources": [
+                "account_compromise_response.md",
+                "account_compromise_response.md",
+                "phishing_response.md",
+                "phishing_response.md"
+              ],
+              "top_score": 0.5415,
+              "where": "planner/executor"
+            },
+            {
+              "event": "step_executed",
+              "step": "Retrieve the SOC playbook or policy related to brute-force attack response to determine the required actions for such incidents.",
+              "budget_exhausted": false,
+              "where": "planner"
+            },
+            {
+              "event": "plan_finished",
+              "executed": 4,
+              "reason": "done",
+              "where": "planner"
+            }
+          ],
+          "llm_calls": [
+            {
+              "node": "classify_complexity",
+              "input_tokens": 271,
+              "output_tokens": 5,
+              "latency_s": 0.8841
+            },
+            {
+              "node": "planner/planner",
+              "input_tokens": 160,
+              "output_tokens": 149,
+              "latency_s": 2.1294
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 613,
+              "output_tokens": 18,
+              "latency_s": 0.8116
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 2116,
+              "output_tokens": 195,
+              "latency_s": 1.8755
+            },
+            {
+              "node": "planner/replanner",
+              "input_tokens": 553,
+              "output_tokens": 136,
+              "latency_s": 1.3314
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 829,
+              "output_tokens": 50,
+              "latency_s": 0.9168
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 1302,
+              "output_tokens": 108,
+              "latency_s": 1.6835
+            },
+            {
+              "node": "planner/replanner",
+              "input_tokens": 662,
+              "output_tokens": 114,
+              "latency_s": 1.4711
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 959,
+              "output_tokens": 18,
+              "latency_s": 0.818
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 2462,
+              "output_tokens": 50,
+              "latency_s": 1.3765
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 2935,
+              "output_tokens": 156,
+              "latency_s": 2.0447
+            },
+            {
+              "node": "planner/replanner",
+              "input_tokens": 817,
+              "output_tokens": 73,
+              "latency_s": 1.1195
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 1141,
+              "output_tokens": 19,
+              "latency_s": 0.8509
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 1963,
+              "output_tokens": 205,
+              "latency_s": 2.2668
+            },
+            {
+              "node": "planner/replanner",
+              "input_tokens": 1005,
+              "output_tokens": 314,
+              "latency_s": 2.6336
+            },
+            {
+              "node": "remember",
+              "input_tokens": 603,
+              "output_tokens": 26,
+              "latency_s": 0.7984
+            }
+          ],
+          "node_timings": {
+            "load_profile": {
+              "runs": 1,
+              "total_s": 0.0001,
+              "max_s": 0.0001
+            },
+            "classify_complexity": {
+              "runs": 1,
+              "total_s": 0.8878,
+              "max_s": 0.8878
+            },
+            "planner/planner": {
+              "runs": 1,
+              "total_s": 2.1323,
+              "max_s": 2.1323
+            },
+            "planner/executor/agent": {
+              "runs": 9,
+              "total_s": 12.6598,
+              "max_s": 2.2687
+            },
+            "planner/executor/tools": {
+              "runs": 5,
+              "total_s": 0.7975,
+              "max_s": 0.7859
+            },
+            "planner/executor": {
+              "runs": 4,
+              "total_s": 13.4895,
+              "max_s": 4.2584
+            },
+            "planner/replanner": {
+              "runs": 4,
+              "total_s": 6.5721,
+              "max_s": 2.6377
+            },
+            "planner": {
+              "runs": 1,
+              "total_s": 22.2068,
+              "max_s": 22.2068
+            },
+            "remember": {
+              "runs": 1,
+              "total_s": 0.8017,
+              "max_s": 0.8017
+            }
+          },
+          "latency_s": 23.906,
+          "tokens_in": 18391,
+          "tokens_out": 1636,
+          "cost_usd": 0.009667,
+          "answer": "Summary of brute-force alerts:\n\n1. ALT-002: Repeated authentication failures on host SYNTH-ID-001, status \"investigating.\" 18 failed logins in 4 minutes from source IP 198.51.100.44. No successful sign-in after failures.\n\n2. ALT-009: Password spray pattern across 7 test accounts on host SYNTH-ID-003, status \"investigating.\" 2 attempts per account from source IP 198.51.100.91. No successful sign-in after failures.\n\nNeither alert includes a successful sign-in following failures.\n\nPlaybook required actions for brute-force alerts:\n\n- Automatic lockout after 10 failed sign-ins within 5 minutes for one account, locking it for 30 minutes.\n- For repeated failures against one account from one source, block the source IP at the perimeter for 24 hours and confirm with the account owner.\n- For password spraying, block the source IP at the perimeter for 24 hours and check every targeted account for successful sign-ins.\n- If a successful sign-in follows repeated failures (not present in current alerts), treat as possible compromise: within 1 hour reset password, revoke sessions and tokens, confirm MFA usage, escalate to Tier 2 if MFA missing or suspicious.\n\nSince no alert currently shows a successful sign-in after failures, the last set of actions does not apply to these alerts but is included for completeness."
+        }
+      },
+      {
+        "request_id": "C10",
+        "class": "complex",
+        "trace": {
+          "run_id": "4a2646f8-1212-4430-8bdd-e7ceadbe00e7",
+          "input": "For host SYNTH-FS-001, list its alerts, decide whether the exfiltration playbook's size threshold is exceeded, and say who must be informed if personal data may be involved.",
+          "status": "ok",
+          "error": null,
+          "complexity": "complex",
+          "route": null,
+          "nodes": [
+            "load_profile",
+            "classify_complexity",
+            "planner/planner",
+            "planner/executor/agent",
+            "planner/executor/tools",
+            "planner/executor/agent",
+            "planner/executor/tools",
+            "planner/executor/agent",
+            "planner/executor",
+            "planner/replanner",
+            "planner",
+            "remember"
+          ],
+          "tool_calls": [
+            {
+              "name": "get_host_alerts",
+              "args": {
+                "hostname": "SYNTH-FS-001"
+              },
+              "node": "planner/executor/tools",
+              "error": null
+            },
+            {
+              "name": "search_policies",
+              "args": {
+                "query": "exfiltration playbook size threshold"
+              },
+              "node": "planner/executor/tools",
+              "error": null
+            }
+          ],
+          "events": [
+            {
+              "event": "plan_created",
+              "steps": 6,
+              "where": "planner"
+            },
+            {
+              "event": "retrieval",
+              "via": "search_policies",
+              "query": "exfiltration playbook size threshold",
+              "n_docs": 4,
+              "sources": [
+                "data_exfiltration_response.md",
+                "data_exfiltration_response.md",
+                "account_compromise_response.md",
+                "malware_response.md"
+              ],
+              "top_score": 0.5911,
+              "where": "planner/executor"
+            },
+            {
+              "event": "step_executed",
+              "step": "Search for all alerts related to host SYNTH-FS-001 using the alert tool to list its alerts.",
+              "budget_exhausted": false,
+              "where": "planner"
+            },
+            {
+              "event": "plan_finished",
+              "executed": 1,
+              "reason": "done",
+              "where": "planner"
+            }
+          ],
+          "llm_calls": [
+            {
+              "node": "classify_complexity",
+              "input_tokens": 272,
+              "output_tokens": 5,
+              "latency_s": 0.8304
+            },
+            {
+              "node": "planner/planner",
+              "input_tokens": 161,
+              "output_tokens": 152,
+              "latency_s": 2.0289
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 613,
+              "output_tokens": 22,
+              "latency_s": 0.8018
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 869,
+              "output_tokens": 165,
+              "latency_s": 2.0544
+            },
+            {
+              "node": "planner/executor/agent",
+              "input_tokens": 1845,
+              "output_tokens": 123,
+              "latency_s": 1.4506
+            },
+            {
+              "node": "planner/replanner",
+              "input_tokens": 484,
+              "output_tokens": 110,
+              "latency_s": 1.354
+            },
+            {
+              "node": "remember",
+              "input_tokens": 415,
+              "output_tokens": 26,
+              "latency_s": 0.6937
+            }
+          ],
+          "node_timings": {
+            "load_profile": {
+              "runs": 1,
+              "total_s": 0.0001,
+              "max_s": 0.0001
+            },
+            "classify_complexity": {
+              "runs": 1,
+              "total_s": 0.8334,
+              "max_s": 0.8334
+            },
+            "planner/planner": {
+              "runs": 1,
+              "total_s": 2.032,
+              "max_s": 2.032
+            },
+            "planner/executor/agent": {
+              "runs": 3,
+              "total_s": 4.3121,
+              "max_s": 2.0561
+            },
+            "planner/executor/tools": {
+              "runs": 2,
+              "total_s": 0.7335,
+              "max_s": 0.7306
+            },
+            "planner/executor": {
+              "runs": 1,
+              "total_s": 5.055,
+              "max_s": 5.055
+            },
+            "planner/replanner": {
+              "runs": 1,
+              "total_s": 1.3585,
+              "max_s": 1.3585
+            },
+            "planner": {
+              "runs": 1,
+              "total_s": 8.4531,
+              "max_s": 8.4531
+            },
+            "remember": {
+              "runs": 1,
+              "total_s": 0.6968,
+              "max_s": 0.6968
+            }
+          },
+          "latency_s": 9.992,
+          "tokens_in": 4659,
+          "tokens_out": 603,
+          "cost_usd": 0.002828,
+          "answer": "For host SYNTH-FS-001, the alerts indicate an outbound data transfer of 420 MB, which exceeds the exfiltration playbook's size threshold of 100 MB within 1 hour to an unapproved destination. If personal data may be involved, the Incident Response (IR) Lead must inform the privacy officer within 24 hours. Subsequently, the legal team decides whether to notify regulators or affected individuals, with a regulatory notification deadline of 72 hours after incident confirmation."
+        }
+      }
+    ]
+  },
+  "usage_total": {
+    "llm_calls": 184,
+    "usage_complete": true,
+    "input_tokens": 122920,
+    "output_tokens": 12694,
+    "cached_input_tokens": 14080,
+    "total_tokens": 135614,
+    "cost_usd": 0.065255
+  },
+  "errors": [],
+  "student_review_required": true
+}

@@ -1,0 +1,13 @@
+$ python eval/summary.py eval/traces/stage12_hybrid_20261109T101444Z.jsonl
+runs: 30 (30 requests, 0 resumes)  status: {'ok': 30}
+error rate: 0.0
+latency p50 / p95: 4.358 s / 23.906 s
+mean cost per run: 0.002175 USD (total 0.065255 USD; 0 runs with incomplete usage)
+top 3 tools: get_alert (25), search_policies (11), get_alerts_by_severity (10)
+route distribution (intent): {'none': 20, 'severity_analysis': 1, 'alert_statistics': 7, 'policy': 2}
+complexity distribution: {'simple': 11, 'predictable': 10, 'complex': 9}
+slowest node (single run): {'node': 'planner/executor/agent', 'max_s': 2.9645, 'run_id': 'f931c1af-e4f2-48b7-b4d7-cfc97288dbbf', 'total_s_all_runs': 77.377}
+slowest top-level node: {'node': 'planner', 'max_s': 28.5692, 'run_id': '86b5902e-7d07-4371-ac1a-31a432828a41'}
+most total time (leaf nodes): [('planner/executor/agent', 77.377), ('planner/replanner', 33.036)]
+most expensive request: {'run_id': '86b5902e-7d07-4371-ac1a-31a432828a41', 'input': 'Find all alerts in the data exfiltration category with their severities, and tell me the immediate actions our exfiltration playbook requires.', 'cost_usd': 0.011384, 'tokens_in': 26209, 'tokens_out': 1787, 'complexity': 'complex', 'latency_s': 30.168}
+errors: none

@@ -88,8 +88,21 @@
       "cached_input_tokens": 24960,
       "total_tokens": 199237,
       "cost_usd": 0.091618
+    },
+    {
+      "stage": "stage-12",
+      "results_file": "stage12_live_20261109T101838Z.json",
+      "timestamp_utc": "2026-11-09T10:18:38.596010+00:00",
+      "note": "stage12-traces-of-the-30-stage10-requests",
+      "llm_calls": 184,
+      "usage_complete": true,
+      "input_tokens": 122920,
+      "output_tokens": 12694,
+      "cached_input_tokens": 14080,
+      "total_tokens": 135614,
+      "cost_usd": 0.065255
     }
   ],
-  "total_cost_usd_measured": 0.377179,
+  "total_cost_usd_measured": 0.442434,
   "entries_without_cost": 0
 }
