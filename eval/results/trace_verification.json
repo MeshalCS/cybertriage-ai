@@ -1,0 +1,91 @@
+{
+  "files": [
+    {
+      "file": "eval/traces/stage12_hybrid_20261109T101444Z.jsonl",
+      "records": 30,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage03_run1.jsonl",
+      "records": 45,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage03_run2.jsonl",
+      "records": 45,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage03_run3.jsonl",
+      "records": 45,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage05_run1.jsonl",
+      "records": 45,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage05_run2.jsonl",
+      "records": 45,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage05_run3.jsonl",
+      "records": 45,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage10_run1.jsonl",
+      "records": 45,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage10_run2.jsonl",
+      "records": 45,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage10_run3.jsonl",
+      "records": 45,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage12_run1.jsonl",
+      "records": 50,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage12_run2.jsonl",
+      "records": 49,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage12_run3.jsonl",
+      "records": 51,
+      "problems": []
+    }
+  ],
+  "stage12_summary_matches_raw": {
+    "ok": true,
+    "compared": [
+      "runs",
+      "status_counts",
+      "error_rate",
+      "latency_p50_s",
+      "latency_p95_s",
+      "mean_cost_usd",
+      "total_cost_usd",
+      "runs_with_incomplete_usage",
+      "complexity_distribution"
+    ],
+    "differences": {}
+  },
+  "stage13_results_link_to_traces": {
+    "ok": true,
+    "rows_checked": 540,
+    "problems": []
+  },
+  "ok": true,
+  "total_records": 585
+}

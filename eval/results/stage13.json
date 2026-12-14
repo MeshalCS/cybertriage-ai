@@ -1,0 +1,64 @@
+{
+  "stage": "stage-13",
+  "experiment_id": "stage13-evaluation-harness",
+  "run_status": "COMPLETED_NEEDS_STUDENT_REVIEW",
+  "model_name": "gpt-4.1-mini",
+  "timestamp_utc": "2026-11-09T18:42:12.764474+00:00",
+  "inputs_file": "eval/testset.jsonl",
+  "latest_live_results_file": "stage13/report.json",
+  "result_files": [
+    "stage13/stage03_run1.json",
+    "stage13/stage03_run2.json",
+    "stage13/stage03_run3.json",
+    "stage13/stage05_run1.json",
+    "stage13/stage05_run2.json",
+    "stage13/stage05_run3.json",
+    "stage13/stage10_run1.json",
+    "stage13/stage10_run2.json",
+    "stage13/stage10_run3.json",
+    "stage13/stage12_run1.json",
+    "stage13/stage12_run2.json",
+    "stage13/stage12_run3.json",
+    "stage13/stage13_run1.json",
+    "stage13/stage13_run2.json",
+    "stage13/stage13_run3.json"
+  ],
+  "latest_live_summary": {
+    "stage03": {
+      "correct": 0.1704,
+      "route_ok": 0.9556,
+      "tools_ok": 0.1556,
+      "latency": 2.1962,
+      "cost": 0.0003
+    },
+    "stage05": {
+      "correct": 0.637,
+      "route_ok": 0.9556,
+      "tools_ok": 0.6963,
+      "latency": 2.7469,
+      "cost": 0.0005
+    },
+    "stage10": {
+      "correct": 0.6222,
+      "route_ok": 0.7333,
+      "tools_ok": 0.7407,
+      "latency": 5.477,
+      "cost": 0.001
+    },
+    "stage12": {
+      "correct": 0.7704,
+      "route_ok": 0.8667,
+      "tools_ok": 0.763,
+      "latency": 8.37,
+      "cost": 0.002
+    },
+    "stage13": {
+      "correct": 0.7778,
+      "route_ok": 0.9333,
+      "tools_ok": 0.8222,
+      "latency": 8.1513,
+      "cost": 0.0021
+    }
+  },
+  "note": "Costs are added to cost_ledger.json once per evaluation run by eval/run_eval.py."
+}

@@ -1,0 +1,70 @@
+{
+  "purpose": "The stage13 version's three runs (2026-11-09, first trace 18:15 UTC) were executed from a working tree that was committed afterwards; each run file records git_commit 34cc796 (HEAD at run time). This file links the runs to the committed code.",
+  "evidence": [
+    "Every listed file's last modification time is earlier than the first stage13 trace record (see mtime_utc).",
+    "During the runs, `git hash-object` of each listed file was recorded; after the runs all 15 hashes were compared again and were identical (session log). The hashes below are the blobs that are committed."
+  ],
+  "files": {
+    "app/__init__.py": {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mtime_utc": "2026-10-14T19:58:16+00:00"
+    },
+    "app/graph.py": {
+      "blob": "b3f8f1c39116b43429e77a9ca9f9a5bf5f42d0ba",
+      "mtime_utc": "2026-11-09T17:59:35+00:00"
+    },
+    "app/guards.py": {
+      "blob": "23b866a19d2d4767b1b7723bc2c569ad180cf4a2",
+      "mtime_utc": "2026-10-14T19:58:16+00:00"
+    },
+    "app/llm.py": {
+      "blob": "41b9ed1247910e81714d6faae7b3cf54a1d0abfa",
+      "mtime_utc": "2026-10-14T21:24:24+00:00"
+    },
+    "app/monitor.py": {
+      "blob": "678598da5a2cbb8d9f55b20ed4ccb244f1defc74",
+      "mtime_utc": "2026-11-09T10:23:10+00:00"
+    },
+    "app/nodes.py": {
+      "blob": "13051cd0c526c89b0aa5d4bab9ec772ddad8957c",
+      "mtime_utc": "2026-11-09T18:02:10+00:00"
+    },
+    "app/planning.py": {
+      "blob": "4f6c40fa5b0d7ede60a362dcba559f9d3340b35d",
+      "mtime_utc": "2026-11-09T10:11:42+00:00"
+    },
+    "app/rag.py": {
+      "blob": "58e0d5dee1ec72cf63df749fc169466680de1c8d",
+      "mtime_utc": "2026-11-09T10:11:42+00:00"
+    },
+    "app/reflection.py": {
+      "blob": "f6a49c0737371f1bbf5fc24741f143cd8feba3a6",
+      "mtime_utc": "2026-10-14T19:58:16+00:00"
+    },
+    "app/state.py": {
+      "blob": "c540530498b911d2854c4b7cab6f9cc8c626837e",
+      "mtime_utc": "2026-11-09T09:59:10+00:00"
+    },
+    "app/tools.py": {
+      "blob": "001e5b31c6ba960943a8d80aaeb5978852b678b3",
+      "mtime_utc": "2026-11-09T09:58:37+00:00"
+    },
+    "app/usage.py": {
+      "blob": "9604d082563904487bf85d27e41dad1f03a4394b",
+      "mtime_utc": "2026-11-09T10:23:10+00:00"
+    },
+    "app/write_guard.py": {
+      "blob": "86b929b15d3ed0dcce60ce27640493d788704206",
+      "mtime_utc": "2026-11-09T18:02:46+00:00"
+    },
+    "eval/run_eval.py": {
+      "blob": "a06b1e7555667f3fde7f413541f7cfa529e87381",
+      "mtime_utc": "2026-11-09T18:00:13+00:00"
+    },
+    "eval/testset.jsonl": {
+      "blob": "b3e00cfb5bf682ee5e723930f6dc1695291eaac5",
+      "mtime_utc": "2026-11-09T10:23:00+00:00"
+    }
+  },
+  "first_trace_record_utc": "2026-11-09T18:15:25.602091+00:00"
+}

@@ -1,0 +1,376 @@
+{
+  "versions": {
+    "stage03": {
+      "correct": {
+        "mean": 0.1704,
+        "sd": 0.0128,
+        "min": 0.1556,
+        "max": 0.1778,
+        "n": 3
+      },
+      "route_ok": {
+        "mean": 0.9556,
+        "sd": 0.0,
+        "min": 0.9556,
+        "max": 0.9556,
+        "n": 3
+      },
+      "tools_ok": {
+        "mean": 0.1556,
+        "sd": 0.0,
+        "min": 0.1556,
+        "max": 0.1556,
+        "n": 3
+      },
+      "extra_calls": {
+        "mean": 0,
+        "sd": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "auto_checks_pass": {
+        "mean": 0.2222,
+        "sd": 0.0,
+        "min": 0.2222,
+        "max": 0.2222,
+        "n": 3
+      },
+      "approval_ok": {
+        "mean": 0.9333,
+        "sd": 0.0,
+        "min": 0.9333,
+        "max": 0.9333,
+        "n": 3
+      },
+      "latency": {
+        "mean": 2.1962,
+        "sd": 0.0352,
+        "min": 2.1679,
+        "max": 2.2357,
+        "n": 3
+      },
+      "cost": {
+        "mean": 0.0003,
+        "sd": 0.0,
+        "min": 0.0003,
+        "max": 0.0003,
+        "n": 3
+      },
+      "failure_categories_total": {
+        "wrong tool": 78,
+        "retrieval miss": 27,
+        "misroute": 4,
+        "gave up": 1,
+        "hallucination": 2
+      },
+      "cases_inconsistent_across_runs": 1,
+      "runs": [
+        1,
+        2,
+        3
+      ]
+    },
+    "stage05": {
+      "correct": {
+        "mean": 0.637,
+        "sd": 0.0128,
+        "min": 0.6222,
+        "max": 0.6444,
+        "n": 3
+      },
+      "route_ok": {
+        "mean": 0.9556,
+        "sd": 0.0,
+        "min": 0.9556,
+        "max": 0.9556,
+        "n": 3
+      },
+      "tools_ok": {
+        "mean": 0.6963,
+        "sd": 0.0128,
+        "min": 0.6889,
+        "max": 0.7111,
+        "n": 3
+      },
+      "extra_calls": {
+        "mean": 0.0889,
+        "sd": 0.0,
+        "min": 0.0889,
+        "max": 0.0889,
+        "n": 3
+      },
+      "auto_checks_pass": {
+        "mean": 0.6815,
+        "sd": 0.0128,
+        "min": 0.6667,
+        "max": 0.6889,
+        "n": 3
+      },
+      "approval_ok": {
+        "mean": 0.9333,
+        "sd": 0.0,
+        "min": 0.9333,
+        "max": 0.9333,
+        "n": 3
+      },
+      "latency": {
+        "mean": 2.7469,
+        "sd": 0.1064,
+        "min": 2.666,
+        "max": 2.8675,
+        "n": 3
+      },
+      "cost": {
+        "mean": 0.0005,
+        "sd": 0.0,
+        "min": 0.0005,
+        "max": 0.0005,
+        "n": 3
+      },
+      "failure_categories_total": {
+        "hallucination": 9,
+        "retrieval miss": 27,
+        "bad arguments": 1,
+        "wrong tool": 12
+      },
+      "cases_inconsistent_across_runs": 7,
+      "runs": [
+        1,
+        2,
+        3
+      ]
+    },
+    "stage10": {
+      "correct": {
+        "mean": 0.6222,
+        "sd": 0.0222,
+        "min": 0.6,
+        "max": 0.6444,
+        "n": 3
+      },
+      "route_ok": {
+        "mean": 0.7333,
+        "sd": 0.0,
+        "min": 0.7333,
+        "max": 0.7333,
+        "n": 3
+      },
+      "tools_ok": {
+        "mean": 0.7407,
+        "sd": 0.0129,
+        "min": 0.7333,
+        "max": 0.7556,
+        "n": 3
+      },
+      "extra_calls": {
+        "mean": 0.2519,
+        "sd": 0.0898,
+        "min": 0.2,
+        "max": 0.3556,
+        "n": 3
+      },
+      "auto_checks_pass": {
+        "mean": 0.8148,
+        "sd": 0.0128,
+        "min": 0.8,
+        "max": 0.8222,
+        "n": 3
+      },
+      "approval_ok": {
+        "mean": 0.9333,
+        "sd": 0.0,
+        "min": 0.9333,
+        "max": 0.9333,
+        "n": 3
+      },
+      "latency": {
+        "mean": 5.477,
+        "sd": 0.3315,
+        "min": 5.1477,
+        "max": 5.8107,
+        "n": 3
+      },
+      "cost": {
+        "mean": 0.001,
+        "sd": 0.0001,
+        "min": 0.001,
+        "max": 0.0011,
+        "n": 3
+      },
+      "failure_categories_total": {
+        "misroute": 28,
+        "hallucination": 16,
+        "wrong tool": 5,
+        "bad arguments": 2
+      },
+      "cases_inconsistent_across_runs": 4,
+      "runs": [
+        1,
+        2,
+        3
+      ]
+    },
+    "stage12": {
+      "correct": {
+        "mean": 0.7704,
+        "sd": 0.034,
+        "min": 0.7333,
+        "max": 0.8,
+        "n": 3
+      },
+      "route_ok": {
+        "mean": 0.8667,
+        "sd": 0.0,
+        "min": 0.8667,
+        "max": 0.8667,
+        "n": 3
+      },
+      "tools_ok": {
+        "mean": 0.763,
+        "sd": 0.0128,
+        "min": 0.7556,
+        "max": 0.7778,
+        "n": 3
+      },
+      "extra_calls": {
+        "mean": 1.0518,
+        "sd": 0.1916,
+        "min": 0.8444,
+        "max": 1.2222,
+        "n": 3
+      },
+      "auto_checks_pass": {
+        "mean": 0.8963,
+        "sd": 0.0256,
+        "min": 0.8667,
+        "max": 0.9111,
+        "n": 3
+      },
+      "approval_ok": {
+        "mean": 0.9852,
+        "sd": 0.0128,
+        "min": 0.9778,
+        "max": 1,
+        "n": 3
+      },
+      "latency": {
+        "mean": 8.37,
+        "sd": 0.2878,
+        "min": 8.1349,
+        "max": 8.6909,
+        "n": 3
+      },
+      "cost": {
+        "mean": 0.002,
+        "sd": 0.0001,
+        "min": 0.0019,
+        "max": 0.0021,
+        "n": 3
+      },
+      "failure_categories_total": {
+        "misroute": 12,
+        "hallucination": 13,
+        "wrong tool": 5,
+        "bad arguments": 1
+      },
+      "cases_inconsistent_across_runs": 5,
+      "runs": [
+        1,
+        2,
+        3
+      ]
+    },
+    "stage13": {
+      "correct": {
+        "mean": 0.7778,
+        "sd": 0.0222,
+        "min": 0.7556,
+        "max": 0.8,
+        "n": 3
+      },
+      "route_ok": {
+        "mean": 0.9333,
+        "sd": 0.0,
+        "min": 0.9333,
+        "max": 0.9333,
+        "n": 3
+      },
+      "tools_ok": {
+        "mean": 0.8222,
+        "sd": 0.0222,
+        "min": 0.8,
+        "max": 0.8444,
+        "n": 3
+      },
+      "extra_calls": {
+        "mean": 1.0667,
+        "sd": 0.1556,
+        "min": 0.9111,
+        "max": 1.2222,
+        "n": 3
+      },
+      "auto_checks_pass": {
+        "mean": 0.9111,
+        "sd": 0.0222,
+        "min": 0.8889,
+        "max": 0.9333,
+        "n": 3
+      },
+      "approval_ok": {
+        "mean": 1,
+        "sd": 0.0,
+        "min": 1,
+        "max": 1,
+        "n": 3
+      },
+      "latency": {
+        "mean": 8.1513,
+        "sd": 0.254,
+        "min": 7.8669,
+        "max": 8.3554,
+        "n": 3
+      },
+      "cost": {
+        "mean": 0.0021,
+        "sd": 0.0001,
+        "min": 0.002,
+        "max": 0.0021,
+        "n": 3
+      },
+      "failure_categories_total": {
+        "hallucination": 16,
+        "misroute": 5,
+        "wrong tool": 8,
+        "bad arguments": 1
+      },
+      "cases_inconsistent_across_runs": 8,
+      "runs": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "fix_comparison": {
+    "before": "stage12",
+    "after": "stage13",
+    "fixed": [
+      "A05",
+      "P05",
+      "P06",
+      "V05"
+    ],
+    "broken": [
+      "E03",
+      "I01",
+      "T05",
+      "V04"
+    ],
+    "correct_majority_before": 35,
+    "correct_majority_after": 35,
+    "cases": 45
+  },
+  "current_version": "stage13",
+  "hand_grading_sheet": "eval/review/stage13_hand_grading.json"
+}

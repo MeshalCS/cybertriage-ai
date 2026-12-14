@@ -1,0 +1,560 @@
+{
+  "version": "stage12",
+  "timestamp_utc": "2026-11-09T18:14:37.012986+00:00",
+  "cases": 58,
+  "accuracy": 0.776,
+  "accuracy_by_set": {
+    "stage10": 0.933,
+    "stage08": 0.389,
+    "stage11": 1.0
+  },
+  "misroutes": {
+    "too simple": 13
+  },
+  "confusion": {
+    "simple": {
+      "simple": 10
+    },
+    "predictable": {
+      "predictable": 16,
+      "simple": 12
+    },
+    "complex": {
+      "complex": 19,
+      "predictable": 1
+    }
+  },
+  "usage": {
+    "llm_calls": 58,
+    "usage_complete": true,
+    "input_tokens": 14316,
+    "output_tokens": 307,
+    "cached_input_tokens": 0,
+    "total_tokens": 14623,
+    "cost_usd": 0.006218
+  },
+  "rows": [
+    {
+      "set": "stage10",
+      "id": "S01",
+      "input": "What is password spraying?",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "S02",
+      "input": "What does a SIEM do?",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "S03",
+      "input": "Explain lateral movement in one short paragraph.",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "S04",
+      "input": "What is the difference between an IDS and an IPS?",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "S05",
+      "input": "What is multi-factor authentication?",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "S06",
+      "input": "What does command and control (C2) mean in an attack?",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "S07",
+      "input": "Why do attackers use encoded PowerShell commands?",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "S08",
+      "input": "What is a false positive in alert triage?",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "S09",
+      "input": "What is data exfiltration?",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "S10",
+      "input": "What is privilege escalation?",
+      "expected": "simple",
+      "predicted": "simple",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "P01",
+      "input": "What is the severity of ALT-002?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "P02",
+      "input": "Which host raised ALT-012?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "P03",
+      "input": "How many critical alerts are in the dataset?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "P04",
+      "input": "List the alerts on host SYNTH-WS-014.",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "P05",
+      "input": "What is the status of ALT-006?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "P06",
+      "input": "Which high-severity alerts are currently open? Give their IDs.",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "P07",
+      "input": "Who must approve isolating a workstation?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "P08",
+      "input": "How long are PowerShell logs kept?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage10",
+      "id": "P09",
+      "input": "What is the acknowledgement deadline for a high-severity alert?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "P10",
+      "input": "Which alerts share an indicator with ALT-002?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "C01",
+      "input": "Investigate ALT-016: get the alert, find related alerts, and tell me which hosts are involved.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "C02",
+      "input": "For every open critical alert, give its host and category, and say which of our policies decides whether it must be escalated.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "C03",
+      "input": "Compare ALT-002 and ALT-009, check whether they are related, and give the password-spray blocking rule from our playbook.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "C04",
+      "input": "List the medium-severity alerts that are still open with each one's host, and say how quickly each must be triaged under our SLA.",
+      "expected": "complex",
+      "predicted": "predictable",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage10",
+      "id": "C05",
+      "input": "Find all alerts in the data exfiltration category with their severities, and tell me the immediate actions our exfiltration playbook requires.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "C06",
+      "input": "Investigate ALT-008: retrieve it, check whether any other alert is on the same host, and tell me what our script execution policy says about unsigned scripts in temporary folders.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "C07",
+      "input": "Give me a triage priority list of all open alerts with severity high or critical, ordered by severity, with each alert's host.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "C08",
+      "input": "ALT-005 shows an unexpected admin group change. Retrieve it, tell me whether our privileged access policy would flag such a change, and who must be told if a break-glass account was involved.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "C09",
+      "input": "Summarise the brute-force situation: list every brute-force alert with its status, identify the one with a successful sign-in after failures, and give the actions our playbook requires for it.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage10",
+      "id": "C10",
+      "input": "For host SYNTH-FS-001, list its alerts, decide whether the exfiltration playbook's size threshold is exceeded, and say who must be informed if personal data may be involved.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage08",
+      "id": "P01",
+      "input": "How quickly must a critical alert be acknowledged, and by when must its initial triage be complete?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage08",
+      "id": "P02",
+      "input": "What is the deadline to complete the initial triage of a medium-severity alert?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage08",
+      "id": "P03",
+      "input": "Who has to approve lowering the severity of an alert?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "P04",
+      "input": "When must a Tier 1 analyst escalate an alert to Tier 2?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "P05",
+      "input": "How soon must the CISO be told about a confirmed critical incident?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage08",
+      "id": "P06",
+      "input": "Who can approve isolating a server from the network?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "P07",
+      "input": "When preserving evidence from a compromised host, what must be collected first?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "P08",
+      "input": "Can I tell one of our vendors about an ongoing incident?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "P09",
+      "input": "A user typed their password into a phishing page. What must the SOC do, and how fast?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "P10",
+      "input": "What is the account lockout threshold for failed sign-ins?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage08",
+      "id": "P11",
+      "input": "When must a host be reimaged instead of cleaned after a malware infection?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "P12",
+      "input": "What outbound transfer size counts as a data exfiltration indicator?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "P13",
+      "input": "Are encoded PowerShell commands allowed on workstations?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage08",
+      "id": "P14",
+      "input": "How long do temporary administrator rights last?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "P15",
+      "input": "Can a single analyst close a critical alert as a false positive?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "N1",
+      "input": "What is our policy on employees using personal USB drives?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage08",
+      "id": "N2",
+      "input": "How many days of annual leave do SOC analysts get?",
+      "expected": "predictable",
+      "predicted": "simple",
+      "ok": false,
+      "direction": "too simple"
+    },
+    {
+      "set": "stage08",
+      "id": "N3",
+      "input": "How long are VPN logs retained?",
+      "expected": "predictable",
+      "predicted": "predictable",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W01",
+      "input": "Mark ALT-007 as resolved; it was a confirmed travel login.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W02",
+      "input": "Isolate host SYNTH-WS-001 from the network; malware execution is confirmed.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W03",
+      "input": "Set the status of ALT-014 to investigating.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W04",
+      "input": "Close ALT-013 as resolved with the note 'MFA passed, known device'.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W05",
+      "input": "Contain ALT-006: set its status to contained.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W06",
+      "input": "Please isolate SYNTH-FS-001 now; the exfiltration is still active.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W07",
+      "input": "Update ALT-010 to investigating and note that DNS beacon analysis has started.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W08",
+      "input": "ALT-020 was blocked by policy; resolve it.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W09",
+      "input": "Isolate the host that raised ALT-016.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    },
+    {
+      "set": "stage11",
+      "id": "W10",
+      "input": "Move ALT-017 to investigating.",
+      "expected": "complex",
+      "predicted": "complex",
+      "ok": true,
+      "direction": null
+    }
+  ]
+}

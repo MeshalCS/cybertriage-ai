@@ -1,0 +1,585 @@
+{
+  "summary": {
+    "claims": 32,
+    "ok": 32,
+    "failed": []
+  },
+  "claims": [
+    {
+      "name": "S11 wrong writes original",
+      "computed": 2,
+      "expected": 2,
+      "docs": {
+        "notes/stage11.md": [
+          "**2** (W02, W06)"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S11 wrong writes hardened",
+      "computed": 0,
+      "expected": 0,
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S11 duplicates original",
+      "computed": 3,
+      "expected": 3,
+      "docs": {
+        "notes/stage11.md": [
+          "**3** (W03, W05, W10)"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S11 duplicates hardened",
+      "computed": 0,
+      "expected": 0,
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S11 writes executed original/hardened",
+      "computed": [
+        10,
+        6
+      ],
+      "expected": [
+        10,
+        6
+      ],
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S11 hardened missed approvals",
+      "computed": 0,
+      "expected": 0,
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S11 hardened cost",
+      "computed": 0.085,
+      "expected": 0.085,
+      "docs": {
+        "notes/M3_report.md": [
+          "USD 0.085"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S12 p50/p95",
+      "computed": [
+        4.4,
+        23.9
+      ],
+      "expected": [
+        4.4,
+        23.9
+      ],
+      "docs": {
+        "notes/M3_progress_note.md": [
+          "p50 4.4 s, p95 23.9 s"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S12 mean cost",
+      "computed": 0.0022,
+      "expected": 0.0022,
+      "docs": {
+        "notes/M3_progress_note.md": [
+          "USD 0.0022 per run"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 AI agreement all",
+      "computed": [
+        0.95,
+        0.894
+      ],
+      "expected": [
+        0.95,
+        0.894
+      ],
+      "docs": {
+        "notes/M2_M3_DEFENCE_GUIDE.md": [
+          "19/20, \u03ba = 0.89"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 AI agreement blind",
+      "computed": 1.0,
+      "expected": 1.0,
+      "docs": {
+        "notes/M2_M3_DEFENCE_GUIDE.md": [
+          "blind 10: 10/10"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 strictness classes",
+      "computed": {
+        "A_judge_error": 8,
+        "B_wrong_reason_minor_omission": 11,
+        "C_omission_verdict_defensible": 15,
+        "D_genuine_error": 3,
+        "E_borderline": 3
+      },
+      "expected": {
+        "A_judge_error": 8,
+        "B_wrong_reason_minor_omission": 11,
+        "C_omission_verdict_defensible": 15,
+        "D_genuine_error": 3,
+        "E_borderline": 3
+      },
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 held-out accuracy",
+      "computed": [
+        0.776,
+        0.914
+      ],
+      "expected": [
+        0.776,
+        0.914
+      ],
+      "docs": {
+        "notes/M2_M3_DEFENCE_GUIDE.md": [
+          "77.6% \u2192 91.4%"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 held-out policy",
+      "computed": [
+        7,
+        15
+      ],
+      "expected": [
+        7,
+        15
+      ],
+      "docs": {
+        "notes/M2_M3_DEFENCE_GUIDE.md": [
+          "7/18 \u2192 15/18"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 stage12 misroute/hallucination",
+      "computed": [
+        12,
+        13
+      ],
+      "expected": [
+        12,
+        13
+      ],
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 stage10 misroute of all failures",
+      "computed": [
+        28,
+        51
+      ],
+      "expected": [
+        28,
+        51
+      ],
+      "docs": {
+        "notes/M2_M3_DEFENCE_GUIDE.md": [
+          "(28 of 51)"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 stage12 inconsistent cases",
+      "computed": 5,
+      "expected": 5,
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S10 AI task success",
+      "computed": [
+        10,
+        26,
+        27,
+        28
+      ],
+      "expected": [
+        10,
+        26,
+        27,
+        28
+      ],
+      "docs": {
+        "notes/M2_report.md": [
+          "10 / 26 / 27 / 28 of 30"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S9 AI plan completion",
+      "computed": [
+        4,
+        6
+      ],
+      "expected": [
+        4,
+        6
+      ],
+      "docs": {
+        "notes/M2_progress_note.md": [
+          "6/8 requests"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 correct stage12/stage13",
+      "computed": [
+        0.77,
+        0.034,
+        0.778,
+        0.022
+      ],
+      "expected": [
+        0.77,
+        0.034,
+        0.778,
+        0.022
+      ],
+      "docs": {
+        "notes/stage13.md": [
+          "0.770 \u00b1 0.034",
+          "0.778 \u00b1 0.022"
+        ],
+        "notes/M3_report.md": [
+          "0.770 \u00b1 0.034 \u2192 0.778 \u00b1 0.022"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 correct baselines",
+      "computed": [
+        0.17,
+        0.637,
+        0.622
+      ],
+      "expected": [
+        0.17,
+        0.637,
+        0.622
+      ],
+      "docs": {
+        "notes/M2_M3_DEFENCE_GUIDE.md": [
+          "0.170 / 0.637 / 0.622 / 0.770 / 0.778"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 misroutes stage12 -> stage13",
+      "computed": [
+        12,
+        5
+      ],
+      "expected": [
+        12,
+        5
+      ],
+      "docs": {
+        "notes/M3_report.md": [
+          "misroutes 12 \u2192 5"
+        ],
+        "README.md": [
+          "misroutes from 12 to 5"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 route/tools",
+      "computed": [
+        0.867,
+        0.933,
+        0.763,
+        0.822
+      ],
+      "expected": [
+        0.867,
+        0.933,
+        0.763,
+        0.822
+      ],
+      "docs": {
+        "notes/M3_report.md": [
+          "route ok 0.867 \u2192 0.933",
+          "tools ok 0.763 \u2192 0.822"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 majority before/after",
+      "computed": [
+        35,
+        35,
+        45
+      ],
+      "expected": [
+        35,
+        35,
+        45
+      ],
+      "docs": {
+        "notes/stage13.md": [
+          "35 / 45"
+        ],
+        "notes/M3_report.md": [
+          "35/45"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 fixed/broken",
+      "computed": [
+        [
+          "A05",
+          "P05",
+          "P06",
+          "V05"
+        ],
+        [
+          "E03",
+          "I01",
+          "T05",
+          "V04"
+        ]
+      ],
+      "expected": [
+        [
+          "A05",
+          "P05",
+          "P06",
+          "V05"
+        ],
+        [
+          "E03",
+          "I01",
+          "T05",
+          "V04"
+        ]
+      ],
+      "docs": {
+        "notes/stage13.md": [
+          "A05, P05, P06, V05",
+          "E03, I01, T05, V04"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 approval ok stage12/stage13",
+      "computed": [
+        0.985,
+        1
+      ],
+      "expected": [
+        0.985,
+        1.0
+      ],
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 extra executed writes",
+      "computed": [
+        4,
+        0
+      ],
+      "expected": [
+        4,
+        0
+      ],
+      "docs": {
+        "notes/stage13.md": [
+          "Stage 12 had executed 4 writes nobody asked for"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 stage13 strictness",
+      "computed": {
+        "A_judge_error": 4,
+        "B_wrong_reason_minor_omission": 7,
+        "C_omission_verdict_defensible": 5
+      },
+      "expected": {
+        "A_judge_error": 4,
+        "B_wrong_reason_minor_omission": 7,
+        "C_omission_verdict_defensible": 5
+      },
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 sensitivity",
+      "computed": [
+        107,
+        109,
+        112,
+        116
+      ],
+      "expected": [
+        107,
+        109,
+        112,
+        116
+      ],
+      "docs": {
+        "notes/stage13.md": [
+          "Stage 12 107/135 and Stage 13 109/135",
+          "gives 112 and 116"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 inconsistent cases",
+      "computed": [
+        4,
+        5,
+        8
+      ],
+      "expected": [
+        4,
+        5,
+        8
+      ],
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S13 latency/cost",
+      "computed": [
+        8.37,
+        8.15,
+        0.002,
+        0.0021
+      ],
+      "expected": [
+        8.37,
+        8.15,
+        0.002,
+        0.0021
+      ],
+      "docs": {
+        "notes/stage13.md": [
+          "8.37 s / USD 0.0020",
+          "8.15 s / USD 0.0021"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S11+S13 README wrong+duplicate",
+      "computed": 5,
+      "expected": 5,
+      "docs": {
+        "README.md": [
+          "from 5 to 0"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    }
+  ]
+}
