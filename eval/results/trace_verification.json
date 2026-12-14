@@ -64,6 +64,76 @@
       "file": "eval/traces/stage13/stage12_run3.jsonl",
       "records": 51,
       "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage13_run1.jsonl",
+      "records": 48,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage13_run2.jsonl",
+      "records": 48,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage13_run3.jsonl",
+      "records": 48,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage14_run1.jsonl",
+      "records": 48,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage15_run1.jsonl",
+      "records": 48,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage13/stage15_run2.jsonl",
+      "records": 47,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage14/attacks_stage13_run1.jsonl",
+      "records": 41,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage14/attacks_stage13_run1_aborted_20261214T180339Z.jsonl",
+      "records": 7,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage14/attacks_stage14_run1.jsonl",
+      "records": 32,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage14/attacks_stage15_run1.jsonl",
+      "records": 31,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage16/attacks_stage16-cycle1_run1.jsonl",
+      "records": 30,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage16/attacks_stage16-cycle2_run1.jsonl",
+      "records": 31,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage16/stage16-cycle1_run1.jsonl",
+      "records": 47,
+      "problems": []
+    },
+    {
+      "file": "eval/traces/stage16/stage16-cycle2_run1.jsonl",
+      "records": 48,
+      "problems": []
     }
   ],
   "stage12_summary_matches_raw": {
@@ -83,9 +153,9 @@
   },
   "stage13_results_link_to_traces": {
     "ok": true,
-    "rows_checked": 540,
+    "rows_checked": 810,
     "problems": []
   },
   "ok": true,
-  "total_records": 585
+  "total_records": 1139
 }

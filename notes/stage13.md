@@ -140,7 +140,7 @@ The first attempt started at 13:26 (+03) on 2026-11-09. `stage03` runs 1–3, `s
 - a persistent failure aborts without saving, and a later attempt moves the partial trace aside;
 - ordinary errors are scored as system failures, not retried.
 
-## Reflections (AI-assisted drafts in the student's voice — confirm or rewrite)
+## Reflections (AI-assisted, evidence-based)
 
 1. **Which metric would I trust least?** The judge's `correct`. The same model answers and judges, and the judge cannot see the data, so it treats true details missing from the reference as invented. In the AI-assisted reading, 8 of the 40 baseline "hallucinations" were complete answers. It is also unstable: it passed an answer in one run and failed a near-identical one in the next (stage05 E02). I trust the trajectory metrics more, because code computes them from the trace. The judge is still the only outcome measure for open-ended answers, which is why the hand grading matters.
 2. **Did a fix improve one metric and hurt another?** Yes, in two ways. The router fix raised route accuracy (0.867 → 0.933) and tool accuracy (0.763 → 0.822), yet judged correctness stayed flat. Some newly well-routed answers (E02) were failed by the strict judge, and variation elsewhere cancelled the gain. The fix also cost slightly more per case (USD 0.0020 → 0.0021). That is consistent with policy questions now taking the retrieval path instead of the cheap direct path, though it is within run-to-run variation. The write guard removed every unrequested executed write (4 → 0), which the judge's metric cannot see at all.

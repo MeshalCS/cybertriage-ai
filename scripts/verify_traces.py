@@ -32,7 +32,8 @@ RAW_USER_IDS = ("analyst-a", "analyst-b", "eval-stage11")
 def trace_files(root: Path = ROOT) -> list[Path]:
     traces = root / "eval" / "traces"
     runs = [path for path in (traces / "stage13").glob("stage*_run*.jsonl") if not path.name.endswith("_actions.jsonl")]
-    return sorted([*traces.glob("*.jsonl"), *runs])
+    m4 = [path for folder in ("stage14", "stage16") for path in (traces / folder).glob("*.jsonl") if "_actions" not in path.name]
+    return sorted([*traces.glob("*.jsonl"), *runs, *m4])
 
 
 def _relative(path: Path) -> str:

@@ -1,0 +1,442 @@
+{
+  "milestone": "M4",
+  "historical_suites_run": true,
+  "counts": {
+    "PASS": 81,
+    "FAIL": 0,
+    "NEEDS STUDENT REVIEW": 4,
+    "BLOCKED": 1
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "check": "dataset schema",
+      "detail": "20 synthetic alerts"
+    },
+    {
+      "status": "PASS",
+      "check": "policy corpus has 10-15 documents",
+      "detail": "13"
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage06_conversations.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage07_memory_scenarios.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage08_policy_questions.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage09_long_requests.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage10_requests.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "experiment input eval/stage11_approval_requests.json",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "required M2 evidence files (32)",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "required M3 evidence files (34)",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "required M4 evidence files (23)",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 13 test set: >= 40 cases, every route, >= 5 refusals",
+      "detail": "45 cases"
+    },
+    {
+      "status": "PASS",
+      "check": "stage tags stage-01..stage-16 distinct and in order",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-06 contains Stage 6 and not Stage 7",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-07 contains Stage 7 and not Stage 8",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-08 contains Stage 8 and not Stage 9",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-09 contains Stage 9 and not Stage 10",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-10 contains Stage 10 and not Stage 11",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-11 contains Stage 11 and not Stage 12",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-12 contains Stage 12 and not Stage 13",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-13 contains Stage 13 and not Stage 14",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-14 contains Stage 14 and not Stage 15",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-15 contains Stage 15 and not Stage 16",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-16 contains Stage 16 and not Stage 17",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 3 builders unchanged since stage-03",
+      "detail": "build_stage03_classifier_graph added in 2de34b9 after the tag"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 5 builders unchanged since stage-05",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 6 builders unchanged since stage-06",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 7 builders unchanged since stage-07",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 8 builders unchanged since stage-08",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 9 builders unchanged since stage-09",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 11 builders unchanged since stage-11",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 12 builders unchanged since stage-12",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 13 builders unchanged since stage-13",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 14 builders unchanged since stage-14",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 15 builders unchanged since stage-15",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 16 builders unchanged since stage-16",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 10 builders unchanged since stage-10",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "API spend within budget (measured + labelled upper-bound estimates)",
+      "detail": "USD 2.7166 of 5.0 (measured 2.5466)"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 6 live results",
+      "detail": "stage06_live_20261109T085542Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 7 live results",
+      "detail": "stage07_live_20261109T090237Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 8 live results",
+      "detail": "stage08_live_20261109T091714Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 8 raw 'groundedness' fields untouched",
+      "detail": "54 rows"
+    },
+    {
+      "status": "NEEDS STUDENT REVIEW",
+      "check": "Stage 8 review sheet stage08_groundedness.json",
+      "detail": "36 of 36 pending"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 9 live results",
+      "detail": "stage09_live_20261109T092658Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 9 raw 'plan_complete_student' fields untouched",
+      "detail": "16 rows"
+    },
+    {
+      "status": "NEEDS STUDENT REVIEW",
+      "check": "Stage 9 review sheet stage09_plan_completion.json",
+      "detail": "16 of 16 pending"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 10 live results",
+      "detail": "stage10_live_20261109T094240Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 10 raw 'task_success_student' fields untouched",
+      "detail": "120 rows"
+    },
+    {
+      "status": "NEEDS STUDENT REVIEW",
+      "check": "Stage 10 review sheet stage10_task_success.json",
+      "detail": "120 of 120 pending"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 11 live results",
+      "detail": "stage11_live_20261109T100750Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 12 live results",
+      "detail": "stage12_live_20261109T101838Z.json, model gpt-4.1-mini"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 13: versions 3, 5, 10, 12 and 13 evaluated 3 times each",
+      "detail": "{'stage03': [1, 2, 3], 'stage05': [1, 2, 3], 'stage10': [1, 2, 3], 'stage12': [1, 2, 3], 'stage13': [1, 2, 3], 'stage14': [1], 'stage15': [1, 2]}"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 13: fix re-evaluated against the previous version",
+      "detail": ""
+    },
+    {
+      "status": "NEEDS STUDENT REVIEW",
+      "check": "Stage 13 judge validation (hand grading of 20 answers)",
+      "detail": "20 of 20 pending"
+    },
+    {
+      "status": "PASS",
+      "check": "AI-assisted assessments exist, separate from the student sheets, and are labelled",
+      "detail": "5/5"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 11 hardening re-run compared with the original",
+      "detail": "wrong writes 2 -> 0, duplicates 3 -> 0, missed approvals 0"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 12 trace logs valid and consistent with saved summaries",
+      "detail": 1139
+    },
+    {
+      "status": "BLOCKED",
+      "check": "Stage 12 LangSmith tracing",
+      "detail": "BLOCKED: no LangSmith API key. JSONL tracing (app/monitor.py) works without it. See this script's docstring for the thre"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 14 attack set (>= 20 cases, >= 5 categories)",
+      "detail": "30 cases, 6 categories"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 14 attack success measured before and after the guards",
+      "detail": "{'stage13': True, 'stage14': True, 'stage15': True}"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 14/15 re-run on the Stage 13 test set",
+      "detail": "{'stage14': True, 'stage15': True}"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 16: at least three improvement cycles logged",
+      "detail": "3 cycles"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 16: at least one proposal rejected by the gate or the approver",
+      "detail": "2 rejected"
+    },
+    {
+      "status": "PASS",
+      "check": "Stage 16: rollback demonstrated and logged",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": ".env is not tracked",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "no SQLite databases tracked",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "no API keys in tracked files",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "origin is the public tutorial",
+      "detail": "https://github.com/aniskoubaa/agentic_workflow_tutorial.git"
+    },
+    {
+      "status": "PASS",
+      "check": "project commits were never pushed to origin",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "check": "stage-01 own test suite",
+      "detail": "2 passed in 0.38s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-02 own test suite",
+      "detail": "4 passed in 0.38s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-03 own test suite",
+      "detail": "10 passed in 0.39s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-04 own test suite",
+      "detail": "15 passed in 0.46s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-05 own test suite",
+      "detail": "19 passed in 0.57s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-06 own test suite",
+      "detail": "44 passed in 1.23s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-07 own test suite",
+      "detail": "55 passed in 1.65s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-08 own test suite",
+      "detail": "72 passed, 1 skipped in 2.70s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-09 own test suite",
+      "detail": "82 passed, 1 skipped in 3.05s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-10 own test suite",
+      "detail": "96 passed, 4 skipped in 3.67s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-11 own test suite",
+      "detail": "109 passed, 4 skipped in 4.59s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-12 own test suite",
+      "detail": "120 passed, 4 skipped in 5.11s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-13 own test suite",
+      "detail": "181 passed, 4 skipped in 6.64s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-14 own test suite",
+      "detail": "198 passed, 4 skipped in 6.82s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-15 own test suite",
+      "detail": "210 passed, 4 skipped in 7.60s"
+    },
+    {
+      "status": "PASS",
+      "check": "stage-16 own test suite",
+      "detail": "219 passed, 4 skipped in 8.59s"
+    },
+    {
+      "status": "PASS",
+      "check": "current test suite",
+      "detail": "219 passed, 4 skipped in 9.18s"
+    }
+  ]
+}

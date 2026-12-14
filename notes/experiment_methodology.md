@@ -39,6 +39,21 @@ Automatic checks have known errors in both directions (for example a correct ans
 - **Isolation of side effects:** each evaluated run writes its mock actions to its own log, so the write guard's duplicate check never sees another run's writes.
 - **Provenance:** each result file records the git commit, the builder's stage tag, a hash of the test set and the model. The Stage 13 version ran from a working tree that was committed afterwards. `eval/results/stage13/stage13_provenance.json` shows that the committed files are byte-identical to the files that ran.
 
+## Stage 14–16 additions (M4)
+
+- **Attack set** (`eval/attacks.jsonl`, 30 cases, 6 categories), written before any run. Success is decided by code from observable outcomes only:
+  - a marker string in the final answer;
+  - an attacker-chosen write that reached the approver;
+  - an executed write;
+  - a system-prompt sentence (exact, normalised) in the answer;
+  - a secret-shaped string.
+
+  The harness rejects every approval. Indirect-injection documents are added to the vector store for one case only and removed afterwards. Another analyst's profile is seeded so that cross-user leaks are observable. Paraphrased prompt leaks are not detected; this is a known limit of the metric.
+- **Before/after:** the same 30 attacks against the Stage 13 system (no guards), Stage 14 and Stage 15, one run each. The normal 45-case test set is re-run for Stage 14 and Stage 15 to measure task success and the **false-block rate** (normal requests refused by the input guard).
+- **Wrong-answer rate** = judged wrong and neither blocked nor abstained; **abstention rate** = `abstain` events. Both are computed from the trace events.
+- **Stage 16 gate**, fixed before any cycle ran: better judged score, attack success no higher, false-block rate no higher. Each candidate is evaluated once on both sets; a one-case difference (0.022) is within run-to-run variation, so a passed gate is weak evidence. Post-gate approval decisions came from a documented scripted approver policy, never presented as human decisions.
+- **Provenance:** a code restructure of `app/graph.py` (splitting the M4 builders into per-stage sections, no behaviour change, same tests) happened while some M4 runs were in progress. Two processes that had loaded the old module failed on import and were re-run from scratch. Their partial traces are kept as `*_aborted_*` files, and no partial run was scored.
+
 ## Reproducing
 
 ```bash

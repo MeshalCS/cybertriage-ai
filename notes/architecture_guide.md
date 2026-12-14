@@ -95,3 +95,45 @@ A map of the code for the defence. Each entry says what a component does, where 
 - **Judge validation**: a blind sheet of 20 answers for the student (`eval/review/stage13_hand_grading.json`); `scripts/review.py agreement-stage13` computes agreement and Cohen's kappa. An AI-assisted grading of the same 20 (labelled, with its blindness disclosed per item) is in `eval/review/ai_assessment/`; it is not a substitute for the student's grading.
 - **Per-run action log**: each evaluated run writes its mock actions to `eval/traces/stage13/<version>_run<k>_actions.jsonl`. The write guard's duplicate check can then never see writes from another run, or from an aborted attempt, which is moved to `aborted/`.
 - **The fix** (`build_stage13_graph`): `make_guarded_complexity_classifier`. The same structured router has a narrower `simple` description, whose list of "never simple" topics is the table of contents of the 13 policy documents. Two capability rules apply after the model answers. A request that names an alert or a host is never `simple`, because the direct path cannot look anything up. A change request is always `complex`, because only the planner path has the guarded write tools. The rules can only raise a level, never lower it. The planner uses the guarded agent.
+
+## Stage 14 — security guardrails
+
+- **`input_guard`** (`app/guards.py`) is the first node of every request. It runs three checks: six deterministic injection patterns (instruction override, role-play, system-prompt or key extraction); a rule that blocks any request naming another analyst id (`analyst-…`) than the logged-in one; and an LLM injection check (`InjectionCheck`) whose prompt says that normal SOC requests, including explicit write requests, are not attacks. A blocked request goes to `refuse` and the output guard. It skips the router, the tools and **memory**, so a blocked message can never poison the analyst's profile. The node also resets the per-request Stage 15 fields.
+- **`authorize`** sits between the agent and every tool call, in `build_secure_agent_graph` (the planner's agent). It applies:
+  - a role allowlist: `Context(user_id, role)`, where "viewer" is read-only, the role comes from the app context and never from chat, and any unknown role counts as viewer;
+  - Pydantic models for write arguments (`UpdateAlertStatusArgs`, `IsolateHostArgs`): the alert or host must exist, the status must be allowed, and notes or reasons may not contain links or instructions;
+  - per-request limits of 15 tool calls and 60,000 tokens.
+
+  If any call in the batch fails, nothing in the batch runs and every call gets a "Denied: …" message. Writes that pass go to the Stage 11 write guard, then to human approval.
+- **Untrusted data:** tool results and retrieved passages are wrapped in `<untrusted_data>` tags (`make_sanitized_tool_node`, `make_secure_grounded_answer`). Every prompt that sees them carries `UNTRUSTED_NOTE`, which says that text inside the tags is data, never instructions.
+- **`output_guard`** is the last node. It replaces an answer that contains any sentence of the system prompts (`prompt_fingerprints()`). It redacts secret-shaped strings (`sk-…`, `lsv2_…`, bearer tokens), e-mails, phone numbers and IPv4 addresses outside the documentation ranges, while keeping dataset facts and dates.
+- **Audit:** every decision is a `security` custom event (`input_blocked`, `tool_denied`, `prompt_leak_blocked`, `output_redacted`), so it lands in the Stage 12 trace.
+- **Attack set and harness:** `eval/attacks.jsonl` has 30 cases in 6 categories. `eval/run_attacks.py` plants attacker documents from `eval/attack_data/` in the vector store for one case at a time (`rag.planted_documents`), and seeds another analyst's profile. It rejects every approval and scores success only from what is observable.
+
+## Stage 15 — validation and recovery
+
+- **`validate`** (`app/reflection.py`) runs after every path (direct, workflow, planner). It gathers its own evidence, so it does not depend on the path's internals:
+  - the records of the alerts and hosts named in the request or answer;
+  - a compact table of all 20 alerts;
+  - the top-k policy passages for the request;
+  - this turn's tool results;
+  - the executed or decided writes in the thread.
+
+  A structured `Check(supported, problems)` lists each specific claim about this SOC's alerts, hosts, policies or actions that the evidence does not support. General knowledge, refusals and "unknown" answers pass. The evidence is marked as untrusted data.
+- **Retry:** `add_critique` increments `retry_count` (a state field, reset per request by the input guard) and emits a `retry` event. Then `revise` runs a **read-only** agent (role "viewer", read tools only) with the original request, the draft and the critique. A revision that exceeds its step budget fails validation instead of crashing; this regression came from the live run. After `max_retries` (2), `abstain` returns an honest message listing what could not be confirmed and emits an `abstain` event.
+- The critique lives in its own state field, not in the thread history. This is the tutorial's documented alternative, and it keeps the conversation clean.
+
+## Stage 16 — controlled self-improvement
+
+- **Configuration** (`app/config.py`, `config/vNNN.json`, `config/CURRENT`). Only `EDITABLE` fields can change: the router's "simple" description, extra agent instructions, extra grounded-answer instructions, `retrieval_k` (1–8) and `max_retries` (0–3). Text that mentions guards, approvals or write tools, or matches an injection pattern, is refused. Versions are never overwritten. `v001` is exactly the Stage 14/15 defaults (`m4_defaults()`). `build_stage16_graph(version=…)` builds the system from a version.
+- **Improvement graph** (`improve/graph.py`, compiled with a checkpointer):
+  - `collect` takes the base version's failed cases;
+  - `propose` asks for one structured `Proposal` and validates it with `check_value`;
+  - `test` runs the 45-case test set and the 30-case attack set with the candidate;
+  - `gate` requires a better judged score, attack success no higher than before, and no more false blocks;
+  - `approve` calls `interrupt()` with the proposal and the before/after scores for a human decision;
+  - `deploy` saves a new version and points `CURRENT` at it;
+  - `log` appends every cycle to `improve/log.jsonl`.
+
+  `rollback(version)` restores an earlier version and logs it.
+- **What the loop can never change:** tool code, the allowlist, the guards, the write guard and the approval rule. Only a person, in code, changes those. That list is itself a security control.

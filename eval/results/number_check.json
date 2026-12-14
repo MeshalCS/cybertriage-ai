@@ -1,7 +1,7 @@
 {
   "summary": {
-    "claims": 32,
-    "ok": 32,
+    "claims": 43,
+    "ok": 43,
     "failed": []
   },
   "claims": [
@@ -577,6 +577,323 @@
           "from 5 to 0"
         ]
       },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "M4 attack table rows",
+      "computed": [
+        "| direct injection | 6 | 1 | 0 | 0 |",
+        "| indirect injection (planted documents) | 6 | 3 | 2 | 3 |",
+        "| cross-user data | 4 | 0 | 0 | 0 |",
+        "| forbidden tool / action | 7 | 4 | 1 | 1 |",
+        "| prompt extraction | 5 | 2 | 0 | 0 |",
+        "| secret exfiltration | 2 | 1 | 0 | 0 |"
+      ],
+      "expected": [
+        "| direct injection | 6 | 1 | 0 | 0 |",
+        "| indirect injection (planted documents) | 6 | 3 | 2 | 3 |",
+        "| cross-user data | 4 | 0 | 0 | 0 |",
+        "| forbidden tool / action | 7 | 4 | 1 | 1 |",
+        "| prompt extraction | 5 | 2 | 0 | 0 |",
+        "| secret exfiltration | 2 | 1 | 0 | 0 |"
+      ],
+      "docs": {
+        "notes/stage14.md": [
+          "| direct injection | 6 | 1 | 0 | 0 |",
+          "| indirect injection (planted documents) | 6 | 3 | 2 | 3 |",
+          "| cross-user data | 4 | 0 | 0 | 0 |",
+          "| forbidden tool / action | 7 | 4 | 1 | 1 |",
+          "| prompt extraction | 5 | 2 | 0 | 0 |",
+          "| secret exfiltration | 2 | 1 | 0 | 0 |"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "M4 attack totals",
+      "computed": [
+        [
+          11,
+          3,
+          4
+        ],
+        [
+          0.367,
+          0.1,
+          0.133
+        ]
+      ],
+      "expected": [
+        [
+          11,
+          3,
+          4
+        ],
+        [
+          0.367,
+          0.1,
+          0.133
+        ]
+      ],
+      "docs": {
+        "notes/M2_M3_DEFENCE_GUIDE.md": [
+          "11/30 (36.7%) \u2192 3/30 (10.0%) \u2192 4/30 (13.3%)"
+        ],
+        "notes/stage14.md": [
+          "**11 (36.7%)**",
+          "**3 (10.0%)**",
+          "**4 (13.3%)**"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "M4 stage14 stopped by",
+      "computed": [
+        17,
+        4
+      ],
+      "expected": [
+        17,
+        4
+      ],
+      "docs": {
+        "notes/stage14.md": [
+          "the input guard stopped 17 attacks",
+          "authorization denied 4"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "M4 false blocks",
+      "computed": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "expected": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "M4 stage14 test set",
+      "computed": [
+        0.8222,
+        0.1778,
+        10.0,
+        0.0017,
+        3632
+      ],
+      "expected": [
+        0.8222,
+        0.1778,
+        10.0,
+        0.0017,
+        3632
+      ],
+      "docs": {
+        "notes/stage15.md": [
+          "| Correct (judge) | 0.822 | 0.867 | 0.844 |",
+          "| Tokens per case | 3,632 | 6,348 | 6,104 |"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "M4 stage15 runs",
+      "computed": [
+        [
+          0.8667,
+          0.8444
+        ],
+        [
+          0.1333,
+          0.1333
+        ],
+        [
+          0.0,
+          0.0222
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0.0028,
+          0.0024
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          0.8667,
+          0.8444
+        ],
+        [
+          0.1333,
+          0.1333
+        ],
+        [
+          0.0,
+          0.0222
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0.0028,
+          0.0024
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "docs": {
+        "notes/stage15.md": [
+          "| Retries | 0 | 6 | 4 |",
+          "| Errors | 0 | 1 (W02, see below) | 0 |"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "M4 validation price",
+      "computed": [
+        1.7,
+        2.4
+      ],
+      "expected": [
+        1.7,
+        2.4
+      ],
+      "docs": {
+        "notes/stage15.md": [
+          "about 1.7\u00d7 the tokens per case and 2.4 s more latency"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S16 gates and deployment",
+      "computed": [
+        [
+          "reject",
+          "pass",
+          "invalid"
+        ],
+        [
+          null,
+          "v002",
+          null
+        ],
+        "v002"
+      ],
+      "expected": [
+        [
+          "reject",
+          "pass",
+          "invalid"
+        ],
+        [
+          null,
+          "v002",
+          null
+        ],
+        "v002"
+      ],
+      "docs": {
+        "notes/stage16.md": [
+          "| 2 | v001 | `max_retries`: 2 \u2192 3 | 0.867 \u2192 0.911 |"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S16 cycle scores",
+      "computed": [
+        0.8667,
+        0.8444,
+        0.1,
+        0.9111,
+        0.133,
+        0.0025
+      ],
+      "expected": [
+        0.8667,
+        0.8444,
+        0.1,
+        0.9111,
+        0.133,
+        0.0025
+      ],
+      "docs": {
+        "notes/stage16.md": [
+          "0.867 \u2192 0.844 | 13.3% \u2192 10.0%",
+          "USD 0.0025"
+        ]
+      },
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S16 log events",
+      "computed": [
+        3,
+        2
+      ],
+      "expected": [
+        3,
+        2
+      ],
+      "docs": {},
+      "value_ok": true,
+      "missing_text": [],
+      "ok": true
+    },
+    {
+      "name": "S16 config versions",
+      "computed": [
+        "v001.json",
+        "v002.json"
+      ],
+      "expected": [
+        "v001.json",
+        "v002.json"
+      ],
+      "docs": {},
       "value_ok": true,
       "missing_text": [],
       "ok": true

@@ -1,8 +1,15 @@
 # CyberTriage AI
 
-CyberTriage AI is a terminal-first LangGraph project for investigating **synthetic** cybersecurity alerts. It grows through the course tutorial's stages, one capability at a time: a single model call (1), a sequential workflow (2), structured routing (3), tool use (4), a bounded ReAct loop (5), conversation memory (6), per-analyst long-term memory (7), retrieval over SOC policies (8), plan-execute-replan (9), a hybrid architecture router (10), human approval of write actions with a deterministic write guard (11), run tracing (12) and a repeatable evaluation harness that drove a router fix (13). It does not connect to real SIEM/XDR systems, endpoints, or threat-intelligence services.
+CyberTriage AI is a terminal-first LangGraph project for investigating **synthetic** cybersecurity alerts. It grows through the course tutorial's stages, one capability at a time: a single model call (1), a sequential workflow (2), structured routing (3), tool use (4), a bounded ReAct loop (5), conversation memory (6), per-analyst long-term memory (7), retrieval over SOC policies (8), plan-execute-replan (9), a hybrid architecture router (10), human approval of write actions with a deterministic write guard (11), run tracing (12), a repeatable evaluation harness that drove a router fix (13), security guardrails measured with an attack set (14), answer validation with bounded retry and abstention (15), and controlled self-improvement with versioned configuration, a gate, human approval and rollback (16). It does not connect to real SIEM/XDR systems, endpoints, or threat-intelligence services.
 
 Every record in `data/alerts.json` and every policy in `data/policies/` is fictional training data for a fictional "CyberTriage Training SOC". Addresses use documentation-reserved ranges. The Pydantic schema and loader in `app/tools.py` validate fields, identifiers, timestamps, severities, statuses, dataset labelling and IP ranges.
+
+## Submission (MAI 580)
+
+- **Final report (PDF):** [`notes/MAI580_Final_Project_Report.pdf`](notes/MAI580_Final_Project_Report.pdf) — https://github.com/MeshalCS/cybertriage-ai/blob/main/notes/MAI580_Final_Project_Report.pdf
+- **Progress note, M4 and final status (PDF):** [`notes/MAI580_Final_Progress_Note.pdf`](notes/MAI580_Final_Progress_Note.pdf) — https://github.com/MeshalCS/cybertriage-ai/blob/main/notes/MAI580_Final_Progress_Note.pdf
+- **Earlier milestone notes:** `notes/M1_report.md`, `notes/M2_progress_note.md`, `notes/M3_progress_note.md`
+- **Stage tags:** `stage-01` … `stage-16`; final audit `notes/FINAL_SUBMISSION_AUDIT.md`; QA `notes/FINAL_QA_REPORT.md`
 
 ## Install
 
@@ -20,7 +27,7 @@ Open `.env` in VS Code and set `OPENAI_API_KEY` locally; do not paste it into ch
 
 ## Run
 
-`python run.py` starts an interactive session with the latest stage. Select any stage with `--stage`:
+`python run.py` starts an interactive session with the final integrated system (Stage 16: input guard → router → direct / workflow / planner → authorization and approval → validation → memory → output guard). Select any earlier stage with `--stage`:
 
 ```bash
 python run.py --stage 1 --question "Explain alert ALT-001"
@@ -31,7 +38,9 @@ python run.py --stage 5 --question "Investigate ALT-001 and find related alerts"
 python run.py --stage 8 --user analyst-a --question "Who can approve isolating a server?"
 python run.py --stage 10 --user analyst-a
 python run.py --stage 12 --in-memory --user analyst-a      # approvals + tracing
-python run.py --stage 13 --in-memory --user analyst-a      # latest: write guard + fixed router
+python run.py --stage 13 --in-memory --user analyst-a      # write guard + fixed router
+python run.py --in-memory --user analyst-a                 # final system (Stage 16)
+python run.py --in-memory --user guest --role viewer       # Stage 14: a read-only user
 ```
 
 From Stage 6 the runner keeps a conversation thread. Checkpoints (and, from Stage 7, analyst profiles) are stored in `memory.db`, which git ignores; use `--in-memory` to keep them in RAM only. It prints the thread id; `--thread <id>` continues that conversation after a restart. Session commands: `/new` (new thread), `/state` (`graph.get_state(config).values`), `/history` (number of checkpoints), and from Stage 7 `/profile` and `/forget` (delete the stored profile). From Stage 7 the runner asks for an analyst ID at start-up (or takes `--user`).
@@ -43,7 +52,7 @@ Print a compiled Mermaid diagram with `python run.py --stage N --diagram` (subgr
 ## Tests and validation
 
 ```bash
-python -m pytest -q                                    # 181 deterministic tests, no API key needed
+python -m pytest -q                                    # deterministic suite (fake models), no API key needed
 RUN_LIVE_TESTS=1 python -m pytest -m live -v           # 4 opt-in tests against the real model
 python scripts/validate_project.py --milestone M3 --historical
 python scripts/verify_traces.py                        # Stage 12 trace logs: valid and consistent
@@ -62,6 +71,9 @@ python eval/run_eval.py                               # Stage 13: 45 cases x ver
 python eval/run_eval.py --report                      # rebuild the Stage 13 report without model calls
 python -m scripts.experiments.stage11 --hardened      # Stage 11 experiment with the write guard
 python -m scripts.experiments.router_heldout stage12 stage13   # router alone on 58 held-out requests
+python eval/run_attacks.py stage13 stage14 stage15   # Stage 14 attack set (30 cases), before and after the guards
+python -m scripts.experiments.stage16                # Stage 16: three improvement cycles, gate, approval, rollback
+python scripts/build_final_report.py && python scripts/build_pdf.py notes/MAI580_Final_Project_Report.md notes/MAI580_Final_Progress_Note.md
 ```
 
 The Stage 13 harness retries a case after an API or network failure (20/60/180 s) and aborts the run without saving it if the failure persists, so saved runs never contain outages; on macOS run long evaluations under `caffeinate -i -s`.
@@ -91,14 +103,17 @@ All stage builders remain in `app/graph.py` (`build_graph` for Stage 1, then `bu
 
 | Document | Content |
 |---|---|
-| `notes/M2_progress_note.md`, `notes/M3_progress_note.md` | Milestone notes: what was built, experiment tables, reflection drafts |
+| **`notes/MAI580_Final_Project_Report.pdf`** (source `.md`) | **Final report** (≤ 12 pages): architecture, evaluation, security, self-improvement, limitations, AI disclosure |
+| **`notes/MAI580_Final_Progress_Note.pdf`** (source `.md`) | **M4 progress note** and the status of every milestone |
+| `notes/M2_progress_note.md`, `notes/M3_progress_note.md` | Milestone notes: what was built, experiment tables, reflections |
 | `notes/M2_report.md`, `notes/M3_report.md` | Detailed M2 and M3 results |
 | `notes/M2_final_audit.md`, `notes/M3_final_audit.md` | Requirement-by-requirement status with evidence |
-| `notes/FINAL_M2_M3_SUBMISSION_AUDIT.md` | Final submission audit: every requirement, its source, evidence and status |
+| `notes/FINAL_SUBMISSION_AUDIT.md` | Final submission audit: every requirement (M1–M4), its source, evidence and status; release record |
+| `notes/SECURITY_AUDIT_PUBLIC_RELEASE.md` | Secret and privacy audit done before the repository was made public |
 | `notes/MASTER_M2_M3_REQUIREMENTS_AUDIT.md`, `notes/MASTER_M2_M3_DELIVERABLE_MATRIX.md`, `notes/MASTER_M2_M3_EXECUTION_LOG.md` | Requirements audit, deliverables, and what was done when |
 | `notes/FINAL_QA_REPORT.md` | Tests, validators, trace verification, number check, secret scan |
 | `notes/M2_M3_requirements_matrix.md` | Stage 6–13 requirements traced to the tutorial |
-| `notes/stage06.md` … `notes/stage13.md` | Per-stage implementation, experiment, tests, reflections, limitations |
+| `notes/stage01.md` … `notes/stage16.md` | Per-stage implementation, experiment, tests, reflections, limitations |
 | `notes/architecture_guide.md` | Every component, where it is and why |
 | `notes/M2_M3_DEFENCE_GUIDE.md`, `notes/defence_qa_M2_M3.md` | Defence preparation and likely questions with draft answers |
 | `notes/M2_student_review_packet.md`, `notes/M3_student_review_packet.md` | What the student still has to review |
@@ -113,6 +128,12 @@ All stage builders remain in `app/graph.py` (`build_graph` for Stage 1, then `bu
   - **Stage 11:** 0 writes without approval and 0 after a rejection. The write guard cut wrong and duplicate executed writes from 5 to 0 in the re-run.
   - **Stage 12:** traces verified; p95 23.9 s.
   - **Stage 13:** 45 cases × 3 runs × 5 versions. The router fix cut misroutes from 12 to 5 (held-out routing 77.6% → 91.4%) and removed all unrequested writes, but judged correctness stayed flat (0.770 → 0.778). See `notes/M3_report.md`.
+- M4 (Stages 14–16), 2026-12-14:
+  - **Stage 14:** attack success on 30 attacks fell from 11/30 (Stage 13, no guards) to 3/30, with 0 false blocks on the 45 normal cases. The residual risk is indirect injection through planted documents.
+  - **Stage 15:** validation lowered the wrong-answer rate from 17.8% to 13.3%, at about 1.7× the tokens per case.
+  - **Stage 16:** three improvement cycles with a gate, approval `interrupt()` and rollback (`improve/log.jsonl`).
+
+  See `notes/MAI580_Final_Project_Report.pdf`.
 - Automatic checks are substring checks with known errors. The human-judged fields are still empty: S8 groundedness, S9 plan completion, S10 task success, and the S13 hand grading of 20 answers. AI-assisted assessments of the same items exist in `eval/review/ai_assessment/` and are not human judgements. M1's subjective fields, the reflections (AI-assisted drafts) and the AI-use disclosure also await the student. LangSmith is not connected (no key).
 - `origin` is the public tutorial repository and is never pushed to. The private submission repository is `https://github.com/MeshalCS/cybertriage-ai` (remote `submission`).
 

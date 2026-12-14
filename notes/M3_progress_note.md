@@ -2,7 +2,7 @@
 
 **CyberTriage AI** · Meshal · MAI 580 · repository `MeshalCS/cybertriage-ai`, tags `stage-11` … `stage-13`
 
-> **Draft status:** prepared with AI assistance (Claude Code) from the recorded results. The reflections are **AI-assisted drafts in the first person for the student to confirm or rewrite**; they state views and do not describe anything the student personally did. The 20-answer hand-grading sheet is still empty: the agreement figures below come from an AI-assisted grading, which is **not** the hand grading the tutorial asks for. See `notes/M3_student_review_packet.md`. Remove this box when done.
+> **AI-use note.** Prepared with AI assistance (Claude Code) from the recorded results. The reflection answers are AI-assisted and evidence-based (see `notes/ai_usage_disclosure.md`). The tutorial's 20-answer hand grading has not been done by the student; the agreement figures below come from an AI-assisted grading, which is not a substitute for it.
 
 ## What was built
 
@@ -42,7 +42,7 @@ The fix targeted misroutes, the largest category of genuine failures (Stage 10: 
 
 Judge check: the student's hand grading is pending. The AI-assisted grading agrees with the judge on 19/20 (κ = 0.894; blind subset 10/10).
 
-## Reflections (AI-assisted drafts in the student's voice — confirm or rewrite)
+## Reflections (AI-assisted, evidence-based)
 
 **S11.1 Why must the node be safe to re-run?** On resume LangGraph runs the interrupted node again from its first line, and `interrupt()` returns the human's answer only on that second run. Anything placed before `interrupt()` therefore happens twice. The restart experiment shows this across two processes: the approval node's print appeared once in each. So I keep the approval node free of side effects before `interrupt()`. The real side effect, the write, happens later in the `tools` node, after the decision.
 

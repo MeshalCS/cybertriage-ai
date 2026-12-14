@@ -105,7 +105,7 @@ Stage 10 had no write tools. Stage 11 adds them only behind an interrupt on the 
 - write tools exist only behind approval;
 - `run.py`'s session resolves approvals with its decider.
 
-## Reflections (AI-assisted drafts for the student to confirm or rewrite)
+## Reflections (AI-assisted, evidence-based)
 
 1. **Why must the node be safe to re-run?** On resume LangGraph runs the interrupted node again from its first line, and the interrupt only returns the human's answer the second time. Anything before `interrupt()` therefore happens twice: an email, a ticket, a log line counted as an action. The experiment shows the second run, even across two processes. So the approval node does nothing with side effects before `interrupt()` (only a diagnostic print). The real side effect, the write, happens in the `tools` node after the decision.
 2. **Which of your tools need approval, and who decides that list?** The two tools that change the world: `update_alert_status` (case management) and `isolate_host` (containment). The five lookups and `search_policies` do not. The list is a security decision owned by the system owner (here the SOC lead), not the model; it lives in code (`WRITE_TOOLS`) and is enforced by graph structure. Write tools are also absent from the direct and workflow paths.

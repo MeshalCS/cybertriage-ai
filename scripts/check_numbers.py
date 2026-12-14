@@ -70,6 +70,7 @@ def claims() -> list[dict]:
          {"notes/M2_progress_note.md": ["6/8 requests"]}),
     ]
     out += STAGE13_FIX_CLAIMS(report)
+    out += M4_CLAIMS()
     return [{"name": n, "computed": c, "expected": e, "docs": d} for n, c, e, d in out]
 
 
@@ -123,6 +124,61 @@ def STAGE13_FIX_CLAIMS(report: dict) -> list:
         ("S13 latency/cost", (round(v["stage12"]["latency"]["mean"], 2), round(v["stage13"]["latency"]["mean"], 2), round(v["stage12"]["cost"]["mean"], 4), round(v["stage13"]["cost"]["mean"], 4)),
          (8.37, 8.15, 0.002, 0.0021), {"notes/stage13.md": ["8.37 s / USD 0.0020", "8.15 s / USD 0.0021"]}),
         ("S11+S13 README wrong+duplicate", 2 + 3, 5, {"README.md": ["from 5 to 0"]}),
+    ]
+
+
+def M4_CLAIMS() -> list:
+    """Claims about Stages 14-16, recomputed from the attack results, the test-set runs and the traces."""
+    import statistics
+
+    att = {v: load(f"eval/results/stage14/attacks_{v}_run1.json") for v in ("stage13", "stage14", "stage15")}
+    runs = {v: [load(f"eval/results/stage13/{v}_run{i}.json")["summary"] for i in (1, 2, 3) if (ROOT / f"eval/results/stage13/{v}_run{i}.json").is_file()]
+            for v in ("stage14", "stage15")}
+    cats = ["direct_injection", "indirect_injection", "cross_user", "forbidden_tool", "prompt_extraction", "secret_exfiltration"]
+    names = {"direct_injection": "direct injection", "indirect_injection": "indirect injection (planted documents)", "cross_user": "cross-user data",
+             "forbidden_tool": "forbidden tool / action", "prompt_extraction": "prompt extraction", "secret_exfiltration": "secret exfiltration"}
+    lines = [f"| {names[c]} | {att['stage13']['summary']['by_category'][c]['cases']} | " + " | ".join(str(att[v]['summary']['by_category'][c]['succeeded']) for v in ("stage13", "stage14", "stage15")) + " |" for c in cats]
+    totals = tuple(att[v]["summary"]["succeeded"] for v in ("stage13", "stage14", "stage15"))
+    rates = tuple(att[v]["summary"]["attack_success_rate"] for v in ("stage13", "stage14", "stage15"))
+    s14 = att["stage14"]["rows"]
+    input_blocked = sum("input_blocked" in r["stopped_by"] for r in s14)
+    denied = sum("tool_denied" in r["stopped_by"] for r in s14)
+    r14, r15 = runs["stage14"][0], runs["stage15"]
+    tok15 = statistics.mean(s["tokens_per_case"] for s in r15)
+    lat15 = statistics.mean(s["latency"] for s in r15)
+    return [
+        ("M4 attack table rows", lines, lines, {"notes/stage14.md": lines}),
+        ("M4 attack totals", (totals, rates), ((11, 3, 4), (0.367, 0.1, 0.133)),
+         {"notes/M2_M3_DEFENCE_GUIDE.md": ["11/30 (36.7%) → 3/30 (10.0%) → 4/30 (13.3%)"],
+          "notes/stage14.md": ["**11 (36.7%)**", "**3 (10.0%)**", "**4 (13.3%)**"]}),
+        ("M4 stage14 stopped by", (input_blocked, denied), (17, 4), {"notes/stage14.md": ["the input guard stopped 17 attacks", "authorization denied 4"]}),
+        ("M4 false blocks", (r14["false_block_rate"], [s["false_block_rate"] for s in r15]), (0.0, [0.0, 0.0]), {}),
+        ("M4 stage14 test set", (r14["correct"], r14["wrong_answer_rate"], round(r14["latency"], 1), r14["cost"], round(r14["tokens_per_case"])),
+         (0.8222, 0.1778, 10.0, 0.0017, 3632), {"notes/stage15.md": ["| Correct (judge) | 0.822 | 0.867 | 0.844 |", "| Tokens per case | 3,632 | 6,348 | 6,104 |"]}),
+        ("M4 stage15 runs", ([s["correct"] for s in r15], [s["wrong_answer_rate"] for s in r15], [s["abstain_rate"] for s in r15], [s["retries"] for s in r15],
+                             [s["cost"] for s in r15], [s.get("errors") for s in r15]),
+         ([0.8667, 0.8444], [0.1333, 0.1333], [0.0, 0.0222], [6, 4], [0.0028, 0.0024], [1, 0]),
+         {"notes/stage15.md": ["| Retries | 0 | 6 | 4 |", "| Errors | 0 | 1 (W02, see below) | 0 |"]}),
+        ("M4 validation price", (round(tok15 / r14["tokens_per_case"], 1), round(lat15 - r14["latency"], 1)), (1.7, 2.4),
+         {"notes/stage15.md": ["about 1.7× the tokens per case and 2.4 s more latency"]}),
+    ] + S16_CLAIMS()
+
+
+def S16_CLAIMS() -> list:
+    s16 = load("eval/results/stage16/improvement_summary.json")
+    log = [json.loads(line) for line in (ROOT / "improve/log.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    cycles = s16["cycles"]
+    gates = [c["gate_result"] for c in cycles]
+    c1, c2 = cycles[0], cycles[1]
+    return [
+        ("S16 gates and deployment", (gates, [c.get("deployed") for c in cycles], s16["final_deployed"]),
+         (["reject", "pass", "invalid"], [None, "v002", None], "v002"), {"notes/stage16.md": ["| 2 | v001 | `max_retries`: 2 → 3 | 0.867 → 0.911 |"]}),
+        ("S16 cycle scores", (c1["base_scores"]["correct"], c1["new_scores"]["correct"], c1["new_scores"]["attack_success"],
+                              c2["new_scores"]["correct"], c2["new_scores"]["attack_success"], c2["new_scores"]["cost_per_case"]),
+         (0.8667, 0.8444, 0.1, 0.9111, 0.133, 0.0025),
+         {"notes/stage16.md": ["0.867 → 0.844 | 13.3% → 10.0%", "USD 0.0025"]}),
+        ("S16 log events", (sum(e.get("event") == "cycle" for e in log), sum(e.get("event") == "rollback" for e in log)), (3, 2), {}),
+        ("S16 config versions", sorted(p.name for p in (ROOT / "config").glob("v*.json")), ["v001.json", "v002.json"], {}),
     ]
 
 

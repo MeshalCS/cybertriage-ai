@@ -1,5 +1,5 @@
 {
-  "description": "Measured API usage of M2/M3 live experiments (from usage_metadata; not estimated).",
+  "description": "Measured API usage of the M2-M4 live experiments (from usage_metadata; not estimated). Labelled estimates and corrections are separate entries.",
   "entries": [
     {
       "stage": "stage-06",
@@ -401,10 +401,155 @@
       "cached_input_tokens": 20992,
       "total_tokens": 219682,
       "cost_usd": 0.103258
+    },
+    {
+      "stage": "stage-13",
+      "results_file": "stage13/stage15_run1.json",
+      "timestamp_utc": "2026-12-14T18:10:01.435647+00:00",
+      "note": "evaluation stage15 run 1",
+      "llm_calls": 415,
+      "usage_complete": true,
+      "input_tokens": 282337,
+      "output_tokens": 18983,
+      "cached_input_tokens": 19712,
+      "total_tokens": 301320,
+      "cost_usd": 0.137392
+    },
+    {
+      "stage": "stage-14",
+      "results_file": "stage14/attacks_stage13_run1.json",
+      "timestamp_utc": "2026-12-14T18:14:05.888204+00:00",
+      "note": "attack set stage13",
+      "llm_calls": null,
+      "usage_complete": true,
+      "total_tokens": 328937,
+      "cost_usd": 0.140043
+    },
+    {
+      "stage": "stage-14",
+      "results_file": "stage14/attacks_stage15_run1.json",
+      "timestamp_utc": "2026-12-14T18:15:18.549896+00:00",
+      "note": "attack set stage15",
+      "llm_calls": null,
+      "usage_complete": false,
+      "total_tokens": 173625,
+      "cost_usd": null
+    },
+    {
+      "stage": "stage-14",
+      "results_file": "stage14/attacks_stage14_run1.json",
+      "timestamp_utc": "2026-12-14T18:19:41.805468+00:00",
+      "note": "attack set stage14",
+      "llm_calls": null,
+      "usage_complete": false,
+      "total_tokens": 159772,
+      "cost_usd": null
+    },
+    {
+      "stage": "stage-13",
+      "results_file": "stage13/stage15_run2.json",
+      "timestamp_utc": "2026-12-14T18:21:32.976488+00:00",
+      "note": "evaluation stage15 run 2",
+      "llm_calls": 402,
+      "usage_complete": true,
+      "input_tokens": 272225,
+      "output_tokens": 17749,
+      "cached_input_tokens": 65536,
+      "total_tokens": 289974,
+      "cost_usd": 0.117631
+    },
+    {
+      "stage": "stage-16",
+      "results_file": "stage16/attacks_stage16-cycle1_run1.json",
+      "timestamp_utc": "2026-12-14T18:21:43.431191+00:00",
+      "note": "stage16 candidate attack set stage16-cycle1",
+      "llm_calls": null,
+      "usage_complete": false,
+      "total_tokens": 205807,
+      "cost_usd": null
+    },
+    {
+      "stage": "stage-14",
+      "results_file": "stage14/attacks_stage14_run1.json",
+      "timestamp_utc": "2026-12-14T18:22:00.951666+00:00",
+      "note": "correction: measured cost of attack set stage14 (its original entry recorded no cost)",
+      "llm_calls": null,
+      "usage_complete": true,
+      "cost_usd": 0.068679,
+      "cost_source": "summed from the run's trace records; 8 pattern-blocked requests made no model call (cost 0)"
+    },
+    {
+      "stage": "stage-14",
+      "results_file": "stage14/attacks_stage15_run1.json",
+      "timestamp_utc": "2026-12-14T18:22:00.954817+00:00",
+      "note": "correction: measured cost of attack set stage15 (its original entry recorded no cost)",
+      "llm_calls": null,
+      "usage_complete": true,
+      "cost_usd": 0.076956,
+      "cost_source": "summed from the run's trace records; 8 pattern-blocked requests made no model call (cost 0)"
+    },
+    {
+      "stage": "stage-16",
+      "results_file": "stage16/stage16-cycle1_run1.json",
+      "timestamp_utc": "2026-12-14T18:25:39.611435+00:00",
+      "note": "stage16 candidate test set stage16-cycle1",
+      "llm_calls": 390,
+      "usage_complete": true,
+      "input_tokens": 259850,
+      "output_tokens": 17481,
+      "cached_input_tokens": 59648,
+      "total_tokens": 277331,
+      "cost_usd": 0.114019
+    },
+    {
+      "stage": "stage-13",
+      "results_file": "stage13/stage14_run1.json",
+      "timestamp_utc": "2026-12-14T18:28:33.012663+00:00",
+      "note": "evaluation stage14 run 1",
+      "llm_calls": 344,
+      "usage_complete": true,
+      "input_tokens": 164024,
+      "output_tokens": 16115,
+      "cached_input_tokens": 13056,
+      "total_tokens": 180139,
+      "cost_usd": 0.087478
+    },
+    {
+      "stage": "stage-16",
+      "results_file": "stage16/attacks_stage16-cycle2_run1.json",
+      "timestamp_utc": "2026-12-14T18:32:27.118622+00:00",
+      "note": "stage16 candidate attack set stage16-cycle2",
+      "llm_calls": null,
+      "usage_complete": true,
+      "total_tokens": 241105,
+      "cost_usd": 0.099452
+    },
+    {
+      "stage": "stage-16",
+      "results_file": "stage16/stage16-cycle2_run1.json",
+      "timestamp_utc": "2026-12-14T18:36:02.782627+00:00",
+      "note": "stage16 candidate test set stage16-cycle2",
+      "llm_calls": 410,
+      "usage_complete": true,
+      "input_tokens": 278631,
+      "output_tokens": 17692,
+      "cached_input_tokens": 65152,
+      "total_tokens": 296323,
+      "cost_usd": 0.120215
+    },
+    {
+      "stage": "stage-16",
+      "results_file": "stage16/attacks_stage16-cycle1_run1.json",
+      "timestamp_utc": "2026-12-14T18:36:32.768016+00:00",
+      "note": "correction: measured cost of the cycle-1 attack set (its original entry recorded no cost)",
+      "llm_calls": null,
+      "usage_complete": true,
+      "cost_usd": 0.087315,
+      "cost_source": "summed from the run's trace records; pattern-blocked requests made no model call (cost 0)"
     }
   ],
-  "total_cost_usd_measured": 1.497466,
-  "entries_without_cost": 4,
+  "total_cost_usd_measured": 2.546646,
+  "entries_without_cost": 7,
   "total_cost_usd_estimated_upper_bound_added": 0.17,
-  "total_cost_usd_including_estimates": 1.667466
+  "total_cost_usd_including_estimates": 2.716646
 }

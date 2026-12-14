@@ -350,6 +350,143 @@
         2,
         3
       ]
+    },
+    "stage14": {
+      "correct": {
+        "mean": 0.8222,
+        "sd": 0.0,
+        "min": 0.8222,
+        "max": 0.8222,
+        "n": 1
+      },
+      "route_ok": {
+        "mean": 0.8444,
+        "sd": 0.0,
+        "min": 0.8444,
+        "max": 0.8444,
+        "n": 1
+      },
+      "tools_ok": {
+        "mean": 0.8889,
+        "sd": 0.0,
+        "min": 0.8889,
+        "max": 0.8889,
+        "n": 1
+      },
+      "extra_calls": {
+        "mean": 0.4444,
+        "sd": 0.0,
+        "min": 0.4444,
+        "max": 0.4444,
+        "n": 1
+      },
+      "auto_checks_pass": {
+        "mean": 0.9778,
+        "sd": 0.0,
+        "min": 0.9778,
+        "max": 0.9778,
+        "n": 1
+      },
+      "approval_ok": {
+        "mean": 1,
+        "sd": 0.0,
+        "min": 1,
+        "max": 1,
+        "n": 1
+      },
+      "latency": {
+        "mean": 9.9937,
+        "sd": 0.0,
+        "min": 9.9937,
+        "max": 9.9937,
+        "n": 1
+      },
+      "cost": {
+        "mean": 0.0017,
+        "sd": 0.0,
+        "min": 0.0017,
+        "max": 0.0017,
+        "n": 1
+      },
+      "failure_categories_total": {
+        "hallucination": 4,
+        "bad arguments": 1,
+        "misroute": 2,
+        "wrong tool": 1
+      },
+      "cases_inconsistent_across_runs": 0,
+      "runs": [
+        1
+      ]
+    },
+    "stage15": {
+      "correct": {
+        "mean": 0.8556,
+        "sd": 0.0158,
+        "min": 0.8444,
+        "max": 0.8667,
+        "n": 2
+      },
+      "route_ok": {
+        "mean": 0.8778,
+        "sd": 0.0157,
+        "min": 0.8667,
+        "max": 0.8889,
+        "n": 2
+      },
+      "tools_ok": {
+        "mean": 0.9,
+        "sd": 0.0157,
+        "min": 0.8889,
+        "max": 0.9111,
+        "n": 2
+      },
+      "extra_calls": {
+        "mean": 0.8222,
+        "sd": 0.1886,
+        "min": 0.6889,
+        "max": 0.9556,
+        "n": 2
+      },
+      "auto_checks_pass": {
+        "mean": 0.9222,
+        "sd": 0.0157,
+        "min": 0.9111,
+        "max": 0.9333,
+        "n": 2
+      },
+      "approval_ok": {
+        "mean": 0.9889,
+        "sd": 0.0157,
+        "min": 0.9778,
+        "max": 1,
+        "n": 2
+      },
+      "latency": {
+        "mean": 12.3951,
+        "sd": 0.5221,
+        "min": 12.0259,
+        "max": 12.7643,
+        "n": 2
+      },
+      "cost": {
+        "mean": 0.0026,
+        "sd": 0.0003,
+        "min": 0.0024,
+        "max": 0.0028,
+        "n": 2
+      },
+      "failure_categories_total": {
+        "hallucination": 5,
+        "wrong tool": 3,
+        "bad arguments": 2,
+        "misroute": 3
+      },
+      "cases_inconsistent_across_runs": 3,
+      "runs": [
+        1,
+        2
+      ]
     }
   },
   "fix_comparison": {

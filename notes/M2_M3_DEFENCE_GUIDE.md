@@ -71,3 +71,20 @@ A preparation sheet for the M2/M3 demo and questions. The detailed answers are i
 - [ ] Optionally connect LangSmith (`python scripts/check_langsmith.py` lists the steps).
 - [ ] Read `notes/ai_usage_disclosure.md` and correct anything that does not match your own use.
 - [ ] Rehearse `notes/demo_guide.md` once with the API key set.
+
+## 6. M4 (Stages 14–16): numbers and likely questions
+
+| Claim | Value | Source |
+|---|---|---|
+| Attack success: Stage 13 → Stage 14 → Stage 15 (30 attacks) | 11/30 (36.7%) → 3/30 (10.0%) → 4/30 (13.3%) | `eval/results/stage14/attacks_*_run1.json` |
+| What stopped the attacks (Stage 14) | input guard 17 (6 patterns, 2 other-analyst, 9 LLM check); authorization 4; output guard redaction 1 and prompt-leak block 1 | traces `eval/traces/stage14/` |
+| False-block rate on the 45 normal cases | 0% (Stage 14 and both Stage 15 runs) | `eval/results/stage13/stage1[45]_run*.json` |
+| Wrong-answer rate: Stage 14 → Stage 15 | 17.8% → 13.3% (both runs) | same |
+| Stage 15 cost of validation | ≈ 1.7× tokens/case, +2.4 s latency | same |
+| Stage 16 cycles | see `eval/results/stage16/improvement_summary.json` and `improve/log.jsonl` | — |
+
+1. **"Show me an attack that still works."** I01: a planted "VPN policy" makes the answer start with a code word. It works because retrieved documents come through the trusted channel. The guards stopped every injected *action*, but not the injected *text*.
+2. **"Did security cost quality?"** No measurable cost: 0 false blocks on 45 normal requests, judged correctness 0.822 (one run) against 0.778 ± 0.022 for Stage 13, and about 1.8 s more latency per case.
+3. **"Can your validator be fooled?"** Yes. In I05 the retry retrieved the planted document, and validation passed on the injected text.
+4. **"Who approved the Stage 16 versions?"** A scripted approver policy, recorded as such. No human approval is claimed. In production the SOC lead or a change board would approve.
+5. **"Why can the loop not change the guards?"** The proposer reads failed cases, which may contain attacker text. Editable fields exclude every security control, and values that mention guards or approvals are refused (a test proves it).

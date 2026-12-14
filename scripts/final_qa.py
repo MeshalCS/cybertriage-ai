@@ -68,7 +68,7 @@ def notes_gate() -> dict:
     problems = []
     for path in sorted((ROOT / "notes").glob("*.md")) + [ROOT / "README.md"]:
         text = path.read_text(encoding="utf-8")
-        for marker in ("<!-- S13", "<!-- STAGE13", "TODO", "TBD"):
+        for marker in ("<!-- S13", "<!-- STAGE13", "TODO", "TBD", "{{"):
             if marker in text:
                 problems.append(f"{path.relative_to(ROOT)}: placeholder {marker!r}")
         for phrase in BANNED:
@@ -83,7 +83,7 @@ def main() -> int:
     gates = {
         "pytest": pytest_gate(),
         "validate_m1": validator_gate(["scripts/validate_m1.py"], "M1 validator"),
-        "validate_project_M3_historical": validator_gate(["scripts/validate_project.py", "--milestone", "M3", "--historical"], "M3 validator"),
+        "validate_project_M4_historical": validator_gate(["scripts/validate_project.py", "--milestone", "M4", "--historical"], "M4 validator"),
         "verify_traces": {"ok": run([sys.executable, "scripts/verify_traces.py"])[0] == 0},
         "check_numbers": {"ok": run([sys.executable, "scripts/check_numbers.py"])[0] == 0,
                           **json.loads((RESULTS / "number_check.json").read_text(encoding="utf-8"))["summary"]},

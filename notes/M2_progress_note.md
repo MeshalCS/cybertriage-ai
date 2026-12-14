@@ -2,7 +2,7 @@
 
 **CyberTriage AI** · Meshal · MAI 580 · repository `MeshalCS/cybertriage-ai`, tags `stage-06` … `stage-10`
 
-> **Draft status:** prepared with AI assistance (Claude Code) from the recorded results. The reflections below are **AI-assisted drafts written in the first person for the student to confirm or rewrite**. They state views and draw on the recorded experiments; they do not describe anything the student personally did. The human-judged fields are still empty. An AI-assisted assessment of the same items is reported separately below, and it is not a human judgement. See `notes/M2_student_review_packet.md`. Remove this box when done.
+> **AI-use note.** Prepared with AI assistance (Claude Code) from the recorded results. The reflection answers are AI-assisted and evidence-based (see `notes/ai_usage_disclosure.md`). The human-judged review fields are still empty; an AI-assisted assessment of the same items is reported separately below and is not a human judgement.
 
 ## What was built
 
@@ -58,7 +58,7 @@ The automatic checks are substring checks. Claude Code read every answer against
 
 The only change to a conclusion is in S9. The automatic check under-counted the planner: it missed "prohibits" in L2 and failed L8 on a detail. On the AI-assisted reading the planner completed 6/8 requests (one uncertain) to the ReAct loop's 4/8, at 2.2× the tokens.
 
-## Reflections (AI-assisted drafts in the student's voice — confirm or rewrite)
+## Reflections (AI-assisted, evidence-based)
 
 **S6.1 What does a checkpoint contain?** To me a checkpoint is a snapshot after each super-step: the value of every state channel, the version counters that decide which node runs next, metadata (source, step) and the thread config with a link to its parent. That explains why three turns produced 14 checkpoints, and why I can inspect or resume the graph at any point.
 

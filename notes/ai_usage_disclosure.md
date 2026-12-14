@@ -32,4 +32,12 @@ These assessments are in `eval/review/ai_assessment/`, each labelled "AI-ASSISTE
 
 **Reflections.** Every M2 and M3 reflection answer is an AI-assisted draft in the first person, written from the recorded results for the student to confirm or rewrite. The drafts state views; they do not claim that the student personally ran an experiment or graded an answer.
 
+**M4 (Stages 14–16) and the final submission, 14 December 2026, same tool and model.** Claude Code:
+- implemented the security guardrails, the attack set and harness, the validation and recovery loop, the versioned configuration, the improvement graph and rollback, with tests and diagrams;
+- ran the Stage 14–16 experiments with the student's OpenAI API key (attack sets, test-set runs, three improvement cycles);
+- wrote the stage notes, the final report and progress note (and their PDFs), and the final audits;
+- ran the security audit before the repository was made public, then committed, tagged and pushed the work and changed the repository's visibility as the student instructed.
+
+In the Stage 16 experiment, the improvement graph's human-approval `interrupt()` was answered by a scripted approver policy that is documented in the results. It is not presented as a decision of the student. The M4 reflection answers are AI-assisted and evidence-based, like those of M2 and M3.
+
 The student should verify this disclosure against their actual use of AI tools, score the subjective fields, confirm the personal reflections, and ensure they can explain every submitted line. No examination work is included in this project assistance.

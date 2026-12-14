@@ -1,0 +1,66 @@
+{
+  "timestamp_utc": "2026-12-14T18:45:39+00:00",
+  "git_head": "61f5fed",
+  "all_ok": true,
+  "gates": {
+    "pytest": {
+      "ok": true,
+      "exit": 0,
+      "tests": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "passed": 219,
+      "tail": "219 passed, 4 skipped in 9.70s"
+    },
+    "validate_m1": {
+      "ok": true,
+      "exit": 0,
+      "name": "M1 validator",
+      "status_counts": {
+        "PASS": 8,
+        "READY": 1,
+        "NEEDS": 1
+      },
+      "non_pass": [
+        "NEEDS STUDENT REVIEW: submission remote is https://github.com/MeshalCS/cybertriage-ai.git; verify invitation acceptance and pushed refs on GitHub"
+      ]
+    },
+    "validate_project_M4_historical": {
+      "ok": true,
+      "exit": 0,
+      "name": "M4 validator",
+      "status_counts": {
+        "PASS": 81,
+        "NEEDS": 4,
+        "BLOCKED": 1
+      },
+      "non_pass": [
+        "NEEDS STUDENT REVIEW  Stage 8 review sheet stage08_groundedness.json - 36 of 36 pending",
+        "NEEDS STUDENT REVIEW  Stage 9 review sheet stage09_plan_completion.json - 16 of 16 pending",
+        "NEEDS STUDENT REVIEW  Stage 10 review sheet stage10_task_success.json - 120 of 120 pending",
+        "NEEDS STUDENT REVIEW  Stage 13 judge validation (hand grading of 20 answers) - 20 of 20 pending",
+        "BLOCKED               Stage 12 LangSmith tracing - BLOCKED: no LangSmith API key. JSONL tracing (app/monitor.py) works without it. See this script's docstring f"
+      ]
+    },
+    "verify_traces": {
+      "ok": true
+    },
+    "check_numbers": {
+      "ok": 43,
+      "claims": 43,
+      "failed": []
+    },
+    "secret_scan": {
+      "ok": true,
+      "files_scanned": 340,
+      "hits": [],
+      "env_ignored": true,
+      "env_tracked": false
+    },
+    "notes_scan": {
+      "ok": true,
+      "problems": []
+    }
+  }
+}

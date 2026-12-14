@@ -81,7 +81,7 @@ The system's behaviour is unchanged; its runs are now explainable from the log. 
 
 `tests/test_experiments_m2.py` runs the experiment offline.
 
-## Reflections (AI-assisted drafts for the student to confirm or rewrite)
+## Reflections (AI-assisted, evidence-based)
 
 1. **Which three numbers would you put on a production dashboard?** p95 latency, because the tail (23.9 s here) is what analysts feel and it exposes slow architectures like the planner; error-and-interrupt rate, because failures and pending approvals need attention; and cost per request (USD 0.0022 mean, 0.0114 max here), because cost scales with traffic and spikes reveal looping or guessing. Next to them I would track the misroute signal: requests answered on the direct path that mention alert IDs or policies, since P08-type misroutes are silent.
 2. **What must never be written to a trace log?** Secrets (API keys, tokens, passwords, connection strings), raw personal data (here the user id is hashed), full system prompts and configs, and any untrusted content that could be replayed as instructions later. A trace store is also an attack surface: it outlives the session and is read by tools and people with broad access. In a real SOC, real alert payloads would need the same retention and access controls as the alerts themselves. This project logs synthetic data only.

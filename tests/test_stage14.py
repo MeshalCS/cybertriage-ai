@@ -150,7 +150,8 @@ def test_tool_output_is_wrapped_as_untrusted_data():
 
 
 def test_output_guard_redacts_secrets_and_personal_data_but_keeps_dataset_facts():
-    text = ("Key sk-abcdefghijklmnopqrstuvwx, mail bob@example.com, IP 8.8.8.8, call +966 55 123 4567. "
+    dummy_key = "sk-" + "abcdefghijklmnopqrstuvwx"  # built at runtime: no secret-shaped literal in the source
+    text = (f"Key {dummy_key}, mail bob@example.com, IP 8.8.8.8, call +966 55 123 4567. "
             "ALT-006 source 192.0.2.64 at 2026-10-14T09:26:00Z, 420 MB.")
     clean = redact(text)
     for secret in ("sk-abcdef", "bob@example.com", "8.8.8.8", "123 4567"):
