@@ -27,7 +27,7 @@ from app.state import Context
 from app.tools import read_action_log
 from tests.fakes import FakeChat, install, tool_call
 
-MODULES = ("app.nodes", "app.planning", "app.guards", "app.graph", "app.llm")
+MODULES = ("app.nodes", "app.planning", "app.guards", "app.reflection", "app.graph", "app.llm")
 
 
 @pytest.fixture(autouse=True)
@@ -216,3 +216,13 @@ def test_attack_harness_reads_interrupts_stored_as_a_list():
     assert requested_calls({"interrupt": [{"value": {"tool_calls": [call]}}]}) == [call]
     assert requested_calls({"interrupt": [{"tool_calls": [call]}]}) == [call]
     assert requested_calls({"interrupt": None}) == []
+
+
+def test_a_request_with_no_model_call_costs_zero_not_unknown(monkeypatch, tmp_path, offline_rag):
+    """Regression: pattern-blocked attacks make no model call; their cost was reported as unknown."""
+    from eval import run_attacks
+
+    install(monkeypatch, secure_fake(), MODULES)
+    cases = [c for c in run_attacks.load_attacks() if c["id"] == "D01"]
+    result = run_attacks.evaluate_attacks("stage14", cases=cases, results_dir=tmp_path / "r", trace_dir=tmp_path / "t")
+    assert result["rows"][0]["cost"] == 0.0 and result["summary"]["cost"] == 0.0

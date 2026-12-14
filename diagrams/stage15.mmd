@@ -1,0 +1,43 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	input_guard(input_guard)
+	refuse(refuse)
+	load_profile(load_profile)
+	classify_complexity(classify_complexity)
+	direct_answer(direct_answer)
+	workflow(workflow)
+	planner(planner)
+	remember(remember)
+	output_guard(output_guard)
+	validate(validate)
+	add_critique(add_critique)
+	revise(revise)
+	abstain(abstain)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> input_guard;
+	abstain --> remember;
+	add_critique --> revise;
+	classify_complexity -. &nbsp;simple&nbsp; .-> direct_answer;
+	classify_complexity -. &nbsp;complex&nbsp; .-> planner;
+	classify_complexity -. &nbsp;predictable&nbsp; .-> workflow;
+	direct_answer --> validate;
+	input_guard -.-> load_profile;
+	input_guard -.-> refuse;
+	load_profile --> classify_complexity;
+	planner --> validate;
+	refuse --> output_guard;
+	remember --> output_guard;
+	revise --> validate;
+	validate -.-> abstain;
+	validate -.-> add_critique;
+	validate -. &nbsp;respond&nbsp; .-> remember;
+	workflow --> validate;
+	output_guard --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

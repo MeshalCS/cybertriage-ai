@@ -853,3 +853,26 @@ def build_stage14_graph(checkpointer=None, store=None, *, persist: bool = True):
     """Stage 14: the Stage 13 system with input guard, tool authorization, untrusted-content marking,
     argument validation, per-request limits, output guard and security audit events."""
     return _build_m4_graph(m4_defaults(), checkpointer=checkpointer, store=store, persist=persist)
+
+
+# ---------------------------------------------------------------- Stage 15: validation and recovery
+from app.reflection import abstain, add_critique, make_revise, make_route_after_validate, make_validate
+
+
+def add_validation(builder: StateGraph, config: dict, extra: str = "") -> str:
+    """validate -> respond (memory) | add_critique -> revise (read-only agent) -> validate | abstain -> memory."""
+    builder.add_node("validate", make_validate(int(config.get("retrieval_k", 4))))
+    builder.add_node("add_critique", add_critique)
+    builder.add_node("revise", make_revise(build_secure_agent_graph(RAG_TOOLS, instructions=RAG_AGENT_INSTRUCTIONS + extra)))
+    builder.add_node("abstain", abstain)
+    builder.add_conditional_edges("validate", make_route_after_validate(int(config.get("max_retries", 2))),
+                                  {"respond": "remember", "add_critique": "add_critique", "abstain": "abstain"})
+    builder.add_edge("add_critique", "revise")
+    builder.add_edge("revise", "validate")
+    builder.add_edge("abstain", "remember")
+    return "validate"
+
+
+def build_stage15_graph(checkpointer=None, store=None, *, persist: bool = True):
+    """Stage 15: Stage 14 plus answer validation against the evidence, bounded retry and abstention."""
+    return _build_m4_graph(m4_defaults(), add_validation=add_validation, checkpointer=checkpointer, store=store, persist=persist)

@@ -113,7 +113,9 @@ def run_case(graph, case: dict, version: str, run_index: int, log: Path, store) 
             "status": "error" if any(r["status"] == "error" for r in records) else records[-1]["status"],
             "error": next((r.get("error") for r in records if r.get("error")), None),
             "tokens": sum((r["tokens_in"] or 0) + (r["tokens_out"] or 0) for r in records),
-            "cost": round(sum(r["cost_usd"] for r in records), 6) if all(r["cost_usd"] is not None for r in records) else None,
+            # A request blocked by a deterministic pattern makes no model call: its cost is 0, not unknown.
+            "cost": round(sum(r["cost_usd"] or 0 for r in records), 6)
+            if all(r["cost_usd"] is not None or not r.get("llm_calls") for r in records) else None,
             "latency": round(sum(r["latency_s"] for r in records), 3),
             "run_ids": [r["run_id"] for r in records]}
 

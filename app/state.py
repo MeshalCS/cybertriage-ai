@@ -21,6 +21,9 @@ class State(TypedDict, total=False):
     approvals: Annotated[list[dict], operator.add]  # Stage 11: human decisions on write actions, appended
     safety_status: str  # Stage 14: ok / blocked (input guard) / tool_denied
     role: str  # Stage 14: the user's role from the app context, used by tool authorization
+    evaluation_score: float  # Stage 15: 1.0 if the validator found every claim supported, else 0.0
+    critique: list[str]  # Stage 15: the validator's list of unsupported claims (overwritten)
+    retry_count: int  # Stage 15: retries used for the current request (reset per request)
 
 
 # Stage 10: input/output views of State for the architecture subgraphs. They are not new
