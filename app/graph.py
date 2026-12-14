@@ -876,3 +876,13 @@ def add_validation(builder: StateGraph, config: dict, extra: str = "") -> str:
 def build_stage15_graph(checkpointer=None, store=None, *, persist: bool = True):
     """Stage 15: Stage 14 plus answer validation against the evidence, bounded retry and abstention."""
     return _build_m4_graph(m4_defaults(), add_validation=add_validation, checkpointer=checkpointer, store=store, persist=persist)
+
+
+# ---------------------------------------------------------------- Stage 16: controlled self-improvement
+def build_stage16_graph(checkpointer=None, store=None, *, persist: bool = True, version: str | None = None, config: dict | None = None):
+    """Stage 16: the Stage 15 system built from a versioned configuration (config/vNNN.json; default:
+    the deployed version named in config/CURRENT). v001 equals the Stage 15 defaults."""
+    from app.config import load_config
+
+    return _build_m4_graph(config or load_config(version), add_validation=add_validation, checkpointer=checkpointer,
+                           store=store, persist=persist)

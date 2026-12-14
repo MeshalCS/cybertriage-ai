@@ -1,0 +1,28 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	collect(collect)
+	propose(propose)
+	test(test)
+	reject(reject)
+	approve(approve)
+	deploy(deploy)
+	log(log)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> collect;
+	approve --> deploy;
+	collect --> propose;
+	deploy --> log;
+	propose -.-> reject;
+	propose -.-> test;
+	reject --> log;
+	test -.-> approve;
+	test -.-> reject;
+	log --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
