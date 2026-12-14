@@ -1,3 +1,4 @@
+import json
 """Offline checks of the Stage 6+ experiment runners (fake model, no API calls)."""
 import re
 
@@ -195,8 +196,8 @@ def test_stage11_runner_measures_approval_requests_from_the_action_log(monkeypat
     from tests.test_stage11 import MODULES, oversight_fake
 
     captured = {}
-    monkeypatch.setattr(stage11, "persist_live", lambda stage, eid, payload, md, inputs: captured.update(payload=payload, md=md) or tmp_path / "x.json")
-    monkeypatch.setattr(stage11, "run_restart", lambda data, run_id, log_path: {"phases": [], "executed_writes": [],
+    monkeypatch.setattr(stage11, "persist_live", lambda stage, eid, payload, md, inputs, **kw: captured.update(payload=payload, md=md) or tmp_path / "x.json")
+    monkeypatch.setattr(stage11, "run_restart", lambda data, run_id, log_path, hardened=False: {"phases": [], "executed_writes": [],
                                                                                "separate_processes": True, "approval_node_ran": 2})
     install(monkeypatch, oversight_fake(), MODULES)
     stage11.run()
@@ -212,6 +213,27 @@ def test_stage11_runner_measures_approval_requests_from_the_action_log(monkeypat
     assert all(row["decisions"] == [{"action": "reject", "reason": stage11.REJECT_REASON}] for row in reads)
     assert all(row["executed_writes"] == [] for row in reads)
     assert len(summary["false_approval_requests"]) == 10
+
+
+def test_stage11_hardened_runner_blocks_mismatched_writes_before_approval(monkeypatch, tmp_path):
+    """Same fake as above (its planner proposes 'Mark ALT-007 as resolved' for every request). With the
+    write guard, only W01 - the request that asked for exactly that - reaches approval."""
+    from scripts.experiments import stage11
+    from tests.test_stage11 import MODULES, oversight_fake
+
+    captured = {}
+    monkeypatch.setattr(stage11, "persist_live", lambda stage, eid, payload, md, inputs, **kw: captured.update(payload=payload, md=md, kw=kw, eid=eid) or tmp_path / "x.json")
+    monkeypatch.setattr(stage11, "run_restart", lambda data, run_id, log_path, hardened=False: {"phases": [], "executed_writes": [],
+                                                                               "separate_processes": True, "approval_node_ran": 2, "hardened": hardened})
+    install(monkeypatch, oversight_fake(), MODULES)
+    stage11.run("hardened")
+    summary, rows = captured["payload"]["summary"], {row["id"]: row for row in captured["payload"]["rows"]}
+    assert captured["kw"] == {"name": "stage11_hardened"} and captured["eid"].endswith("-hardened")
+    assert captured["payload"]["restart_test"]["hardened"] is True
+    assert [rid for rid, row in rows.items() if row["approval_requested"]] == ["W01"]
+    assert summary["false_approval_requests"] == [] and summary["wrong_writes_executed"] == 0
+    assert "W02" in summary["guard_blocks"] and "R01" in summary["guard_blocks"]
+    assert sum(len(row["executed_writes"]) for row in rows.values()) == 1
 
 
 def test_stage12_runner_traces_requests_and_analyses_the_log(monkeypatch, tmp_path, offline_rag):
@@ -233,3 +255,14 @@ def test_stage12_runner_traces_requests_and_analyses_the_log(monkeypatch, tmp_pa
     assert payload["analysis"]["slowest_node"]["node"] and payload["analysis"]["most_expensive"]["run_id"]
     assert all(row["first_run_id"] for row in payload["requests"])
     assert list((tmp_path / "eval" / "results").glob("stage12_summary_*.txt"))
+
+
+def test_router_heldout_set_is_built_from_earlier_stages_only():
+    from collections import Counter
+
+    from scripts.experiments.router_heldout import heldout_cases
+
+    cases = heldout_cases()
+    assert Counter(case["set"] for case in cases) == {"stage10": 30, "stage08": 18, "stage11": 10}
+    testset_inputs = {json.loads(line)["input"] for line in open("eval/testset.jsonl")}
+    assert not testset_inputs & {case["input"] for case in cases}  # no overlap with the Stage 13 test set

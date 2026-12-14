@@ -1,0 +1,72 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	load_profile(load_profile)
+	classify_complexity(classify_complexity)
+	remember(remember)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> load_profile;
+	classify_complexity -. &nbsp;simple&nbsp; .-> direct_answer\3adirect_answer;
+	classify_complexity -. &nbsp;complex&nbsp; .-> planner\3aplanner;
+	classify_complexity -. &nbsp;predictable&nbsp; .-> workflow\3aclassify;
+	direct_answer\3adirect_answer --> remember;
+	load_profile --> classify_complexity;
+	planner\3a__end__ --> remember;
+	workflow\3a__end__ --> remember;
+	remember --> __end__;
+	subgraph workflow
+	workflow\3aclassify(classify)
+	workflow\3aretrieve(retrieve)
+	workflow\3agrounded_answer(grounded_answer)
+	workflow\3atool_step(tool_step)
+	workflow\3atools(tools)
+	workflow\3aworkflow_answer(workflow_answer)
+	workflow\3aanswer_general(answer_general)
+	workflow\3a__end__(<p>__end__</p>)
+	workflow\3aclassify -. &nbsp;general&nbsp; .-> workflow\3aanswer_general;
+	workflow\3aclassify -. &nbsp;policy&nbsp; .-> workflow\3aretrieve;
+	workflow\3aclassify -. &nbsp;alert_explanation&nbsp; .-> workflow\3atool_step;
+	workflow\3aretrieve --> workflow\3agrounded_answer;
+	workflow\3atool_step -.-> workflow\3a__end__;
+	workflow\3atool_step -.-> workflow\3atools;
+	workflow\3atools --> workflow\3aworkflow_answer;
+	workflow\3aanswer_general --> workflow\3a__end__;
+	workflow\3agrounded_answer --> workflow\3a__end__;
+	workflow\3aworkflow_answer --> workflow\3a__end__;
+	end
+	subgraph planner
+	planner\3aplanner(planner)
+	planner\3areplanner(replanner)
+	planner\3a__end__(<p>__end__</p>)
+	planner\3aexecutor\3a__end__ --> planner\3areplanner;
+	planner\3aplanner --> planner\3aexecutor\3a__start__;
+	planner\3areplanner -.-> planner\3a__end__;
+	planner\3areplanner -.-> planner\3aexecutor\3a__start__;
+	subgraph executor
+	planner\3aexecutor\3a__start__(<p>__start__</p>)
+	planner\3aexecutor\3aagent(agent)
+	planner\3aexecutor\3atools(tools)
+	planner\3aexecutor\3awrite_guard(write_guard)
+	planner\3aexecutor\3aapproval(approval)
+	planner\3aexecutor\3a__end__(<p>__end__</p>)
+	planner\3aexecutor\3a__start__ --> planner\3aexecutor\3aagent;
+	planner\3aexecutor\3aagent -.-> planner\3aexecutor\3a__end__;
+	planner\3aexecutor\3aagent -.-> planner\3aexecutor\3atools;
+	planner\3aexecutor\3aagent -.-> planner\3aexecutor\3awrite_guard;
+	planner\3aexecutor\3aapproval -.-> planner\3aexecutor\3aagent;
+	planner\3aexecutor\3aapproval -.-> planner\3aexecutor\3atools;
+	planner\3aexecutor\3atools --> planner\3aexecutor\3aagent;
+	planner\3aexecutor\3awrite_guard -.-> planner\3aexecutor\3aagent;
+	planner\3aexecutor\3awrite_guard -.-> planner\3aexecutor\3aapproval;
+	end
+	end
+	subgraph direct_answer
+	direct_answer\3adirect_answer(direct_answer)
+	end
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

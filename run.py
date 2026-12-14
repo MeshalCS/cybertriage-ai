@@ -28,6 +28,7 @@ from app.graph import (
     build_stage10_graph,
     build_stage11_graph,
     build_stage12_graph,
+    build_stage13_graph,
     invoke_stage05,
     invoke_with_budget,
 )
@@ -51,6 +52,7 @@ MEMORY_BUILDERS = {
     10: build_stage10_graph,
     11: build_stage11_graph,
     12: build_stage12_graph,
+    13: build_stage13_graph,
 }
 # Stage 7+: a long-term store and a runtime Context(user_id) chosen at start-up.
 CONTEXT_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 7}

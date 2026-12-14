@@ -138,10 +138,12 @@ def append_ledger(stage: int, results_file: str, usage: dict, note: str = "") ->
     LEDGER_PATH.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
 
 
-def persist_live(stage: int, experiment_id: str, payload: dict, markdown: str, inputs_file: str) -> Path:
+def persist_live(stage: int, experiment_id: str, payload: dict, markdown: str, inputs_file: str, *, name: str | None = None) -> Path:
+    """``name`` (default stageNN) names the result file and manifest, so a variant never replaces a stage's own evidence."""
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = utc_stamp()
-    path = RESULTS_DIR / f"stage{stage:02d}_live_{stamp}.json"
+    name = name or f"stage{stage:02d}"
+    path = RESULTS_DIR / f"{name}_live_{stamp}.json"
     timestamp = utc_now()
     document = {
         "stage": f"stage-{stage:02d}",
@@ -165,7 +167,7 @@ def persist_live(stage: int, experiment_id: str, payload: dict, markdown: str, i
         "latest_live_results_file": path.name,
         "latest_live_summary": payload.get("summary", {}),
     }
-    (RESULTS_DIR / f"stage{stage:02d}.json").write_text(json.dumps(manifest, indent=2, default=str) + "\n", encoding="utf-8")
+    (RESULTS_DIR / f"{name}.json").write_text(json.dumps(manifest, indent=2, default=str) + "\n", encoding="utf-8")
     append_ledger(stage, path.name, payload.get("usage_total", {}), experiment_id)
     return path
 

@@ -1,0 +1,16 @@
+%% Stage 13: how the evaluation turns failures into a fix (hand-drawn; the compiled graph is stage13.mmd)
+flowchart LR
+    T[eval/testset.jsonl<br/>45 cases] --> H[eval/run_eval.py<br/>3 runs per version]
+    V[versions<br/>stage03 / stage05 / stage10 / stage12 / stage13] --> H
+    H -->|run_traced| L[(traces JSONL<br/>eval/traces/stage13/)]
+    H -->|structured Verdict| J[LLM judge<br/>gpt-4.1-mini]
+    H --> R[results per run<br/>eval/results/stage13/*_runN.json]
+    R --> C[categorize: misroute, wrong tool,<br/>bad arguments, retrieval miss,<br/>hallucination, gave up]
+    C --> F[largest genuine category:<br/>misroute on stage12]
+    F --> X[fix: guarded complexity router<br/>+ write guard]
+    X --> V
+    R --> S[report.md: mean, SD, min-max<br/>fix comparison stage12 vs stage13]
+    R --> G[20 blind answers<br/>stage13_hand_grading.json]
+    G -->|student, pending| K[judge agreement, kappa]
+    G -->|AI-assisted, labelled| K2[ai_assessment/...agreement_ai.json]
+    I[infrastructure failure] -.->|retry 20/60/180 s, then abort; never saved| H

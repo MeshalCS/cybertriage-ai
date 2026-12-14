@@ -647,3 +647,64 @@ def build_stage12_graph(checkpointer=None, store=None, *, persist: bool = True):
     events (retrieval, approvals, plan lifecycle) that the trace records.
     """
     return build_stage11_graph(checkpointer, store, persist=persist)
+
+
+# ---------------------------------------------------------------- Stage 11 hardening and Stage 13 fix
+from app.nodes import make_guarded_complexity_classifier, route_after_agent_guarded, write_guard
+
+
+def build_guarded_agent_graph(checkpointer=None, *, max_messages=MAX_HISTORY_MESSAGES):
+    """The Stage 11 approval-guarded ReAct loop with a deterministic write guard in front of approval.
+
+    agent -> route_after_agent_guarded: no calls -> END, read tools -> tools, write tool -> write_guard.
+    write_guard -> approval when every proposed write matches the analyst's request (action, target,
+    status) and has not already run in this thread; otherwise -> agent, with one ToolMessage per call
+    saying why nothing ran. The approval node is unchanged: the guard only removes bad proposals
+    before a human sees them, it never approves anything itself.
+    """
+    builder = StateGraph(State)
+    builder.add_node("agent", make_agent_node(OVERSIGHT_TOOLS, instructions=OVERSIGHT_AGENT_INSTRUCTIONS, max_messages=max_messages))
+    builder.add_node("tools", ToolNode(OVERSIGHT_TOOLS))
+    builder.add_node("write_guard", write_guard, destinations=("approval", "agent"))
+    builder.add_node("approval", approval, destinations=("tools", "agent"))
+    builder.add_edge(START, "agent")
+    builder.add_conditional_edges("agent", route_after_agent_guarded, {"write_guard": "write_guard", "tools": "tools", "__end__": END})
+    builder.add_edge("tools", "agent")
+    return builder.compile(checkpointer=checkpointer)
+
+
+def _build_oversight_hybrid(classifier, planner_subgraph, checkpointer, store, persist: bool):
+    """The Stage 11 hybrid wiring with a chosen complexity router and planner subgraph."""
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("classify_complexity", classifier)
+    builder.add_node("direct_answer", build_direct_graph())
+    builder.add_node("workflow", build_workflow_graph())
+    builder.add_node("planner", planner_subgraph)
+    builder.add_node("remember", remember)
+    builder.add_edge(START, "load_profile")
+    builder.add_edge("load_profile", "classify_complexity")
+    builder.add_conditional_edges("classify_complexity", route_by_complexity, ARCHITECTURE_ROUTES)
+    for node in ARCHITECTURE_ROUTES.values():
+        builder.add_edge(node, "remember")
+    builder.add_edge("remember", END)
+    return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())
+
+
+def build_stage11_hardened_graph(checkpointer=None, store=None, *, persist: bool = True):
+    """Stage 11 after hardening: identical to build_stage11_graph except that the planner's agent has
+    the write guard. The router is unchanged, so re-running the Stage 11 experiment isolates the guard."""
+    return _build_oversight_hybrid(make_complexity_classifier(OVERSIGHT_COMPLEXITY_DESCRIPTIONS),
+                                   build_oversight_planner_subgraph(build_guarded_agent_graph()), checkpointer, store, persist)
+
+
+def build_stage13_graph(checkpointer=None, store=None, *, persist: bool = True):
+    """Stage 13: the Stage 12 system after the evaluation-driven fix.
+
+    The largest category of genuine failures in the Stage 12 evaluation was misroute: data and policy
+    questions sent to the direct path, which has no data or policy access. The fix is the guarded
+    complexity router (narrower 'simple' description plus two capability rules). The planner keeps
+    the Stage 11 write guard. Monitoring is unchanged (app.monitor.run_traced).
+    """
+    return _build_oversight_hybrid(make_guarded_complexity_classifier(),
+                                   build_oversight_planner_subgraph(build_guarded_agent_graph()), checkpointer, store, persist)

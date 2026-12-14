@@ -13,12 +13,14 @@ Results: eval/results/stage13/<version>_run<N>.json, traces: eval/traces/stage13
 import argparse
 import hashlib
 import json
+import os
 import random
 import statistics
 import subprocess
 import sys
 import time
 from collections import Counter
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -190,17 +192,21 @@ def categorize(row: dict, case: dict) -> tuple[str | None, str]:
     return "hallucination", "route, tools and retrieval as expected, but the judge found facts that disagree with the reference"
 
 
-def evaluate(version: str, run_index: int, cases: list[dict] | None = None, *, use_judge: bool = True) -> dict:
-    info = version_registry()[version]
-    cases = cases or load_cases()
-    graph = info["builder"]()
-    TRACE_DIR.mkdir(parents=True, exist_ok=True)
-    log = TRACE_DIR / f"{version}_run{run_index}.jsonl"
-    if log.exists():  # left by an aborted attempt: keep it as evidence, never mix it into this run
-        aborted = TRACE_DIR / ABORTED_DIR_NAME
-        aborted.mkdir(exist_ok=True)
-        log.rename(aborted / f"{log.stem}_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.jsonl")
-    judge_usage = UsageCollector()
+@contextmanager
+def _env(name: str, value: str):
+    """Set an environment variable for the duration of a block, then restore it."""
+    previous = os.environ.get(name)
+    os.environ[name] = value
+    try:
+        yield
+    finally:
+        if previous is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = previous
+
+
+def _run_cases(version: str, run_index: int, info: dict, cases: list[dict], graph, log: Path, judge_usage, use_judge: bool) -> list[dict]:
     rows = []
     for case in cases:
         for attempt in range(len(INFRA_BACKOFF_S) + 1):
@@ -231,6 +237,30 @@ def evaluate(version: str, run_index: int, cases: list[dict] | None = None, *, u
             row["correct"], row["judge_reason"] = False, f"no answer to judge (status {row['status']})"
         row["failure_category"], row["failure_evidence"] = categorize(row, case)
         rows.append(row)
+    return rows
+
+
+def evaluate(version: str, run_index: int, cases: list[dict] | None = None, *, use_judge: bool = True) -> dict:
+    info = version_registry()[version]
+    cases = cases or load_cases()
+    graph = info["builder"]()
+    TRACE_DIR.mkdir(parents=True, exist_ok=True)
+    log = TRACE_DIR / f"{version}_run{run_index}.jsonl"
+    if log.exists():  # left by an aborted attempt: keep it as evidence, never mix it into this run
+        aborted = TRACE_DIR / ABORTED_DIR_NAME
+        aborted.mkdir(exist_ok=True)
+        log.rename(aborted / f"{log.stem}_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.jsonl")
+    # Each run gets its own mock action log, so the write guard's duplicate check (Stage 13 version)
+    # never sees writes from another run or an aborted attempt. The log is kept as evidence.
+    from app.tools import ACTION_LOG_ENV
+
+    actions = TRACE_DIR / f"{version}_run{run_index}_actions.jsonl"
+    if actions.exists():
+        (TRACE_DIR / ABORTED_DIR_NAME).mkdir(exist_ok=True)
+        actions.rename(TRACE_DIR / ABORTED_DIR_NAME / f"{actions.stem}_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.jsonl")
+    judge_usage = UsageCollector()
+    with _env(ACTION_LOG_ENV, str(actions)):
+        rows = _run_cases(version, run_index, info, cases, graph, log, judge_usage, use_judge)
     summary = summarize_rows(rows)
     result = {
         "version": version, "run": run_index, "builder_tag": info["tag"], "git_commit": _git_commit(),

@@ -588,7 +588,9 @@ def approval(state: State) -> Command:
     from app.monitor import emit  # Stage 12: emitted again on resume, which the trace shows
 
     emit("approval_requested", tools=[call["name"] for call in calls])
-    decision = interrupt({"question": "Approve these actions?", "tool_calls": calls})
+    from app.write_guard import original_request
+
+    decision = interrupt({"question": "Approve these actions?", "request": original_request(state["messages"]), "tool_calls": calls})
     decision = decision if isinstance(decision, dict) else {"action": str(decision)}
     action = decision.get("action")
     emit("approval_decision", action=action if action in {"approve", "edit"} else "reject",
@@ -604,3 +606,78 @@ def approval(state: State) -> Command:
     rejection = [_ToolMessage(content=f"Rejected by analyst: {reason}", tool_call_id=call["id"]) for call in calls]
     return Command(goto="agent", update={"messages": rejection,
                                          "approvals": [{"action": "reject", "reason": reason, "tool_calls": calls}]})
+
+
+# ---------------------------------------------------------------- Stage 13 fixes (and Stage 11 hardening)
+from langchain_core.runnables import RunnableConfig
+
+from app.write_guard import ALERT_RE, HOST_RE, original_request, parse_write_intent, review_write_calls
+
+# Fix for the largest Stage 13 failure category (misroute, mostly data and policy questions sent to
+# the direct path, which has no data access). Two parts: a narrower "simple" description, and two
+# deterministic rules derived from what each architecture can do, not from particular test questions.
+GUARDED_COMPLEXITY_DESCRIPTIONS = {
+    **OVERSIGHT_COMPLEXITY_DESCRIPTIONS,
+    # The topic list is the table of contents of data/policies/ (13 documents), not the test questions.
+    "simple": (
+        "General cybersecurity knowledge that any organisation would answer the same way: definitions, and how "
+        "an attack or a control works. Never simple: (1) anything about this SOC's own alerts, hosts or data; "
+        "(2) anything this SOC's written policies govern, that is what analysts here must, may or should do and "
+        "when: triage and acknowledgement deadlines, severity rules, escalation and notification, incident "
+        "communication, evidence preservation and chain of custody, alert closure, false positives and "
+        "reopening, host isolation and containment, malware, phishing, account-compromise and "
+        "data-exfiltration response, privileged access, script execution. Those need a lookup or a policy search."
+    ),
+}
+
+
+def make_guarded_complexity_classifier():
+    """Complexity router with two capability rules applied after the model's choice:
+    a request naming a local alert or host is never 'simple' (the direct path cannot look it up),
+    and a request that asks for a change is 'complex' (only that path has the approval-guarded writes)."""
+    classify = make_complexity_classifier(GUARDED_COMPLEXITY_DESCRIPTIONS)
+
+    def classify_complexity(state: State) -> dict:
+        level = classify(state)["complexity"]
+        request = latest_request(state["messages"])
+        intent = parse_write_intent(request)
+        if level == "simple" and (ALERT_RE.search(request) or HOST_RE.search(request)):
+            level = "predictable"
+        if intent.isolate or intent.status_change:
+            level = "complex"
+        return {"complexity": level}
+
+    return classify_complexity
+
+
+def route_after_agent_guarded(state: State) -> str:
+    """Like route_after_agent, but write batches go to the write guard before any approval."""
+    route = route_after_agent(state)
+    return "write_guard" if route == "approval" else route
+
+
+def write_guard(state: State, config: RunnableConfig) -> Command:
+    """Block proposed writes that do not match the analyst's request, or that already ran, before a
+    human is asked to approve them. If any call in the batch is blocked, none of the batch runs."""
+    last = state["messages"][-1]
+    thread_id = (config.get("configurable") or {}).get("thread_id")
+    verdicts = review_write_calls(last.tool_calls, state["messages"], thread_id)
+    blocked = [(call, reason) for call, reason in verdicts if reason]
+    if not blocked:
+        return Command(goto="approval")
+    from app.monitor import emit
+
+    emit("write_blocked", calls=[call["name"] for call, _ in blocked], reasons=[reason for _, reason in blocked])
+    replies = [
+        _ToolMessage(
+            content=(f"Blocked before approval: {call['name']}({call.get('args')}) - {reason}. Nothing in this batch was "
+                     "executed. Do not substitute a different action or target; if the request is unclear, ask the analyst."
+                     if reason else "Not executed: another call in this batch was blocked."),
+            tool_call_id=call["id"],
+        )
+        for call, reason in verdicts
+    ]
+    record = {"action": "blocked_by_write_guard", "request": original_request(state["messages"]),
+              "tool_calls": [{"name": c["name"], "args": c["args"], "id": c["id"]} for c, _ in verdicts],
+              "reasons": [reason for _, reason in blocked]}
+    return Command(goto="agent", update={"messages": replies, "approvals": [record]})

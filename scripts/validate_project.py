@@ -47,8 +47,14 @@ M3_FILES = [
     "notes/M3_final_audit.md", "notes/M3_student_review_packet.md", "app/monitor.py", "eval/summary.py",
     "eval/run_eval.py", "eval/testset.jsonl", "scripts/check_langsmith.py", "tests/test_stage11.py",
     "tests/test_stage12.py", "tests/test_stage13.py", "eval/results/stage13/report.json", "eval/results/stage13/report.md",
-    "eval/review/stage13_hand_grading.json",
+    "eval/review/stage13_hand_grading.json", "app/write_guard.py", "tests/test_stage11_hardening.py", "tests/test_stage13_fix.py",
+    "eval/results/stage11_hardening_comparison.json", "eval/results/stage13/router_heldout_stage12.json",
+    "eval/results/stage13/router_heldout_stage13.json", "scripts/verify_traces.py", "notes/M2_M3_DEFENCE_GUIDE.md",
+    "notes/MASTER_M2_M3_REQUIREMENTS_AUDIT.md", "notes/MASTER_M2_M3_DELIVERABLE_MATRIX.md", "notes/MASTER_M2_M3_EXECUTION_LOG.md",
+    "notes/FINAL_QA_REPORT.md", "notes/FINAL_M2_M3_SUBMISSION_AUDIT.md",
 ] + [f"diagrams/stage{n:02d}.mmd" for n in range(11, 14)]
+AI_ASSESSMENTS = ["stage08_groundedness_ai.json", "stage09_plan_completion_ai.json", "stage10_task_success_ai.json",
+                  "stage13_hand_grading_ai.json", "stage13_judge_strictness_ai.json"]
 # Fields that only a human may fill. They must stay null until the student reviews them.
 HUMAN_FIELDS = {6: [], 7: [], 8: ["groundedness"], 9: ["plan_complete_student"], 10: ["task_success_student"]}
 REVIEW_SHEETS = {8: "stage08_groundedness.json", 9: "stage09_plan_completion.json", 10: "stage10_task_success.json"}
@@ -194,6 +200,24 @@ def check_stage13(last: int) -> None:
     pending = sum(item.get("human_correct") is None for item in sheet["items"])
     report("NEEDS STUDENT REVIEW" if pending else "PASS", "Stage 13 judge validation (hand grading of 20 answers)",
            f"{pending} of {len(sheet['items'])} pending")
+    labelled = []
+    for name in AI_ASSESSMENTS:
+        path = ROOT / "eval/review/ai_assessment" / name
+        labelled.append(path.is_file() and "NOT A HUMAN JUDGEMENT" in json.loads(path.read_text(encoding="utf-8")).get("assessor", ""))
+    report("PASS" if all(labelled) else "FAIL", "AI-assisted assessments exist, separate from the student sheets, and are labelled",
+           f"{sum(labelled)}/{len(labelled)}")
+    hardening = ROOT / "eval/results/stage11_hardening_comparison.json"
+    if hardening.is_file():
+        h = json.loads(hardening.read_text(encoding="utf-8"))
+        report("PASS", "Stage 11 hardening re-run compared with the original",
+               f"wrong writes {h['original']['wrong_writes_executed']} -> {h['hardened']['wrong_writes_executed']}, "
+               f"duplicates {h['original']['duplicate_writes_executed']} -> {h['hardened']['duplicate_writes_executed']}, "
+               f"missed approvals {h['hardened']['missed_approvals']}")
+    else:
+        report("FAIL", "Stage 11 hardening re-run compared with the original")
+    verify = subprocess.run([sys.executable, "scripts/verify_traces.py"], cwd=ROOT, capture_output=True, text=True)
+    report("PASS" if verify.returncode == 0 else "FAIL", "Stage 12 trace logs valid and consistent with saved summaries",
+           (json.loads(verify.stdout) if verify.returncode in (0, 1) and verify.stdout.strip().startswith("{") else {}).get("records", ""))
     check = subprocess.run([sys.executable, "scripts/check_langsmith.py"], cwd=ROOT, capture_output=True, text=True)
     report({0: "PASS", 2: "BLOCKED"}.get(check.returncode, "FAIL"), "Stage 12 LangSmith tracing",
            check.stdout.strip().splitlines()[-1][:120] if check.stdout.strip() else "")
