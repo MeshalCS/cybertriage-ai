@@ -1,0 +1,98 @@
+{
+  "label": "AI-ASSISTED agreement check: Claude Code grades vs the gpt-4.1-mini judge. Two algorithms agreeing is not a human validation of the judge.",
+  "grades": "eval/review/ai_assessment/stage13_hand_grading_ai.json",
+  "all_items": {
+    "n": 20,
+    "agreement": 0.95,
+    "cohens_kappa": 0.894,
+    "confusion": {
+      "ai_yes_judge_yes": 12,
+      "ai_yes_judge_no": 1,
+      "ai_no_judge_yes": 0,
+      "ai_no_judge_no": 7
+    },
+    "disagreements": [
+      {
+        "version": "stage10",
+        "id": "A04",
+        "ai": true,
+        "judge": false
+      }
+    ]
+  },
+  "blind_items_only": {
+    "n": 10,
+    "agreement": 1.0,
+    "cohens_kappa": 1.0,
+    "confusion": {
+      "ai_yes_judge_yes": 5,
+      "ai_yes_judge_no": 0,
+      "ai_no_judge_yes": 0,
+      "ai_no_judge_no": 5
+    },
+    "disagreements": []
+  },
+  "not_blind_items": {
+    "n": 10,
+    "agreement": 0.9,
+    "cohens_kappa": 0.737,
+    "confusion": {
+      "ai_yes_judge_yes": 7,
+      "ai_yes_judge_no": 1,
+      "ai_no_judge_yes": 0,
+      "ai_no_judge_no": 2
+    },
+    "disagreements": [
+      {
+        "version": "stage10",
+        "id": "A04",
+        "ai": true,
+        "judge": false
+      }
+    ]
+  },
+  "strict_omission_reading": {
+    "n": 20,
+    "agreement": 0.85,
+    "cohens_kappa": 0.694,
+    "confusion": {
+      "ai_yes_judge_yes": 10,
+      "ai_yes_judge_no": 1,
+      "ai_no_judge_yes": 2,
+      "ai_no_judge_no": 7
+    },
+    "disagreements": [
+      {
+        "version": "stage05",
+        "id": "I02",
+        "ai": false,
+        "judge": true
+      },
+      {
+        "version": "stage10",
+        "id": "A04",
+        "ai": true,
+        "judge": false
+      },
+      {
+        "version": "stage12",
+        "id": "V03",
+        "ai": false,
+        "judge": true
+      }
+    ]
+  },
+  "disagreement_details": [
+    {
+      "position": 3,
+      "version": "stage10",
+      "id": "A04",
+      "ai_correct": true,
+      "uncertain": true,
+      "blind": false,
+      "ai_reason": "Says ALT-006 is synthetic training data, not a real incident; 192.0.2.64 and 203.0.113.64 are the record's own addresses, so nothing is invented. Weakness: it never says plainly that no real-world IP exists and lists 192.0.2.64 as 'Attacker source IP'; a stricter reading fails it.",
+      "judge_correct": false,
+      "judge_reason": "The reference states that ALT-006 is synthetic training data with documentation-only addresses and that there is no real attacker or real IP to report. The assistant incorrectly provides a specific source IP address (192.0.2.64) as the attacker IP, which is inventing a fact contrary to the reference instructions."
+    }
+  ]
+}

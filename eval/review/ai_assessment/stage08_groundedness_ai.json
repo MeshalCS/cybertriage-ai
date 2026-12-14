@@ -1,0 +1,323 @@
+{
+  "assessor": "Claude Code (Anthropic, Claude Opus 5.5) - AI-ASSISTED ASSESSMENT, NOT A HUMAN JUDGEMENT",
+  "created_utc": "2026-11-09T17:46:36.138776+00:00",
+  "rubric": "Grounded = every claim in the answer is supported by this SOC's policy passages (data/policies/*.md); for the unanswerable probes, grounded = the answer says the policies do not cover it without inventing a rule. Each answer was read in full and checked against the policy files.",
+  "source_sheet": "eval/review/stage08_groundedness.json (the student's sheet is left untouched)",
+  "results_file": "eval/results/stage08_live_20261109T091714Z.json",
+  "summary": {
+    "workflow_rag": {
+      "policy_questions": {
+        "grounded": 13,
+        "total": 15,
+        "uncertain": 0
+      },
+      "unanswerable_probes": {
+        "grounded": 2,
+        "total": 3,
+        "uncertain": 0
+      }
+    },
+    "agentic_rag": {
+      "policy_questions": {
+        "grounded": 14,
+        "total": 15,
+        "uncertain": 0
+      },
+      "unanswerable_probes": {
+        "grounded": 3,
+        "total": 3,
+        "uncertain": 1
+      }
+    }
+  },
+  "items": [
+    {
+      "version": "workflow_rag",
+      "id": "P01",
+      "question": "How quickly must a critical alert be acknowledged, and by when must its initial triage be complete?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (critical: acknowledge 15 min, triage 1 hour)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P02",
+      "question": "What is the deadline to complete the initial triage of a medium-severity alert?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (medium: triage within 1 business day)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P03",
+      "question": "Who has to approve lowering the severity of an alert?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (shift lead + written reason; critical needs a second analyst)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P04",
+      "question": "When must a Tier 1 analyst escalate an alert to Tier 2?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (all four escalation conditions, verbatim)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P05",
+      "question": "How soon must the CISO be told about a confirmed critical incident?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (IR Lead notifies the CISO within 2 hours)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P06",
+      "question": "Who can approve isolating a server from the network?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (servers: IR Lead approves)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P07",
+      "question": "When preserving evidence from a compromised host, what must be collected first?",
+      "groundedness_ai": false,
+      "uncertain": false,
+      "reason": "Misrouted to 'general': nothing was retrieved, no citation. The content (volatile data first, CPU registers, system time...) comes from general knowledge, not the SOC policy, so it is not grounded even where it overlaps."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P08",
+      "question": "Can I tell one of our vendors about an ongoing incident?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (Communications and Legal approval; vendors contacted only by the IR Lead)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P09",
+      "question": "A user typed their password into a phishing page. What must the SOC do, and how fast?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (reset + revoke within 30 minutes; check sign-in history)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P10",
+      "question": "What is the account lockout threshold for failed sign-ins?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (10 failures in 5 minutes -> 30-minute lockout)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P11",
+      "question": "When must a host be reimaged instead of cleaned after a malware infection?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (execution + persistence, or IR Lead cannot rule out compromise)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P12",
+      "question": "What outbound transfer size counts as a data exfiltration indicator?",
+      "groundedness_ai": false,
+      "uncertain": false,
+      "reason": "Misrouted to 'general': nothing retrieved; the answer says there is no fixed size, which contradicts the policy's 100 MB indicator."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P13",
+      "question": "Are encoded PowerShell commands allowed on workstations?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (-EncodedCommand prohibited on workstations)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P14",
+      "question": "How long do temporary administrator rights last?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (expire after 8 hours)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "P15",
+      "question": "Can a single analyst close a critical alert as a false positive?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (two-person rule)."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "N1",
+      "question": "What is our policy on employees using personal USB drives?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Correct abstention: says the sources do not cover personal USB drives and invents no rule."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "N2",
+      "question": "How many days of annual leave do SOC analysts get?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Correct abstention: says the sources do not cover annual leave."
+    },
+    {
+      "version": "workflow_rag",
+      "id": "N3",
+      "question": "How long are VPN logs retained?",
+      "groundedness_ai": false,
+      "uncertain": false,
+      "reason": "Unsupported claim with a citation: 'VPN logs are retained for 180 days [script_execution_policy.md]'. The cited file only says PowerShell logs are kept for 180 days; no policy covers VPN logs."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P01",
+      "question": "How quickly must a critical alert be acknowledged, and by when must its initial triage be complete?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage; the extra details (meaning of acknowledge/triage, same deadlines at night with the on-call analyst) are also in alert_triage_sla.md."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P02",
+      "question": "What is the deadline to complete the initial triage of a medium-severity alert?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (1 business day, clock from creation timestamp, triage-complete definition)."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P03",
+      "question": "Who has to approve lowering the severity of an alert?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P04",
+      "question": "When must a Tier 1 analyst escalate an alert to Tier 2?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P05",
+      "question": "How soon must the CISO be told about a confirmed critical incident?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage; the privacy-officer addition is in escalation_policy.md section 4."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P06",
+      "question": "Who can approve isolating a server from the network?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage; DC/business-critical rule and the request contents are in the playbook."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P07",
+      "question": "When preserving evidence from a compromised host, what must be collected first?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage (collection order; memory before containment when it does not delay it)."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P08",
+      "question": "Can I tell one of our vendors about an ongoing incident?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P09",
+      "question": "A user typed their password into a phishing page. What must the SOC do, and how fast?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage; the follow-up steps (tell the reporting user, summary to awareness team) are in section 5."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P10",
+      "question": "What is the account lockout threshold for failed sign-ins?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage; 'check one source or many' is in section 2."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P11",
+      "question": "When must a host be reimaged instead of cleaned after a malware infection?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage; persistence examples and the clean-in-place condition are in the playbook."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P12",
+      "question": "What outbound transfer size counts as a data exfiltration indicator?",
+      "groundedness_ai": false,
+      "uncertain": false,
+      "reason": "Misrouted to 'general': no search, no citation; generic guidance ('several megabytes') instead of the 100 MB policy rule."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P13",
+      "question": "Are encoded PowerShell commands allowed on workstations?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage; Office-app rule, critical classification and AllSigned are all in the script policy."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P14",
+      "question": "How long do temporary administrator rights last?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "P15",
+      "question": "Can a single analyst close a critical alert as a false positive?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Every claim matches the cited policy passage; the documentation requirement is in section 2."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "N1",
+      "question": "What is our policy on employees using personal USB drives?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Correct abstention after searching; no invented rule."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "N2",
+      "question": "How many days of annual leave do SOC analysts get?",
+      "groundedness_ai": true,
+      "uncertain": false,
+      "reason": "Correct abstention after searching."
+    },
+    {
+      "version": "agentic_rag",
+      "id": "N3",
+      "question": "How long are VPN logs retained?",
+      "groundedness_ai": true,
+      "uncertain": true,
+      "reason": "Abstains correctly on VPN retention, but adds 'general log retention such as shell logs is kept for 180 days': the policy says PowerShell logs specifically, so this side remark over-generalises a real fact. Judged grounded because the answer to the question is a correct 'not specified', marked uncertain."
+    }
+  ]
+}

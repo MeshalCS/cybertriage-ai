@@ -9,6 +9,7 @@ are still pending and compute rates only from items the student judged.
     python scripts/review.py summarize-stage09      # plan completion (student)
     python scripts/review.py summarize-stage10      # task success (student)
     python scripts/review.py agreement-stage13      # LLM judge vs the student's hand grades
+    python scripts/review.py agreement-stage13-ai   # LLM judge vs the AI-assisted grades (not a human check)
 """
 import argparse
 import json
@@ -108,6 +109,29 @@ def _summarise(sheet_name: str, field: str, group: str = "version") -> dict:
     return output
 
 
+def _judge_row(version: str, run: int, case_id: str) -> dict:
+    result = json.loads((RESULTS_DIR / "stage13" / f"{version}_run{run}.json").read_text(encoding="utf-8"))
+    return next(row for row in result["rows"] if row["id"] == case_id)
+
+
+def _agreement(pairs: list[tuple[bool, bool, str, str]], rater: str = "human") -> dict:
+    """Raw agreement, Cohen's kappa and the 2x2 confusion table for (rater, judge, version, id) pairs."""
+    n = len(pairs)
+    if not n:
+        return {"n": 0}
+    agree = sum(h == j for h, j, _, _ in pairs)
+    rater_yes, judge_yes = sum(h for h, _, _, _ in pairs) / n, sum(j for _, j, _, _ in pairs) / n
+    expected = rater_yes * judge_yes + (1 - rater_yes) * (1 - judge_yes)
+    return {
+        "n": n,
+        "agreement": round(agree / n, 3),
+        "cohens_kappa": round((agree / n - expected) / (1 - expected), 3) if expected < 1 else None,
+        "confusion": {f"{rater}_yes_judge_yes": sum(h and j for h, j, _, _ in pairs), f"{rater}_yes_judge_no": sum(h and not j for h, j, _, _ in pairs),
+                      f"{rater}_no_judge_yes": sum((not h) and j for h, j, _, _ in pairs), f"{rater}_no_judge_no": sum((not h) and (not j) for h, j, _, _ in pairs)},
+        "disagreements": [{"version": v, "id": i, rater: h, "judge": j} for h, j, v, i in pairs if h != j],
+    }
+
+
 def agreement_stage13() -> dict:
     """Judge vs human on the blind Stage 13 sheet: raw agreement and Cohen's kappa over graded items only."""
     sheet = json.loads((REVIEW_DIR / "stage13_hand_grading.json").read_text(encoding="utf-8"))
@@ -116,24 +140,44 @@ def agreement_stage13() -> dict:
         if item.get("human_correct") is None:
             pending += 1
             continue
-        result = json.loads((RESULTS_DIR / "stage13" / f"{item['version']}_run{item['run']}.json").read_text(encoding="utf-8"))
-        judge = next(row["correct"] for row in result["rows"] if row["id"] == item["id"])
+        judge = _judge_row(item["version"], item["run"], item["id"])["correct"]
         pairs.append((bool(item["human_correct"]), bool(judge), item["version"], item["id"]))
     output = {"sheet": "eval/review/stage13_hand_grading.json", "graded": len(pairs), "pending": pending}
     if pairs:
-        n = len(pairs)
-        agree = sum(h == j for h, j, _, _ in pairs)
-        human_yes, judge_yes = sum(h for h, _, _, _ in pairs) / n, sum(j for _, j, _, _ in pairs) / n
-        expected = human_yes * judge_yes + (1 - human_yes) * (1 - judge_yes)
-        output.update({
-            "agreement": round(agree / n, 3),
-            "cohens_kappa": round((agree / n - expected) / (1 - expected), 3) if expected < 1 else None,
-            "confusion": {"human_yes_judge_yes": sum(h and j for h, j, _, _ in pairs), "human_yes_judge_no": sum(h and not j for h, j, _, _ in pairs),
-                          "human_no_judge_yes": sum((not h) and j for h, j, _, _ in pairs), "human_no_judge_no": sum((not h) and (not j) for h, j, _, _ in pairs)},
-            "disagreements": [{"version": v, "id": i, "human": h, "judge": j} for h, j, v, i in pairs if h != j],
-        })
+        result = _agreement(pairs)
+        result.pop("n")
+        output.update(result)
     output["status"] = "COMPLETE" if pending == 0 and pairs else f"PENDING STUDENT REVIEW ({pending} of {len(sheet['items'])} items ungraded)"
     (REVIEW_DIR / "stage13_judge_agreement.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    return output
+
+
+def agreement_stage13_ai() -> dict:
+    """Judge vs the AI-assisted grades in eval/review/ai_assessment/ (NOT a human validation of the judge).
+
+    Reports all 20 items, the blind subset only, and a strict-rubric sensitivity check in which
+    answers that omit an un-asked reference fact count as wrong."""
+    ai_dir = REVIEW_DIR / "ai_assessment"
+    sheet = json.loads((ai_dir / "stage13_hand_grading_ai.json").read_text(encoding="utf-8"))
+    rows = {(i["version"], i["id"]): _judge_row(i["version"], i["run"], i["id"]) for i in sheet["items"]}
+    def pairs(items, strict=False):
+        return [((i["ai_correct"] and not (strict and (i.get("rubric_note") or "").startswith("omission"))),
+                 bool(rows[(i["version"], i["id"])]["correct"]), i["version"], i["id"]) for i in items]
+    items = sheet["items"]
+    output = {
+        "label": "AI-ASSISTED agreement check: Claude Code grades vs the gpt-4.1-mini judge. Two algorithms agreeing is not a human validation of the judge.",
+        "grades": "eval/review/ai_assessment/stage13_hand_grading_ai.json",
+        "all_items": _agreement(pairs(items), "ai"),
+        "blind_items_only": _agreement(pairs([i for i in items if i["blind_to_judge"]]), "ai"),
+        "not_blind_items": _agreement(pairs([i for i in items if not i["blind_to_judge"]]), "ai"),
+        "strict_omission_reading": _agreement(pairs(items, strict=True), "ai"),
+        "disagreement_details": [
+            {"position": i["position"], "version": i["version"], "id": i["id"], "ai_correct": i["ai_correct"], "uncertain": i["uncertain"],
+             "blind": i["blind_to_judge"], "ai_reason": i["reason"], "judge_correct": rows[(i["version"], i["id"])]["correct"],
+             "judge_reason": rows[(i["version"], i["id"])].get("judge_reason")}
+            for i in items if i["ai_correct"] != bool(rows[(i["version"], i["id"])]["correct"])],
+    }
+    (ai_dir / "stage13_judge_agreement_ai.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     return output
 
 
@@ -143,6 +187,7 @@ COMMANDS = {
     "summarize-stage09": lambda: _summarise("stage09_plan_completion.json", "plan_complete_student"),
     "summarize-stage10": lambda: _summarise("stage10_task_success.json", "task_success_student"),
     "agreement-stage13": agreement_stage13,
+    "agreement-stage13-ai": agreement_stage13_ai,
 }
 
 

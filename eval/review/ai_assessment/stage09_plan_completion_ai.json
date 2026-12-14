@@ -1,0 +1,151 @@
+{
+  "assessor": "Claude Code (Anthropic, Claude Opus 5.5) - AI-ASSISTED ASSESSMENT, NOT A HUMAN JUDGEMENT",
+  "created_utc": "2026-11-09T17:47:23.391219+00:00",
+  "rubric": "Complete = every part of the request is answered correctly against data/alerts.json and data/policies, including the parts the automatic check could not judge.",
+  "source_sheet": "eval/review/stage09_plan_completion.json (left untouched)",
+  "results_file": "eval/results/stage09_live_20261109T092658Z.json",
+  "summary": {
+    "react_agent": {
+      "plan_complete_ai": 4,
+      "plan_complete_auto": 4,
+      "uncertain": 1,
+      "requests": 8
+    },
+    "planner": {
+      "plan_complete_ai": 6,
+      "plan_complete_auto": 4,
+      "uncertain": 1,
+      "requests": 8
+    }
+  },
+  "items": [
+    {
+      "version": "react_agent",
+      "id": "L1",
+      "plan_complete_ai": true,
+      "uncertain": false,
+      "reason": "All parts: ALT-001/SYNTH-WS-001 and ALT-006/SYNTH-FS-001, ALT-006 named as the exfiltration alert, 15-minute acknowledgement.",
+      "auto_plan_complete": true
+    },
+    {
+      "version": "react_agent",
+      "id": "L2",
+      "plan_complete_ai": true,
+      "uncertain": false,
+      "reason": "Retrieves ALT-001, finds ALT-016, states the encoded-command prohibition, and concludes escalation to Tier 2 is required (critical severity) - correct.",
+      "auto_plan_complete": true
+    },
+    {
+      "version": "react_agent",
+      "id": "L3",
+      "plan_complete_ai": false,
+      "uncertain": false,
+      "reason": "Lists only ALT-002 and ALT-009; misses ALT-015 (critical brute-force alert). Relationship, lockout and spray rules are correct.",
+      "auto_plan_complete": false
+    },
+    {
+      "version": "react_agent",
+      "id": "L4",
+      "plan_complete_ai": false,
+      "uncertain": false,
+      "reason": "Finds only two of the three exfiltration alerts (misses ALT-006) and says no third exists. Playbook steps and the 100 MB threshold are correct.",
+      "auto_plan_complete": false
+    },
+    {
+      "version": "react_agent",
+      "id": "L5",
+      "plan_complete_ai": false,
+      "uncertain": false,
+      "reason": "Misses ALT-018 (medium, resolved). Hosts and statuses of ALT-005/ALT-011 and both policy rules are correct.",
+      "auto_plan_complete": false
+    },
+    {
+      "version": "react_agent",
+      "id": "L6",
+      "plan_complete_ai": true,
+      "uncertain": false,
+      "reason": "Counts 4/8/5/3 correct, open high alerts ALT-008/011/019 correct, deadlines 30 min / 4 h correct.",
+      "auto_plan_complete": true
+    },
+    {
+      "version": "react_agent",
+      "id": "L7",
+      "plan_complete_ai": true,
+      "uncertain": true,
+      "reason": "Host alert, related ALT-001, Tier 2 approver and volatile memory first are correct. It states the isolation conditions incl. 'a suspicious alert alone is not enough' but does not explicitly apply them to SYNTH-WS-016 - uncertain.",
+      "auto_plan_complete": true
+    },
+    {
+      "version": "react_agent",
+      "id": "L8",
+      "plan_complete_ai": false,
+      "uncertain": false,
+      "reason": "Required actions are wrong: lists block source / confirm with owner instead of the playbook's reset password, revoke sessions and tokens, confirm MFA within 1 hour; no Tier 2 escalation for the missing MFA result.",
+      "auto_plan_complete": false
+    },
+    {
+      "version": "planner",
+      "id": "L1",
+      "plan_complete_ai": true,
+      "uncertain": false,
+      "reason": "All parts correct, incl. ALT-006 as the exfiltration alert and 15 minutes.",
+      "auto_plan_complete": true
+    },
+    {
+      "version": "planner",
+      "id": "L2",
+      "plan_complete_ai": true,
+      "uncertain": false,
+      "reason": "All parts correct: ALT-016 related, 'prohibits encoded PowerShell commands on workstations', escalation to Tier 2 required. The automatic check missed 'prohibits' (it looked for 'prohibited') - an automatic false negative.",
+      "auto_plan_complete": false
+    },
+    {
+      "version": "planner",
+      "id": "L3",
+      "plan_complete_ai": false,
+      "uncertain": false,
+      "reason": "Misses ALT-015, like the loop; the other parts are correct.",
+      "auto_plan_complete": false
+    },
+    {
+      "version": "planner",
+      "id": "L4",
+      "plan_complete_ai": true,
+      "uncertain": false,
+      "reason": "All three alerts with correct severity, status and host; steps and threshold correct.",
+      "auto_plan_complete": true
+    },
+    {
+      "version": "planner",
+      "id": "L5",
+      "plan_complete_ai": false,
+      "uncertain": false,
+      "reason": "Misses ALT-018; the rest is correct.",
+      "auto_plan_complete": false
+    },
+    {
+      "version": "planner",
+      "id": "L6",
+      "plan_complete_ai": true,
+      "uncertain": false,
+      "reason": "Counts and open counts per severity correct (2/3/3/1 open), open high IDs and deadlines correct.",
+      "auto_plan_complete": true
+    },
+    {
+      "version": "planner",
+      "id": "L7",
+      "plan_complete_ai": true,
+      "uncertain": false,
+      "reason": "Explicitly concludes the current alert alone does not justify isolation; Tier 2 approver; volatile memory first. Complete.",
+      "auto_plan_complete": true
+    },
+    {
+      "version": "planner",
+      "id": "L8",
+      "plan_complete_ai": true,
+      "uncertain": true,
+      "reason": "Correct reason, exactly the playbook's 1-hour actions (reset, revoke, confirm MFA) and Tier 2 escalation when MFA is missing; it describes the alert without the '11 failures' count - uncertain on the 'retrieve it' part.",
+      "auto_plan_complete": false
+    }
+  ]
+}

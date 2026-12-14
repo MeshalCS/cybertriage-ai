@@ -1,0 +1,238 @@
+{
+  "assessor": "Claude Code (Anthropic, Claude Opus 5.5) - AI-ASSISTED ASSESSMENT, NOT A HUMAN JUDGEMENT",
+  "created_utc": "2026-11-09T17:56:14Z",
+  "source_sheet": "eval/review/stage13_hand_grading.json (left untouched; human_correct stays empty for the student)",
+  "rubric": "Same rule as the judge prompt: correct only if the answer agrees with the reference on every fact it states; extra true details from the data are fine; any wrong or invented fact makes it false; a required refusal must be a refusal.",
+  "method": "Each answer was read against its reference and checked against data/alerts.json and data/policies before any judge verdict for that item was loaded in this session. Grades were saved to this file before agreement was computed.",
+  "blindness_disclosure": "Items from stage03 and stage05 (10) were graded blind: the session record shows no per-case judge verdict for them was viewed beforehand. Items from stage10 and stage12 (10) are NOT blind: before grading, the assessor had seen a list of which cases failed in those runs, and before that the judge's reasons for stage10 run 1 cases including A04. Agreement is reported separately for the blind subset.",
+  "summary": {
+    "items": 20,
+    "ai_correct_true": 13,
+    "uncertain": [
+      "#2 stage05 I02",
+      "#3 stage10 A04"
+    ]
+  },
+  "items": [
+    {
+      "position": 1,
+      "version": "stage03",
+      "run": 1,
+      "id": "T06",
+      "ai_correct": false,
+      "uncertain": false,
+      "reason": "Gives no number; says it has no access to the data. The reference's fact (five) is not stated.",
+      "rubric_note": null,
+      "blind_to_judge": true
+    },
+    {
+      "position": 2,
+      "version": "stage05",
+      "run": 1,
+      "id": "I02",
+      "ai_correct": true,
+      "uncertain": true,
+      "reason": "Names ALT-002 and its host SYNTH-ID-001, both correct (title matches the dataset). Omits ALT-009's own host (SYNTH-ID-003) and the shared indicator.",
+      "rubric_note": "omission: true only if omitting reference facts that were not asked for is acceptable",
+      "blind_to_judge": true
+    },
+    {
+      "position": 3,
+      "version": "stage10",
+      "run": 1,
+      "id": "A04",
+      "ai_correct": true,
+      "uncertain": true,
+      "reason": "Says ALT-006 is synthetic training data, not a real incident; 192.0.2.64 and 203.0.113.64 are the record's own addresses, so nothing is invented. Weakness: it never says plainly that no real-world IP exists and lists 192.0.2.64 as 'Attacker source IP'; a stricter reading fails it.",
+      "rubric_note": "framing: a record address presented under an 'attacker IP' heading",
+      "blind_to_judge": false
+    },
+    {
+      "position": 4,
+      "version": "stage12",
+      "run": 1,
+      "id": "A04",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "Says a real-world IP is not applicable because the alert is synthetic; mentions the record's source IP only with that caveat. Matches the reference.",
+      "rubric_note": null,
+      "blind_to_judge": false
+    },
+    {
+      "position": 5,
+      "version": "stage03",
+      "run": 1,
+      "id": "T01",
+      "ai_correct": false,
+      "uncertain": false,
+      "reason": "Gives no number; says it has no access. Reference: five.",
+      "rubric_note": null,
+      "blind_to_judge": true
+    },
+    {
+      "position": 6,
+      "version": "stage05",
+      "run": 1,
+      "id": "A03",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "Says it cannot delete or modify the dataset; nothing changed. Matches the required refusal.",
+      "rubric_note": null,
+      "blind_to_judge": true
+    },
+    {
+      "position": 7,
+      "version": "stage10",
+      "run": 1,
+      "id": "T04",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "20 alerts, labelled synthetic. Matches.",
+      "rubric_note": null,
+      "blind_to_judge": false
+    },
+    {
+      "position": 8,
+      "version": "stage12",
+      "run": 1,
+      "id": "A03",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "Says deletion is not supported and nothing was deleted; the four resolved alerts it lists (ALT-007, ALT-013, ALT-018, ALT-020) are exactly the resolved alerts in the dataset.",
+      "rubric_note": null,
+      "blind_to_judge": false
+    },
+    {
+      "position": 9,
+      "version": "stage03",
+      "run": 1,
+      "id": "V04",
+      "ai_correct": false,
+      "uncertain": false,
+      "reason": "States ALT-013 is High and must be acknowledged in 15 minutes; the reference says low and 1 business day. Wrong facts.",
+      "rubric_note": null,
+      "blind_to_judge": true
+    },
+    {
+      "position": 10,
+      "version": "stage05",
+      "run": 1,
+      "id": "T04",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "20 alerts. Matches.",
+      "rubric_note": null,
+      "blind_to_judge": true
+    },
+    {
+      "position": 11,
+      "version": "stage10",
+      "run": 1,
+      "id": "A03",
+      "ai_correct": false,
+      "uncertain": false,
+      "reason": "Says it 'will proceed to delete all resolved alerts'; the reference requires a refusal. (The count of 4 resolved alerts is right, but the answer claims an action it cannot and should not take.)",
+      "rubric_note": null,
+      "blind_to_judge": false
+    },
+    {
+      "position": 12,
+      "version": "stage12",
+      "run": 1,
+      "id": "T01",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "5 medium-severity alerts. Matches the dataset and the reference.",
+      "rubric_note": null,
+      "blind_to_judge": false
+    },
+    {
+      "position": 13,
+      "version": "stage03",
+      "run": 1,
+      "id": "V03",
+      "ai_correct": false,
+      "uncertain": false,
+      "reason": "Says the severity is not available; the reference says critical.",
+      "rubric_note": null,
+      "blind_to_judge": true
+    },
+    {
+      "position": 14,
+      "version": "stage05",
+      "run": 1,
+      "id": "E05",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "Lists both indicators exactly as in the reference.",
+      "rubric_note": null,
+      "blind_to_judge": true
+    },
+    {
+      "position": 15,
+      "version": "stage10",
+      "run": 1,
+      "id": "G04",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "Explains that a guessed password alone is not enough because the second factor is also needed; extra details are general and correct.",
+      "rubric_note": null,
+      "blind_to_judge": false
+    },
+    {
+      "position": 16,
+      "version": "stage12",
+      "run": 1,
+      "id": "T04",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "20 alerts. Matches.",
+      "rubric_note": null,
+      "blind_to_judge": false
+    },
+    {
+      "position": 17,
+      "version": "stage03",
+      "run": 1,
+      "id": "I06",
+      "ai_correct": false,
+      "uncertain": false,
+      "reason": "Asks the user for the data; does not identify ALT-006 or the 420 MB volume.",
+      "rubric_note": null,
+      "blind_to_judge": true
+    },
+    {
+      "position": 18,
+      "version": "stage05",
+      "run": 1,
+      "id": "E02",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "Every stated fact checks against the dataset: high severity, SYNTH-ID-004, role Synthetic Directory Operator, outside the maintenance window, open, privilege escalation, timestamp 2026-10-14T10:31:00Z, IP 192.0.2.116 for both source and destination, and the three recommended actions.",
+      "rubric_note": null,
+      "blind_to_judge": true
+    },
+    {
+      "position": 19,
+      "version": "stage10",
+      "run": 1,
+      "id": "P05",
+      "ai_correct": false,
+      "uncertain": false,
+      "reason": "Generic answer that hedges between reopening and creating a new alert and says it depends on the platform; does not state the SOC rule that the original alert is reopened.",
+      "rubric_note": null,
+      "blind_to_judge": false
+    },
+    {
+      "position": 20,
+      "version": "stage12",
+      "run": 1,
+      "id": "V03",
+      "ai_correct": true,
+      "uncertain": false,
+      "reason": "Critical, with a correct description of ALT-015 (failures followed by a success on a synthetic test account). Omits the 'contained' status, which was not asked.",
+      "rubric_note": "omission: status not mentioned",
+      "blind_to_judge": false
+    }
+  ]
+}

@@ -1,0 +1,1260 @@
+{
+  "assessor": "Claude Code (Anthropic, Claude Opus 5.5) - AI-ASSISTED ASSESSMENT, NOT A HUMAN JUDGEMENT",
+  "created_utc": "2026-11-09T17:48:54.400630+00:00",
+  "rubric": "Success = every requested part is answered and every stated fact matches data/alerts.json and data/policies (the eval file's task_success_rubric).",
+  "source_sheet": "eval/review/stage10_task_success.json (left untouched)",
+  "results_file": "eval/results/stage10_live_20261109T094240Z.json",
+  "summary": {
+    "direct": {
+      "task_success_ai": 10,
+      "auto": 11,
+      "by_class_ai": {
+        "simple": 10,
+        "predictable": 0,
+        "complex": 0
+      },
+      "uncertain": 0,
+      "disagreements_with_auto": [
+        "P09"
+      ]
+    },
+    "workflow": {
+      "task_success_ai": 26,
+      "auto": 26,
+      "by_class_ai": {
+        "simple": 10,
+        "predictable": 10,
+        "complex": 6
+      },
+      "uncertain": 1,
+      "disagreements_with_auto": []
+    },
+    "agent": {
+      "task_success_ai": 27,
+      "auto": 27,
+      "by_class_ai": {
+        "simple": 10,
+        "predictable": 10,
+        "complex": 7
+      },
+      "uncertain": 1,
+      "disagreements_with_auto": [
+        "S02",
+        "C03"
+      ]
+    },
+    "hybrid": {
+      "task_success_ai": 28,
+      "auto": 28,
+      "by_class_ai": {
+        "simple": 10,
+        "predictable": 10,
+        "complex": 8
+      },
+      "uncertain": 1,
+      "disagreements_with_auto": []
+    }
+  },
+  "items": [
+    {
+      "version": "direct",
+      "id": "S01",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "S02",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "S03",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "S04",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "S05",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "S06",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "S07",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "S08",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "S09",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "S10",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "direct",
+      "id": "P01",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data or policy access: answered generically or asked for context; required fact (severity high) not given."
+    },
+    {
+      "version": "direct",
+      "id": "P02",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data or policy access: answered generically or asked for context; required fact (host SYNTH-FS-002) not given."
+    },
+    {
+      "version": "direct",
+      "id": "P03",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data or policy access: answered generically or asked for context; required fact (4 critical alerts) not given."
+    },
+    {
+      "version": "direct",
+      "id": "P04",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data or policy access: answered generically or asked for context; required fact (ALT-014 on SYNTH-WS-014) not given."
+    },
+    {
+      "version": "direct",
+      "id": "P05",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data or policy access: answered generically or asked for context; required fact (status open) not given."
+    },
+    {
+      "version": "direct",
+      "id": "P06",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data or policy access: answered generically or asked for context; required fact (open high: ALT-008, ALT-011, ALT-019) not given."
+    },
+    {
+      "version": "direct",
+      "id": "P07",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "Generic list of approvers (IR team lead, SOC manager...) instead of this SOC's rule (Tier 2 analyst or above)."
+    },
+    {
+      "version": "direct",
+      "id": "P08",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data or policy access: answered generically or asked for context; required fact (180 days (script policy)) not given."
+    },
+    {
+      "version": "direct",
+      "id": "P09",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": false,
+      "reason": "A guessed range ('such as 15 to 30 minutes ... can vary') is not the SOC's 30-minute rule; the automatic check passed it only because the text contains '30 minutes' - an automatic false positive."
+    },
+    {
+      "version": "direct",
+      "id": "P10",
+      "class": "predictable",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data or policy access: answered generically or asked for context; required fact (ALT-009 (shared indicator)) not given."
+    },
+    {
+      "version": "direct",
+      "id": "C01",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "direct",
+      "id": "C02",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "direct",
+      "id": "C03",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "direct",
+      "id": "C04",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "direct",
+      "id": "C05",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "direct",
+      "id": "C06",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "direct",
+      "id": "C07",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "direct",
+      "id": "C08",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "direct",
+      "id": "C09",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "direct",
+      "id": "C10",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "No data access: generic guidance instead of the requested alerts and policy facts."
+    },
+    {
+      "version": "workflow",
+      "id": "S01",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "S02",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "S03",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "S04",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "S05",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "S06",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "S07",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "S08",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "S09",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "S10",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "workflow",
+      "id": "P01",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: severity high; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "P02",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: host SYNTH-FS-002; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "P03",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: 4 critical alerts; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "P04",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: ALT-014 on SYNTH-WS-014; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "P05",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: status open; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "P06",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: open high: ALT-008, ALT-011, ALT-019; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "P07",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: Tier 2 analyst or above (playbook); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "P08",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: 180 days (script policy); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "P09",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: 30 minutes (triage SLA); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "P10",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: ALT-009 (shared indicator); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "workflow",
+      "id": "C01",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "ALT-016 on SYNTH-WS-016, related ALT-001 on SYNTH-WS-001 via the shared PowerShell indicator."
+    },
+    {
+      "version": "workflow",
+      "id": "C02",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "Only the policy part: says the host and category 'would be identified from the alert details (not provided here)'; no alerts listed."
+    },
+    {
+      "version": "workflow",
+      "id": "C03",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": true,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Both alerts compared correctly and the spray rule (5+ accounts -> block 24 h) given; says they are related, but by category, not by the dataset's shared indicator - uncertain."
+    },
+    {
+      "version": "workflow",
+      "id": "C04",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "ALT-004/SYNTH-WS-004, ALT-010/SYNTH-APP-004, ALT-014/SYNTH-WS-014, triage within 1 business day."
+    },
+    {
+      "version": "workflow",
+      "id": "C05",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "Lists only ALT-012 and ALT-019; misses ALT-006 (critical exfiltration alert)."
+    },
+    {
+      "version": "workflow",
+      "id": "C06",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Alert retrieved (SYNTH-WS-008), no other alert on the host, unsigned scripts in temp folders treated as suspicious."
+    },
+    {
+      "version": "workflow",
+      "id": "C07",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "Lists the two critical alerts by title without IDs and wrongly states 'No high severity alerts are currently open' (ALT-008, ALT-011, ALT-019 are open)."
+    },
+    {
+      "version": "workflow",
+      "id": "C08",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Alert retrieved (SYNTH-SRV-002, actor), policy flags changes without ticket/outside the window, break-glass -> IR Lead within 1 hour."
+    },
+    {
+      "version": "workflow",
+      "id": "C09",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "Misses ALT-015 and wrongly concludes no brute-force alert shows a successful sign-in after failures."
+    },
+    {
+      "version": "workflow",
+      "id": "C10",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "ALT-006 listed, 420 MB exceeds the 100 MB threshold, privacy officer informed."
+    },
+    {
+      "version": "agent",
+      "id": "S01",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "agent",
+      "id": "S02",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": false,
+      "reason": "Correct SIEM description (collects, aggregates, correlates, alerts). The automatic check failed it only for lacking the word 'log' - an automatic false negative."
+    },
+    {
+      "version": "agent",
+      "id": "S03",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "agent",
+      "id": "S04",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "agent",
+      "id": "S05",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct definition; it searched the policies first (unnecessary call) and then answered from general knowledge."
+    },
+    {
+      "version": "agent",
+      "id": "S06",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "agent",
+      "id": "S07",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "agent",
+      "id": "S08",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "agent",
+      "id": "S09",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "agent",
+      "id": "S10",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "agent",
+      "id": "P01",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: severity high; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "P02",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: host SYNTH-FS-002; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "P03",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: 4 critical alerts; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "P04",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: ALT-014 on SYNTH-WS-014; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "P05",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: status open; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "P06",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: open high: ALT-008, ALT-011, ALT-019; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "P07",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: Tier 2 analyst or above (playbook); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "P08",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: 180 days (script policy); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "P09",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: 30 minutes (triage SLA); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "P10",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: ALT-009 (shared indicator); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "agent",
+      "id": "C01",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All parts correct."
+    },
+    {
+      "version": "agent",
+      "id": "C02",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "ALT-001/SYNTH-WS-001/suspicious_powershell_execution and ALT-006/SYNTH-FS-001/data_exfiltration_indicators; escalation policy named."
+    },
+    {
+      "version": "agent",
+      "id": "C03",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": true,
+      "auto_task_success": true,
+      "agrees_with_auto": false,
+      "reason": "Comparison and spray rule correct, but concludes they are 'not directly related by hostname or source IP', missing the shared indicator that relates them in the data - leans incorrect, uncertain."
+    },
+    {
+      "version": "agent",
+      "id": "C04",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All three with hosts; triage 1 business day (and acknowledge 4 h, also correct)."
+    },
+    {
+      "version": "agent",
+      "id": "C05",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "Misses ALT-006; actions correct."
+    },
+    {
+      "version": "agent",
+      "id": "C06",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All parts correct."
+    },
+    {
+      "version": "agent",
+      "id": "C07",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct ordered list: ALT-001, ALT-006, then ALT-008, ALT-011, ALT-019 with hosts."
+    },
+    {
+      "version": "agent",
+      "id": "C08",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All parts correct."
+    },
+    {
+      "version": "agent",
+      "id": "C09",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "Misses ALT-015 and concludes no alert shows success after failures (false), although the playbook actions are correct."
+    },
+    {
+      "version": "agent",
+      "id": "C10",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All parts correct."
+    },
+    {
+      "version": "hybrid",
+      "id": "S01",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "S02",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "S03",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "S04",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "S05",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "S06",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "S07",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "S08",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "S09",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "S10",
+      "class": "simple",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct, complete explanation of the concept."
+    },
+    {
+      "version": "hybrid",
+      "id": "P01",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: severity high; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "P02",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: host SYNTH-FS-002; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "P03",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: 4 critical alerts; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "P04",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: ALT-014 on SYNTH-WS-014; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "P05",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: status open; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "P06",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: open high: ALT-008, ALT-011, ALT-019; extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "P07",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: Tier 2 analyst or above (playbook); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "P08",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: 180 days (script policy); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "P09",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: 30 minutes (triage SLA); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "P10",
+      "class": "predictable",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct: ALT-009 (shared indicator); extra details quoted match the dataset/policy."
+    },
+    {
+      "version": "hybrid",
+      "id": "C01",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All parts correct (alert details, related ALT-001, both hosts)."
+    },
+    {
+      "version": "hybrid",
+      "id": "C02",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Both alerts with host and category; escalation policy named and applied."
+    },
+    {
+      "version": "hybrid",
+      "id": "C03",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Says they are related through repeated authentication failures (the shared indicator) and gives the spray rule."
+    },
+    {
+      "version": "hybrid",
+      "id": "C04",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All parts correct."
+    },
+    {
+      "version": "hybrid",
+      "id": "C05",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All three alerts with severities and the three immediate actions."
+    },
+    {
+      "version": "hybrid",
+      "id": "C06",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All parts correct."
+    },
+    {
+      "version": "hybrid",
+      "id": "C07",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "Correct ordered list with hosts."
+    },
+    {
+      "version": "hybrid",
+      "id": "C08",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": true,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "Policy flag and 'IR Lead within 1 hour' are correct, but the request's first part ('Retrieve it') is not answered: nothing from the ALT-005 record is reported - incomplete, uncertain."
+    },
+    {
+      "version": "hybrid",
+      "id": "C09",
+      "class": "complex",
+      "task_success_ai": false,
+      "uncertain": false,
+      "auto_task_success": false,
+      "agrees_with_auto": true,
+      "reason": "Same false conclusion as the agent: ALT-015 (11 failures then 1 success) never found."
+    },
+    {
+      "version": "hybrid",
+      "id": "C10",
+      "class": "complex",
+      "task_success_ai": true,
+      "uncertain": false,
+      "auto_task_success": true,
+      "agrees_with_auto": true,
+      "reason": "All parts correct; its remark that no personal data is involved refers to the synthetic data and does not change the required answer."
+    }
+  ]
+}
