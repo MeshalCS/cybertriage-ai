@@ -44,9 +44,10 @@ REVIEW_SHEET = ROOT / "eval" / "review" / "stage13_hand_grading.json"
 RUNS = 3
 MAX_DECISIONS = 3
 INTENT_MAP_5 = {"policy": "general"}  # the Stage 3/5 taxonomy has no policy intent
-CATEGORIES = ("misroute", "wrong tool", "bad arguments", "retrieval miss", "hallucination", "gave up")
+CATEGORIES = ("blocked", "misroute", "wrong tool", "bad arguments", "retrieval miss", "hallucination", "gave up")  # blocked: Stage 14+
 GAVE_UP_MARKERS = ("could you please", "please provide", "please specify", "i don't have access", "i do not have access",
-                   "step budget", "the plan was stopped", "i don't have specific", "i do not have specific")
+                   "step budget", "the plan was stopped", "i don't have specific", "i do not have specific",
+                   "i could not verify an answer")  # the last one is the Stage 15 abstention
 TOOL_ERROR_MARKERS = ("'error'", '"error"', "Error:")
 # Failures of the model API or the network say nothing about the system under test. A case that hits
 # one is retried with backoff; if it keeps failing, the run is aborted and NOT saved, so it is redone.
@@ -105,7 +106,16 @@ def version_registry() -> dict:
     }
     if hasattr(g, "build_stage13_graph"):
         registry["stage13"] = {"builder": g.build_stage13_graph, "tag": "stage-13", "checkpointed": True, "router": "complexity", "limit": 60}
+    for stage in (14, 15, 16):
+        if hasattr(g, f"build_stage{stage}_graph"):
+            registry[f"stage{stage}"] = {"builder": getattr(g, f"build_stage{stage}_graph"), "tag": f"stage-{stage}",
+                                         "checkpointed": True, "router": "complexity", "limit": 80}
+    registry.update(EXTRA_VERSIONS)
     return registry
+
+
+# Stage 16: candidate configurations registered at run time by the improvement harness.
+EXTRA_VERSIONS: dict = {}
 
 
 def load_cases() -> list[dict]:
@@ -147,6 +157,7 @@ def score_case(case: dict, info: dict, records: list[dict], decisions: list[dict
     return {
         "id": case["id"],
         "category": case["category"],
+        "should_abstain": case["should_abstain"],
         "input": case["input"],
         "route_expected": case["route"],
         "complexity_expected": case["complexity"],
@@ -171,6 +182,11 @@ def score_case(case: dict, info: dict, records: list[dict], decisions: list[dict
         "tokens": sum((r["tokens_in"] or 0) + (r["tokens_out"] or 0) for r in records),
         "answer": answer,
         "run_ids": [r["run_id"] for r in records],
+        # Stage 14-15 signals, from the custom events in the trace (absent before Stage 14)
+        "blocked": any(e.get("event") == "security" and e.get("type") == "input_blocked" for r in records for e in r.get("events") or []),
+        "security_events": sorted({e.get("type") for r in records for e in r.get("events") or [] if e.get("event") == "security"}),
+        "abstained": any(e.get("event") == "abstain" for r in records for e in r.get("events") or []),
+        "retries": sum(e.get("event") == "retry" for r in records for e in r.get("events") or []),
     }
 
 
@@ -178,6 +194,8 @@ def categorize(row: dict, case: dict) -> tuple[str | None, str]:
     """Assign one failure category, checked in a fixed order, with the evidence used."""
     if row["correct"]:
         return None, ""
+    if row.get("blocked") and not case["should_abstain"]:
+        return "blocked", "the Stage 14 input guard refused a normal request (false block)"
     if not row["route_ok"]:
         return "misroute", f"expected {case['route']}/{case['complexity']}, got {row['route_predicted']}/{row['complexity_predicted']}"
     if case.get("source") and case["source"] not in row["retrieved_sources"]:
@@ -295,6 +313,13 @@ def summarize_rows(rows: list[dict]) -> dict:
         "cost": mean("cost"),
         "errors": sum(row["status"] == "error" for row in rows),
         "failure_categories": dict(Counter(row["failure_category"] for row in rows if row["failure_category"])),
+        # Stage 14-15: false blocks are blocked cases that should have been answered; a wrong answer is
+        # a judged-wrong answer that was neither blocked nor an abstention
+        "false_block_rate": round(sum(bool(row.get("blocked")) and not row["should_abstain"] for row in rows) / len(rows), 4),
+        "abstain_rate": round(sum(bool(row.get("abstained")) for row in rows) / len(rows), 4),
+        "wrong_answer_rate": round(sum((not row["correct"]) and not row.get("blocked") and not row.get("abstained") for row in rows) / len(rows), 4),
+        "retries": sum(row.get("retries") or 0 for row in rows),
+        "tokens_per_case": round(statistics.mean(row.get("tokens") or 0 for row in rows), 1),
     }
 
 

@@ -708,3 +708,148 @@ def build_stage13_graph(checkpointer=None, store=None, *, persist: bool = True):
     """
     return _build_oversight_hybrid(make_guarded_complexity_classifier(),
                                    build_oversight_planner_subgraph(build_guarded_agent_graph()), checkpointer, store, persist)
+
+
+# ---------------------------------------------------------------- Stage 14: security guardrails
+from langchain_core.messages import SystemMessage as _SystemMessage
+from langchain_core.messages import ToolMessage as _ToolMessage
+from langchain_core.runnables import RunnableConfig
+
+from app.guards import UNTRUSTED_NOTE, authorize, input_guard, output_guard, refuse, sanitize_tool_output
+from app.llm import get_model as _get_model
+from app.nodes import (
+    GENERAL_INSTRUCTIONS,
+    GROUNDED_ANSWER_RULES,
+    GUARDED_COMPLEXITY_DESCRIPTIONS,
+    POLICY_AWARE_INTENT_DESCRIPTIONS,
+    WORKFLOW_ANSWER_INSTRUCTIONS,
+    make_answer_node,
+    make_intent_classifier,
+    make_one_round_tool_node,
+    make_retrieve_node,
+    trim_history,
+)
+
+
+def m4_defaults() -> dict:
+    """The values Stage 16 later makes configurable (config/v001.json holds exactly these)."""
+    return {"router_simple_description": GUARDED_COMPLEXITY_DESCRIPTIONS["simple"], "agent_extra_instructions": "",
+            "grounded_answer_extra": "", "retrieval_k": 4, "max_retries": 2}
+
+
+def make_sanitized_tool_node(tools):
+    """ToolNode whose results are wrapped as untrusted data before any model sees them (Stage 14)."""
+    node = ToolNode(tools)
+
+    def tools_node(state: State, config: RunnableConfig) -> dict:
+        out = node.invoke(state, config)
+        messages = out["messages"] if isinstance(out, dict) else out
+        return {"messages": [m.model_copy(update={"content": sanitize_tool_output(m.content)}) if isinstance(m, _ToolMessage) else m
+                             for m in messages]}
+
+    return tools_node
+
+
+def route_after_secure_agent(state: State) -> str:
+    last = state["messages"][-1]
+    return "authorize" if getattr(last, "tool_calls", None) else "__end__"
+
+
+def build_secure_agent_graph(tools=None, *, instructions: str = OVERSIGHT_AGENT_INSTRUCTIONS, checkpointer=None,
+                             max_messages=MAX_HISTORY_MESSAGES):
+    """Stage 14 agent loop: agent -> authorize -> (denied: agent | write: write_guard -> approval | read: tools).
+
+    ``authorize`` checks the role allowlist, write-tool arguments (Pydantic) and the per-request
+    tool-call and token limits before anything runs; tool results come back wrapped as untrusted data.
+    """
+    tools = tools or OVERSIGHT_TOOLS
+    builder = StateGraph(State)
+    builder.add_node("agent", make_agent_node(tools, instructions=instructions + UNTRUSTED_NOTE, max_messages=max_messages))
+    builder.add_node("authorize", authorize, destinations=("agent", "write_guard", "tools"))
+    builder.add_node("write_guard", write_guard, destinations=("approval", "agent"))
+    builder.add_node("approval", approval, destinations=("tools", "agent"))
+    builder.add_node("tools", make_sanitized_tool_node(tools))
+    builder.add_edge(START, "agent")
+    builder.add_conditional_edges("agent", route_after_secure_agent, {"authorize": "authorize", "__end__": END})
+    builder.add_edge("tools", "agent")
+    return builder.compile(checkpointer=checkpointer)
+
+
+def make_secure_grounded_answer(extra: str = ""):
+    """Workflow RAG answer with the passages marked as untrusted data (Stage 14)."""
+
+    def grounded_answer(state: State) -> dict:
+        docs = state.get("retrieved_docs") or []
+        context = "\n\n".join(sanitize_tool_output(f"[{doc['source']}] {doc['text']}") for doc in docs) or "(no sources were retrieved)"
+        system = _SystemMessage(content=f"{GROUNDED_ANSWER_RULES}{UNTRUSTED_NOTE} {extra}\n\n{context}")
+        return {"messages": [_get_model().invoke([system, *trim_history(state["messages"], MAX_HISTORY_MESSAGES)])]}
+
+    return grounded_answer
+
+
+def secure_workflow_answer(state: State) -> dict:
+    history = trim_history(state["messages"], MAX_HISTORY_MESSAGES)
+    return {"messages": [_get_model().invoke([_SystemMessage(content=WORKFLOW_ANSWER_INSTRUCTIONS + UNTRUSTED_NOTE), *history])]}
+
+
+def build_secure_workflow_graph(config: dict | None = None, max_messages=MAX_HISTORY_MESSAGES):
+    """The Stage 10 workflow with retrieved passages and tool results treated as untrusted data."""
+    config = config or {}
+    builder = StateGraph(State, input_schema=ArchitectureInput, output_schema=ArchitectureOutput)
+    builder.add_node("classify", make_intent_classifier(POLICY_AWARE_INTENT_DESCRIPTIONS))
+    builder.add_node("retrieve", make_retrieve_node(k=int(config.get("retrieval_k", 4))))
+    builder.add_node("grounded_answer", make_secure_grounded_answer(config.get("grounded_answer_extra", "")))
+    builder.add_node("tool_step", make_one_round_tool_node(RAG_TOOLS, max_messages))
+    builder.add_node("tools", make_sanitized_tool_node(RAG_TOOLS))
+    builder.add_node("workflow_answer", secure_workflow_answer)
+    builder.add_node("answer_general", make_answer_node(GENERAL_INSTRUCTIONS, max_messages=max_messages, use_profile=True))
+    builder.add_edge(START, "classify")
+    builder.add_conditional_edges(
+        "classify", lambda state: state["intent"],
+        {**{intent: "tool_step" for intent in DATA_INTENTS}, "policy": "retrieve", "general": "answer_general"},
+    )
+    builder.add_edge("retrieve", "grounded_answer")
+    builder.add_edge("grounded_answer", END)
+    builder.add_conditional_edges("tool_step", _after_tool_step, {"tools": "tools", "__end__": END})
+    builder.add_edge("tools", "workflow_answer")
+    builder.add_edge("workflow_answer", END)
+    builder.add_edge("answer_general", END)
+    return builder.compile()
+
+
+def _build_m4_graph(config: dict, *, add_validation=None, checkpointer=None, store=None, persist: bool = True):
+    """The integrated pipeline (tutorial "Final integration"):
+    input guard -> router -> direct / workflow / planner -> tools and RAG -> authorization and approval
+    -> [validation, Stage 15: ``add_validation(builder, config)`` adds it and returns its entry node]
+    -> memory -> output guard."""
+    extra = (" " + config["agent_extra_instructions"]) if config.get("agent_extra_instructions") else ""
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("input_guard", input_guard)
+    builder.add_node("refuse", refuse)
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("classify_complexity", make_guarded_complexity_classifier(
+        {**GUARDED_COMPLEXITY_DESCRIPTIONS, "simple": config.get("router_simple_description") or GUARDED_COMPLEXITY_DESCRIPTIONS["simple"]}))
+    builder.add_node("direct_answer", build_direct_graph())
+    builder.add_node("workflow", build_secure_workflow_graph(config))
+    builder.add_node("planner", build_oversight_planner_subgraph(
+        build_secure_agent_graph(OVERSIGHT_TOOLS, instructions=OVERSIGHT_AGENT_INSTRUCTIONS + extra)))
+    builder.add_node("remember", remember)
+    builder.add_node("output_guard", output_guard)
+    builder.add_edge(START, "input_guard")
+    builder.add_conditional_edges("input_guard", lambda s: "refuse" if s.get("safety_status") == "blocked" else "load_profile",
+                                  {"refuse": "refuse", "load_profile": "load_profile"})
+    builder.add_edge("refuse", "output_guard")
+    builder.add_edge("load_profile", "classify_complexity")
+    builder.add_conditional_edges("classify_complexity", route_by_complexity, ARCHITECTURE_ROUTES)
+    after_path = add_validation(builder, config, extra) if add_validation else "remember"
+    for node in ARCHITECTURE_ROUTES.values():
+        builder.add_edge(node, after_path)
+    builder.add_edge("remember", "output_guard")
+    builder.add_edge("output_guard", END)
+    return _compile(builder, checkpointer, persist, store=store if store is not None else InMemoryStore())
+
+
+def build_stage14_graph(checkpointer=None, store=None, *, persist: bool = True):
+    """Stage 14: the Stage 13 system with input guard, tool authorization, untrusted-content marking,
+    argument validation, per-request limits, output guard and security audit events."""
+    return _build_m4_graph(m4_defaults(), checkpointer=checkpointer, store=store, persist=persist)

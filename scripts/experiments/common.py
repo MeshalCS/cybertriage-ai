@@ -120,6 +120,16 @@ def sum_usage(rows: list[dict]) -> dict:
 
 
 def append_ledger(stage: int, results_file: str, usage: dict, note: str = "") -> None:
+    """Add one run's measured usage. A file lock makes it safe for experiments running in parallel."""
+    import fcntl
+
+    LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(LEDGER_PATH.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        _append_ledger_locked(stage, results_file, usage, note)
+
+
+def _append_ledger_locked(stage: int, results_file: str, usage: dict, note: str) -> None:
     ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8")) if LEDGER_PATH.is_file() else {
         "description": "Measured API usage of M2/M3 live experiments (from usage_metadata; not estimated).",
         "entries": [],

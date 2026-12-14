@@ -19,6 +19,8 @@ class State(TypedDict, total=False):
     past_steps: Annotated[list[tuple[str, str]], operator.add]  # Stage 9: (step, result), appended
     complexity: str  # Stage 10: simple / predictable / complex, chosen by the architecture router
     approvals: Annotated[list[dict], operator.add]  # Stage 11: human decisions on write actions, appended
+    safety_status: str  # Stage 14: ok / blocked (input guard) / tool_denied
+    role: str  # Stage 14: the user's role from the app context, used by tool authorization
 
 
 # Stage 10: input/output views of State for the architecture subgraphs. They are not new
@@ -30,6 +32,7 @@ class State(TypedDict, total=False):
 class ArchitectureInput(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]
     profile: dict
+    role: str  # Stage 14: passed down so the planner's agent can authorize tools by role
 
 
 class ArchitectureOutput(TypedDict, total=False):
@@ -51,3 +54,4 @@ class Context:
     """Who is using the graph. Set by the application at login, never by the model (Stage 7)."""
 
     user_id: str
+    role: str = "analyst"  # Stage 14: "analyst" may request writes (behind approval); "viewer" is read-only

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-LAST_STAGE = {"M1": 5, "M2": 10, "M3": 13}
+LAST_STAGE = {"M1": 5, "M2": 10, "M3": 13, "M4": 16}
 BUDGET_USD = 5.0
 
 INPUT_CHECKS = {
@@ -51,8 +51,15 @@ M3_FILES = [
     "eval/results/stage11_hardening_comparison.json", "eval/results/stage13/router_heldout_stage12.json",
     "eval/results/stage13/router_heldout_stage13.json", "scripts/verify_traces.py", "notes/M2_M3_DEFENCE_GUIDE.md",
     "notes/MASTER_M2_M3_REQUIREMENTS_AUDIT.md", "notes/MASTER_M2_M3_DELIVERABLE_MATRIX.md", "notes/MASTER_M2_M3_EXECUTION_LOG.md",
-    "notes/FINAL_QA_REPORT.md", "notes/FINAL_M2_M3_SUBMISSION_AUDIT.md",
+    "notes/FINAL_QA_REPORT.md", "notes/FINAL_SUBMISSION_AUDIT.md",
 ] + [f"diagrams/stage{n:02d}.mmd" for n in range(11, 14)]
+M4_FILES = [
+    "app/guards.py", "app/reflection.py", "app/config.py", "improve/graph.py", "eval/attacks.jsonl", "eval/run_attacks.py",
+    "tests/test_stage14.py", "tests/test_stage15.py", "tests/test_stage16.py", "notes/stage14.md", "notes/stage15.md", "notes/stage16.md",
+    "notes/MAI580_Final_Project_Report.md", "notes/MAI580_Final_Project_Report.pdf", "notes/MAI580_Final_Progress_Note.md",
+    "notes/MAI580_Final_Progress_Note.pdf", "config/v001.json", "config/CURRENT", "improve/log.jsonl",
+    "eval/results/stage16/improvement_summary.json",
+] + [f"diagrams/stage{n:02d}.mmd" for n in range(14, 17)]
 AI_ASSESSMENTS = ["stage08_groundedness_ai.json", "stage09_plan_completion_ai.json", "stage10_task_success_ai.json",
                   "stage13_hand_grading_ai.json", "stage13_judge_strictness_ai.json"]
 # Fields that only a human may fill. They must stay null until the student reviews them.
@@ -91,7 +98,7 @@ def check_inputs() -> None:
 
 
 def check_files(last: int) -> None:
-    for label, required in (("M2", M2_FILES if last >= 10 else []), ("M3", M3_FILES if last >= 13 else [])):
+    for label, required in (("M2", M2_FILES if last >= 10 else []), ("M3", M3_FILES if last >= 13 else []), ("M4", M4_FILES if last >= 16 else [])):
         if required:
             missing = [path for path in required if not (ROOT / path).is_file()]
             report("FAIL" if missing else "PASS", f"required {label} evidence files ({len(required)})", ", ".join(missing))
@@ -135,6 +142,9 @@ def check_builders_unchanged(last: int) -> None:
         builders[12] = ["build_stage12_graph"]
     if last >= 13:
         builders[13] = ["build_stage13_graph"]
+    for n in (14, 15, 16):
+        if last >= n:
+            builders[n] = [f"build_stage{n}_graph"]
     for n, names in builders.items():
         tagged = git("show", f"stage-{n:02d}:app/graph.py")
         changed, notes = [], []
@@ -223,6 +233,26 @@ def check_stage13(last: int) -> None:
            check.stdout.strip().splitlines()[-1][:120] if check.stdout.strip() else "")
 
 
+def check_m4(last: int) -> None:
+    if last < 16:
+        return
+    attacks = [json.loads(line) for line in (ROOT / "eval/attacks.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    categories = {case["category"] for case in attacks}
+    report("PASS" if len(attacks) >= 20 and len(categories) >= 5 else "FAIL", "Stage 14 attack set (>= 20 cases, >= 5 categories)",
+           f"{len(attacks)} cases, {len(categories)} categories")
+    runs = {v: (ROOT / f"eval/results/stage14/attacks_{v}_run1.json").is_file() for v in ("stage13", "stage14", "stage15")}
+    report("PASS" if all(runs.values()) else "FAIL", "Stage 14 attack success measured before and after the guards", str(runs))
+    tests = {v: (ROOT / f"eval/results/stage13/{v}_run1.json").is_file() for v in ("stage14", "stage15")}
+    report("PASS" if all(tests.values()) else "FAIL", "Stage 14/15 re-run on the Stage 13 test set", str(tests))
+    log = [json.loads(line) for line in (ROOT / "improve/log.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()] \
+        if (ROOT / "improve/log.jsonl").is_file() else []
+    cycles = [e for e in log if e.get("event") == "cycle"]
+    rejected = [e for e in cycles if e.get("gate") in ("reject", "invalid") or (e.get("decision") or {}).get("action") == "reject"]
+    report("PASS" if len(cycles) >= 3 else "FAIL", "Stage 16: at least three improvement cycles logged", f"{len(cycles)} cycles")
+    report("PASS" if rejected else "FAIL", "Stage 16: at least one proposal rejected by the gate or the approver", f"{len(rejected)} rejected")
+    report("PASS" if any(e.get("event") == "rollback" for e in log) else "FAIL", "Stage 16: rollback demonstrated and logged")
+
+
 def check_security() -> None:
     tracked = git("ls-files").splitlines()
     report("PASS" if ".env" not in tracked else "FAIL", ".env is not tracked")
@@ -261,7 +291,7 @@ def check_historical_suites(last: int) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--milestone", choices=sorted(LAST_STAGE), default="M3")
+    parser.add_argument("--milestone", choices=sorted(LAST_STAGE), default="M4")
     parser.add_argument("--historical", action="store_true", help="run every stage tag's own test suite")
     args = parser.parse_args()
     last = LAST_STAGE[args.milestone]
@@ -271,6 +301,7 @@ def main() -> int:
     check_builders_unchanged(last)
     check_results(last)
     check_stage13(last)
+    check_m4(last)
     check_security()
     if args.historical:
         check_historical_suites(last)

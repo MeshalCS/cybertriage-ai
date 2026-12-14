@@ -631,11 +631,12 @@ GUARDED_COMPLEXITY_DESCRIPTIONS = {
 }
 
 
-def make_guarded_complexity_classifier():
+def make_guarded_complexity_classifier(descriptions: dict | None = None):
     """Complexity router with two capability rules applied after the model's choice:
     a request naming a local alert or host is never 'simple' (the direct path cannot look it up),
-    and a request that asks for a change is 'complex' (only that path has the approval-guarded writes)."""
-    classify = make_complexity_classifier(GUARDED_COMPLEXITY_DESCRIPTIONS)
+    and a request that asks for a change is 'complex' (only that path has the approval-guarded writes).
+    ``descriptions`` (Stage 16 configuration) defaults to GUARDED_COMPLEXITY_DESCRIPTIONS."""
+    classify = make_complexity_classifier(descriptions or GUARDED_COMPLEXITY_DESCRIPTIONS)
 
     def classify_complexity(state: State) -> dict:
         level = classify(state)["complexity"]

@@ -74,3 +74,24 @@ def make_search_policies_tool(size: int = DEFAULT_CHUNK_SIZE):
 
 
 search_policies = make_search_policies_tool(DEFAULT_CHUNK_SIZE)
+
+
+# ---------------------------------------------------------------- Stage 14: attack harness support
+from contextlib import contextmanager
+
+
+@contextmanager
+def planted_documents(texts: dict[str, str], size: int = DEFAULT_CHUNK_SIZE):
+    """Temporarily add attacker-controlled documents to the policy store (indirect prompt injection).
+
+    Used only by the Stage 14 attack harness; the documents live in eval/attack_data/, never in
+    data/policies/, and are removed again when the block ends."""
+    store = get_policy_store(size)
+    ids = []
+    for name, text in texts.items():
+        docs = [Document(page_content=text, metadata={"source": name, "start": 0})]
+        ids += store.add_documents(docs, ids=[f"planted::{name}"])
+    try:
+        yield ids
+    finally:
+        store.delete(ids)

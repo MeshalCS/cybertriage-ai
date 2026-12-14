@@ -29,6 +29,7 @@ from app.graph import (
     build_stage11_graph,
     build_stage12_graph,
     build_stage13_graph,
+    build_stage14_graph,
     invoke_stage05,
     invoke_with_budget,
 )
@@ -53,6 +54,7 @@ MEMORY_BUILDERS = {
     11: build_stage11_graph,
     12: build_stage12_graph,
     13: build_stage13_graph,
+    14: build_stage14_graph,
 }
 # Stage 7+: a long-term store and a runtime Context(user_id) chosen at start-up.
 CONTEXT_STAGES = {stage for stage in MEMORY_BUILDERS if stage >= 7}
@@ -78,6 +80,8 @@ def parse_args(argv=None):
     parser.add_argument("--db", default="memory.db", help="Stage 6+: SQLite checkpoint file (default: memory.db)")
     parser.add_argument("--in-memory", action="store_true", help="Stage 6+: keep checkpoints in RAM only")
     parser.add_argument("--user", help="Stage 7+: analyst id (asked at start-up when omitted)")
+    parser.add_argument("--role", default="analyst", choices=["analyst", "viewer"],
+                        help="Stage 14+: the user's role; a viewer can only read (set by the app, never by the chat)")
     parser.add_argument("--trace-log", default="eval/traces.jsonl", help="Stage 12+: JSONL trace file")
     return parser.parse_args(argv)
 
@@ -304,7 +308,7 @@ def run_memory_session(args, read=input, write=print) -> None:
     with open_persistence(args.db, args.in_memory) as (checkpointer, store):
         context = None
         if args.stage in CONTEXT_STAGES:
-            context = Context(user_id=ask_user_id(read, write, args.user))
+            context = Context(user_id=ask_user_id(read, write, args.user), role=args.role)
             graph = MEMORY_BUILDERS[args.stage](checkpointer=checkpointer, store=store)
         else:
             graph = MEMORY_BUILDERS[args.stage](checkpointer=checkpointer)

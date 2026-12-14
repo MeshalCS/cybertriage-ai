@@ -8,3 +8,4 @@ __pycache__/
 *.db-*
 var/
 eval/traces.jsonl
+eval/results/cost_ledger.lock
