@@ -22,9 +22,22 @@ Per run, `eval/results/stageNN_live_<UTC>.json` stores the input, the answer, th
 |---|---|---|
 | Automatic substring checks against facts from `data/alerts.json` / `data/policies/`, written before the run | recall (S6, S7), facts and citations (S8), part completion (S9), task success (S10) | code; reported as "auto" |
 | Exact checks on stored data | stored profile (S7), retrieved sources and hit@4 (S8), routed intent/complexity | code |
-| Human judgement | groundedness (S8), unchecked parts (S9), task success confirmation (S10) | **the student**; fields stay `null` until reviewed |
+| LLM judge (`gpt-4.1-mini`, structured `Verdict`, rubric fixed before the runs) | Stage 13 `correct` | code + model; strictness analysed (below) |
+| AI-assisted assessment (Claude Code reads each answer against the data) | the same items as the human fields; S13 judge check | **not a human judgement**; separate files in `eval/review/ai_assessment/`, labelled, with reasons and uncertain items |
+| Human judgement | groundedness (S8), unchecked parts (S9), task success confirmation (S10), hand grading of 20 answers (S13) | **the student**; fields stay `null` until reviewed |
 
 Automatic checks have known errors in both directions (for example a correct answer without the expected word, or a guessed range that contains the right number). Known cases are listed in each stage note. Checks are never edited after seeing results; corrections go into the student review fields. Agreement between two automatic methods is never reported as human validation.
+
+## Stage 13 additions (M3)
+
+- **Repeated runs:** 3 runs per version; the report gives mean ± sample SD and min–max, plus the number of cases whose verdict changed between runs. The fix is compared per case by majority verdict (fixed / broken).
+- **Validity rule for runs, fixed before any quality number was seen:** a run counts only if no case failed with an infrastructure error (API or network exception). Five runs hit by the Mac's sleep were archived unscored (`eval/results/stage13/invalid_infrastructure/README.md`). The harness now retries such a case (20/60/180 s) and aborts without saving if the error persists. Long runs use `caffeinate -i -s`.
+- **Failure categories** are assigned by code in a fixed order with the evidence (misroute → retrieval miss → bad arguments → wrong tool → gave up → hallucination). "Hallucination" is the residual category, meaning route, tools and retrieval were as expected but the judge said wrong. The AI-assisted strictness analysis shows it mostly holds omissions and judge errors.
+- **Choosing the fix** happened after the counts were known; the reasoning is recorded in `notes/stage13.md`.
+- **Overfitting control:** the fix was designed after seeing test-set failures, so the router was also evaluated alone on 58 held-out requests from Stages 8, 10 and 11, none of them in the test set (`scripts/experiments/router_heldout.py`). One held-out item (P15) was inspected while a deterministic rule was refined; it is disclosed and does not count as held-out evidence for that rule.
+- **Judge validation:** 20 answers sampled blind with a fixed seed (`random.Random(13)`, 5 per version). The student grades them; agreement and Cohen's kappa come from `scripts/review.py`. An AI-assisted grading of the same 20 was saved before agreement was computed. Its blindness is recorded per item: 10 blind, and 10 where the assessor had already seen the judge's verdicts. Agreement is reported for both groups.
+- **Isolation of side effects:** each evaluated run writes its mock actions to its own log, so the write guard's duplicate check never sees another run's writes.
+- **Provenance:** each result file records the git commit, the builder's stage tag, a hash of the test set and the model. The Stage 13 version ran from a working tree that was committed afterwards. `eval/results/stage13/stage13_provenance.json` shows that the committed files are byte-identical to the files that ran.
 
 ## Reproducing
 
@@ -32,7 +45,9 @@ Automatic checks have known errors in both directions (for example a correct ans
 source .venv/bin/activate
 python -m pytest -q                                   # deterministic suite, no API key needed
 python scripts/run_experiments.py --stage 8          # one live experiment (needs OPENAI_API_KEY)
-python scripts/validate_project.py --milestone M2 --historical
+python scripts/validate_project.py --milestone M3 --historical
+python eval/run_eval.py --report                     # Stage 13 report from the saved runs, no model calls
+python scripts/final_qa.py                           # every quality gate
 RUN_LIVE_TESTS=1 python -m pytest -m live -v          # opt-in tutorial-style live tests
 ```
 
@@ -44,3 +59,6 @@ Model outputs vary between runs even at temperature 0, so re-running gives simil
 - Small, self-authored test sets (8–30 cases per experiment) and a small synthetic corpus; the author also built the system.
 - Substring checks miss paraphrases and can be satisfied by guesses.
 - The policy corpus and alert data are synthetic, so retrieval is easier than on real documents.
+- Stage 13: the same model is both the agent and the judge, and the judge has no access to the data. It treats true details missing from the reference as invented, which lowers every version's score; it is not yet validated against the student's own grades.
+- Stage 13: three runs give a spread, not a confidence interval; differences of one or two cases out of 45 (2–4 points) are within run-to-run variation.
+- Stage 11 hardening: one run before and one after; the per-request changes are explained in the notes, but a single run cannot show a rate.

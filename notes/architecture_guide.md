@@ -1,6 +1,6 @@
-# CyberTriage AI — Architecture Guide (Stages 1–10)
+# CyberTriage AI — Architecture Guide (Stages 1–13)
 
-A map of the code for the defence. Each entry says what a component does, where it is, and why it is built that way. Stage 11–13 entries are added with M3.
+A map of the code for the defence. Each entry says what a component does, where it is, and why it is built that way.
 
 ## How the code is organised
 
@@ -8,15 +8,22 @@ A map of the code for the defence. Each entry says what a component does, where 
 |---|---|
 | `app/state.py` | The one `State` class (fields are only ever added), the `Context(user_id)` runtime context, and two subgraph I/O views |
 | `app/llm.py` | `get_model()`: the chat model, created once, temperature 0 |
-| `app/tools.py` | Five read-only tools over the synthetic alert dataset (M1) |
+| `app/tools.py` | Five read-only tools over the synthetic alert dataset (M1); two mocked write tools (Stage 11) |
+| `app/write_guard.py` | Stage 11 hardening: deterministic check of proposed writes against the analyst's request (no model call) |
 | `app/nodes.py` | Node functions and node factories, with the Stage 6+ code appended after the unchanged M1 code |
 | `app/rag.py` | Policy chunking, vector store, `retrieve_docs`, `search_policies` |
 | `app/planning.py` | Planner, executor, replanner |
-| `app/usage.py` | Callback that records every model call and tool call (tokens, latency, node) |
-| `app/graph.py` | All wiring: one builder per stage (`build_graph` = Stage 1 … `build_stage10_graph`), plus helpers |
+| `app/usage.py` | Callback that records every model call and tool call (tokens, latency, node, tool-output preview) |
+| `app/monitor.py` | `run_traced` (JSONL trace per run), `TraceCollector` (per-node timings), `emit` (custom events) |
+| `app/graph.py` | All wiring: one builder per stage (`build_graph` = Stage 1 … `build_stage13_graph`), plus `build_stage11_hardened_graph` and helpers |
 | `run.py` | Terminal runner for every stage |
 | `scripts/run_experiments.py` | `--stage N` runs a live experiment; Stage 6+ runners are in `scripts/experiments/stageNN.py` |
 | `scripts/validate_project.py` | Milestone validator (inputs, tags, unchanged builders, evidence, secrets, test suites) |
+| `eval/summary.py` | Summary of a trace log (error rate, p50/p95, cost, tools, routes, slowest node) |
+| `eval/run_eval.py`, `eval/testset.jsonl` | Stage 13 evaluation harness and its 45-case test set |
+| `scripts/review.py` | Builds the student review sheets; summarises them; judge agreement (`agreement-stage13`, and `agreement-stage13-ai` for the AI-assisted grades) |
+| `scripts/verify_traces.py` | Stage 12 verification: JSONL validity, per-run token arithmetic, no secrets or raw user ids, saved summary = recomputed summary |
+| `scripts/experiments/router_heldout.py` | Stage 13 fix check: the router alone on 58 requests that are not in the test set |
 
 **Why one builder per stage?** Every earlier architecture stays runnable and testable side by side, which the comparisons need (Stage 8 runs Stage 7 as the no-RAG baseline; Stage 13 evaluates the Stage 3, 5 and 10 versions). The validator checks that each historical builder is byte-identical to the one at its tag.
 
@@ -57,3 +64,34 @@ A map of the code for the defence. Each entry says what a component does, where 
 ## Measurement (all stages from 6)
 
 `app/usage.py`'s `UsageCollector` is a LangChain callback handler. It records every chat-model call (node, model, input/output/cached tokens, latency) and every tool call, including calls inside graphs invoked from a node. Cost = tokens × the list price checked on 2026-11-09 (gpt-4.1-mini: USD 0.40 input, 0.10 cached input, 1.60 output per million tokens). Totals are `None` if any call lacked usage data; nothing is estimated.
+
+## Stage 11 — human oversight
+
+- **Write tools** (`app/tools.py`): `update_alert_status` and `isolate_host`. They are mocked: they validate their arguments against the dataset, never modify `data/alerts.json`, and append each executed action, with the thread id, to `var/mock_actions.jsonl`. `WRITE_TOOLS` names them.
+- **`route_after_agent`** replaces `tools_condition`: no tool calls → end; any write tool → `approval`; read tools → `tools`.
+- **`approval`** (`app/nodes.py`) calls `interrupt({"question", "tool_calls"})`. The caller sees `result["__interrupt__"]` and resumes with `Command(resume={"action": ...})` on the same thread. Approve → `tools`. Edit → same message id with new arguments only, so `add_messages` replaces it. Reject or anything unknown → a "Rejected by analyst" `ToolMessage` per call → back to the agent. The node runs again from its first line on resume, so nothing with side effects comes before `interrupt()`. Decisions are appended to `state["approvals"]`.
+- **Where approval sits.** In the agent loop (`build_oversight_agent_graph`). In the hybrid (`build_stage11_graph`), write requests are classified `complex`, reach the planner, and the planner's executor runs that agent. The interrupt is raised three levels down and still reaches the caller. The direct and workflow paths have no write tools.
+- **`run.py`** asks approve / reject (with a reason) / edit (JSON arguments) and resumes. After a restart with `--thread`, it finds the pending approval in SQLite.
+- **Hardening: the write guard** (`app/write_guard.py`, node `write_guard`, `build_guarded_agent_graph`). The live experiment showed that the gate never failed, but the proposals did: the wrong action (W02), the wrong target (W06), and the same write from two plan steps (W03, W05, W10). Now `route_after_agent_guarded` sends a write batch to `write_guard` first. The guard reads the analyst's own words (the executor's "Original request: ..." line, else the last human message) with regular expressions and the dataset. It checks:
+  - the action: only an imperative "isolate" allows `isolate_host`; a status verb plus a status word allows `update_alert_status`;
+  - the target: a named alert or host, or one linked to it in the dataset, such as "the host that raised ALT-016";
+  - the status;
+  - "do not change" and advice-only wording, and questions ("Who must approve isolating…?", "Can a single analyst close…?"), which allow no write;
+  - repeats, against the thread's action log and within the batch.
+
+  If any call fails a check, no call in the batch runs. Each call gets a "Blocked before approval: … Do not substitute a different action or target; if the request is unclear, ask the analyst." message and goes back to the agent. If every call passes, the batch goes to the **unchanged** `approval` node: the guard removes bad proposals and never approves anything. The approval payload now also carries `request`, so the approver can compare the proposal with what was asked. `build_stage11_graph` is untouched (validated against its tag); `build_stage11_hardened_graph` differs only in the guard.
+
+## Stage 12 — monitoring
+
+- **`run_traced`** streams with `["updates", "custom", "values"]` and `subgraphs=True`, and writes one JSON line per run: route, complexity, nodes (with subgraph paths), node timings, model calls with tokens, tool calls with an output preview, custom events, latency, cost, status (`ok` / `interrupted` / `error`), approvals and answer. The user id is stored as a hash; prompts and keys are never logged.
+- **Events** (`emit`, which does nothing outside a graph): `retrieval`, `approval_requested`, `approval_decision`, `plan_created`, `step_executed`, `replan`, `plan_finished`.
+- **`eval/summary.py`** turns a log into the dashboard numbers. LangSmith needs only `LANGSMITH_TRACING=true` and a key in `.env` (not configured; `scripts/check_langsmith.py`).
+
+## Stage 13 — evaluation
+
+- **Test set** (`eval/testset.jsonl`, 45 cases): expected route (intent), expected complexity, expected tools (with acceptable alternatives), a reference answer, automatic checks, and flags for refusal cases and write requests.
+- **Harness** (`eval/run_eval.py`): `evaluate(version, run)` runs each case with `run_traced`. It handles approvals: approve if the case asks for a write, else reject. It scores `route_ok` (intent for Stages 3/5, with policy → general because their taxonomy has no policy intent; complexity and workflow intent for the hybrids), `tools_ok` (set of called tools; a workflow-RAG retrieval counts as `search_policies`), `extra_calls`, the LLM judge's `correct` (`Verdict(correct, reason)`), approvals, latency and cost. Each version runs 3 times; the report gives mean ± SD.
+- **Failure categories**, assigned in a fixed order with evidence: misroute → retrieval miss → bad arguments (tool returned an error) → wrong tool → gave up → hallucination.
+- **Judge validation**: a blind sheet of 20 answers for the student (`eval/review/stage13_hand_grading.json`); `scripts/review.py agreement-stage13` computes agreement and Cohen's kappa. An AI-assisted grading of the same 20 (labelled, with its blindness disclosed per item) is in `eval/review/ai_assessment/`; it is not a substitute for the student's grading.
+- **Per-run action log**: each evaluated run writes its mock actions to `eval/traces/stage13/<version>_run<k>_actions.jsonl`. The write guard's duplicate check can then never see writes from another run, or from an aborted attempt, which is moved to `aborted/`.
+- **The fix** (`build_stage13_graph`): `make_guarded_complexity_classifier`. The same structured router has a narrower `simple` description, whose list of "never simple" topics is the table of contents of the 13 policy documents. Two capability rules apply after the model answers. A request that names an alert or a host is never `simple`, because the direct path cannot look anything up. A change request is always `complex`, because only the planner path has the guarded write tools. The rules can only raise a level, never lower it. The planner uses the guarded agent.

@@ -1,6 +1,6 @@
 # M2/M3 Requirements Audit and Traceability Matrix (Stages 6–13)
 
-Audit date: 2026-11-09, written **before** any Stage 6–13 implementation (commit `79f4636`). The status column is updated as evidence is produced: Stages 6–10 updated after M2 (evidence in `notes/M2_final_audit.md`); Stages 11–13 are updated after M3 (`notes/M3_final_audit.md`).
+Audit date: 2026-11-09, written **before** any Stage 6–13 implementation (commit `79f4636`). The status column is updated as evidence is produced: Stages 6–10 updated after M2 (evidence in `notes/M2_final_audit.md`); Stages 11–13 updated after M3 (`notes/M3_final_audit.md`).
 
 ## 1. Sources inspected
 
@@ -32,7 +32,7 @@ Audit date: 2026-11-09, written **before** any Stage 6–13 implementation (comm
 
 ## 3. Stage matrix
 
-Legend for status: `NOT STARTED` → `IMPLEMENTED` → `TESTED` → `EXPERIMENT RECORDED` → `NEEDS STUDENT REVIEW` / `BLOCKED` / `PASS`.
+Legend for status: `NOT STARTED` → `IMPLEMENTED` → `TESTED` → `EXPERIMENT RECORDED` → `NEEDS STUDENT REVIEW` / `BLOCKED` / `PASS`. From M3, `REQUIRES GENUINE STUDENT JUDGEMENT` and `BLOCKED BY EXTERNAL ACCESS` replace the last two (same meaning).
 
 ### Stage 6 — Short-term memory (M2)
 
@@ -101,43 +101,45 @@ Legend for status: `NOT STARTED` → `IMPLEMENTED` → `TESTED` → `EXPERIMENT 
 
 ### Stage 11 — Human oversight (M3)
 
-| Item | Official requirement | Planned implementation and evidence | Status |
+| Item | Official requirement | Implementation and evidence | Status |
 |---|---|---|---|
-| Objective | "Pause the agent before risky actions and resume it after a human decision." | `approval` node with `interrupt()` in the agent loop | NOT STARTED |
-| Components | `interrupt()`, `Command(resume=...)`, `__interrupt__` | `route_after_agent` replaces `tools_condition`; `destinations=("tools","agent")` | NOT STARTED |
-| Task 1 | ≥1 domain write tool in `WRITE_TOOLS` | Mock `update_alert_status`, `isolate_host` (validated arguments; append-only mock action log; no real system) | NOT STARTED |
-| Task 2–3 | `route_after_agent`; approve / reject (reason) / edit handling in `run.py` | `run.py` interrupt loop | NOT STARTED |
-| Task 4 | Show the approval node re-runs on resume (print above `interrupt()` prints twice) | Test with captured output + experiment log | NOT STARTED |
-| Experiment | 10 requests that should trigger approval, 10 that should not: false approvals asked, missed approvals; stop during a pending approval, restart with `SqliteSaver`, resume | `eval/stage11_approval_requests.json`; two-process restart | NOT STARTED |
-| Tests | write action pauses and resumes; rejection message recorded | `tests/test_stage11.py` (+ approve, edit, read-only path, restart) | NOT STARTED |
-| Reflection | Why must the node be safe to re-run? Which tools need approval and who decides? What does the agent do after a rejection? | `notes/stage11.md` | NOT STARTED |
+| Objective | "Pause the agent before risky actions and resume it after a human decision." | `approval` node with `interrupt()` in the agent loop (`build_oversight_agent_graph`), used by the planner in `build_stage11_graph` | PASS |
+| Components | `interrupt()`, `Command(resume=...)`, `__interrupt__` | `route_after_agent` replaces `tools_condition`; `destinations=("tools","agent")` | PASS |
+| Task 1 | ≥1 domain write tool in `WRITE_TOOLS` | Mock `update_alert_status`, `isolate_host` (validated arguments; append-only mock action log) | PASS |
+| Task 2–3 | `route_after_agent`; approve / reject (reason) / edit handling in `run.py` | `run.py` terminal decider; `test_session_resolves_an_approval_with_its_decider` | PASS |
+| Task 4 | Show the approval node re-runs on resume | `test_approval_node_runs_again_on_resume`; restart experiment: one print per process | PASS |
+| Experiment | 10 requests that should trigger approval, 10 that should not; restart with `SqliteSaver` | `eval/results/stage11_live_20261109T100750Z.json`: 0 missed, 0 false approvals, restart OK | PASS |
+| Hardening (student's order) | Validate requested action and target, block mismatches and duplicates, regression tests, re-run, compare | `app/write_guard.py`, `tests/test_stage11_hardening.py` (25 tests), `eval/results/stage11_hardening_comparison.md` (wrong + duplicate executed writes 5 → 0) | PASS |
+| Tests | write action pauses and resumes; rejection message recorded | `tests/test_stage11.py` (12) + hardening tests | PASS |
+| Reflection | Why must the node be safe to re-run? Which tools need approval and who decides? What does the agent do after a rejection? | AI-assisted drafts in `notes/M3_progress_note.md`, `notes/stage11.md` | REQUIRES GENUINE STUDENT JUDGEMENT |
 
 ### Stage 12 — Monitoring (M3)
 
-| Item | Official requirement | Planned implementation and evidence | Status |
+| Item | Official requirement | Implementation and evidence | Status |
 |---|---|---|---|
-| Objective | "Make every run observable: route, nodes, tools, tokens, latency, cost, and errors." | `app/monitor.py` `run_traced` (+ callback collector, C-16) | NOT STARTED |
-| Components | `stream_mode=["updates","messages","custom"]`, `get_stream_writer`, `usage_metadata`, LangSmith | Custom events: retrieval, approvals, replans/step budget | NOT STARTED |
-| Task 1–2 | `run_traced` in `run.py` for every request; custom events for retrieval, approvals, retries | — | NOT STARTED |
-| Task 3 | LangSmith tracing on; find a run in the UI | **BLOCKED until the student adds `LANGSMITH_API_KEY`** (C-14) | BLOCKED |
-| Task 4 | `eval/summary.py`: runs, error rate, p50/p95 latency, mean cost, top 3 tools, route distribution | + slowest node, most expensive request | NOT STARTED |
-| Experiment | 30 Stage 10 requests through the hybrid; from traces only: slowest node, most expensive request, one failure explained | `eval/traces/stage12_*.jsonl` | NOT STARTED |
-| Tests | trace written with status, nodes, latency | `tests/test_stage12.py` (+ summary maths, interrupted run, cost) | NOT STARTED |
-| Reflection | Three numbers for a production dashboard? What must never be written to a trace log? | `notes/stage12.md` | NOT STARTED |
+| Objective | "Make every run observable: route, nodes, tools, tokens, latency, cost, and errors." | `app/monitor.py` `run_traced` (+ callback collector, C-16) | PASS |
+| Components | `stream_mode=[...]`, `get_stream_writer`, `usage_metadata`, LangSmith | Custom events: retrieval, approvals, plan lifecycle, `write_blocked` | PASS (LangSmith: see Task 3) |
+| Task 1–2 | `run_traced` in `run.py` for every request; custom events | `run.py` from Stage 12; `tests/test_stage12.py` | PASS |
+| Task 3 | LangSmith tracing on; find a run in the UI | `LANGSMITH_API_KEY` empty; `scripts/check_langsmith.py` exits 2 | BLOCKED BY EXTERNAL ACCESS |
+| Task 4 | `eval/summary.py`: runs, error rate, p50/p95, mean cost, top 3 tools, route distribution | + slowest node, most expensive request | PASS |
+| Experiment | 30 Stage 10 requests; from traces only: slowest node, most expensive request, one failure explained | `eval/traces/stage12_hybrid_20261109T101444Z.jsonl`, `notes/stage12.md` | PASS |
+| Verification (student's order) | Traces valid; summary agrees with raw data | `scripts/verify_traces.py` → `eval/results/trace_verification.json` | PASS |
+| Tests | trace written with status, nodes, latency | `tests/test_stage12.py` | PASS |
+| Reflection | Three dashboard numbers? What must never be written to a trace log? | AI-assisted drafts in `notes/M3_progress_note.md` | REQUIRES GENUINE STUDENT JUDGEMENT |
 
 ### Stage 13 — Evaluation (M3)
 
-| Item | Official requirement | Planned implementation and evidence | Status |
+| Item | Official requirement | Implementation and evidence | Status |
 |---|---|---|---|
-| Objective | "Measure quality and agent behaviour with a fixed test set, and turn failures into fixes." | `eval/testset.jsonl`, `eval/run_eval.py` | NOT STARTED |
-| Components | JSONL test set, trajectory metrics, LLM-as-judge, `langsmith.evaluate` (optional) | Judge with structured `Verdict`; LangSmith upload optional and blocked by C-14 | NOT STARTED |
-| Task 1 | ≥ 40 cases covering every route and every tool, incl. 5 refuse / "I don't know" cases | — | NOT STARTED |
-| Task 2 | `evaluate()` on Stage 3, 5 and 10 versions; tagged commits | Historical builders verified unchanged against their tags | NOT STARTED |
-| Task 3 | Grade 20 cases by hand; judge agreement | **Student task** (C-15); sheet + `eval/grade_by_hand.py` | NOT STARTED |
-| Task 4 | Each version 3 times; mean and spread | — | NOT STARTED |
-| Experiment | Failure analysis with categories (misroute, wrong tool, bad arguments, retrieval miss, hallucination, gave up) and counts; fix the largest category; re-run the full evaluation | Rule-based categoriser with evidence per case; before/after per-case comparison | NOT STARTED |
-| Tests | test set valid (≥ 40, required keys) | `tests/test_stage13.py` (+ coverage, harness with fakes, aggregation, agreement maths) | NOT STARTED |
-| Reflection | Which metric to trust least? Did a fix improve one metric and hurt another? Why run three times? | `notes/stage13.md` | NOT STARTED |
+| Objective | "Measure quality and agent behaviour with a fixed test set, and turn failures into fixes." | `eval/testset.jsonl`, `eval/run_eval.py` | PASS |
+| Components | JSONL test set, trajectory metrics, LLM-as-judge, `langsmith.evaluate` (optional) | Structured `Verdict` judge; LangSmith upload optional, not done (C-14) | PASS (optional part not done) |
+| Task 1 | ≥ 40 cases covering every route and every tool, incl. 5 refuse / "I don't know" | 45 cases; `test_testset_covers_every_route_tool_and_has_refusals` | PASS |
+| Task 2 | `evaluate()` on Stage 3, 5 and 10 versions; tagged commits | + Stage 12 and the fixed Stage 13; builders verified unchanged since their tags | PASS |
+| Task 3 | Grade 20 cases by hand; report judge agreement | Blind sheet `eval/review/stage13_hand_grading.json` (empty, for the student); AI-assisted grading, labelled, 19/20, κ = 0.89 | REQUIRES GENUINE STUDENT JUDGEMENT |
+| Task 4 | Each version 3 times; mean and spread | `eval/results/stage13/report.md` | PASS |
+| Experiment | Failure analysis with categories and counts; fix the largest category; re-run the full evaluation | Categories with evidence per case; misroute fixed (`build_stage13_graph`); 3-run re-evaluation, held-out router check | PASS |
+| Tests | test set valid (≥ 40, required keys) | `tests/test_stage13.py` (18), `tests/test_stage13_fix.py` | PASS |
+| Reflection | Which metric to trust least? Did a fix improve one metric and hurt another? Why run three times? | AI-assisted drafts in `notes/M3_progress_note.md`, `notes/stage13.md` | REQUIRES GENUINE STUDENT JUDGEMENT |
 
 ## 4. Cross-cutting requirements
 

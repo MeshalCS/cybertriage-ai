@@ -3,7 +3,7 @@
 **Project:** CyberTriage AI, a LangGraph alert-investigation agent over synthetic SOC data
 **Milestone:** M2, tutorial Stages 6–10 (due Fri 30 Oct 2026; this work is dated 9 Nov 2026)
 **Model for all live runs:** OpenAI `gpt-4.1-mini` (temperature 0), embeddings `text-embedding-3-small`; one run per experiment
-**Status:** technical work complete. Human-judged fields and reflection answers await student review (see `notes/M2_student_review_packet.md`).
+**Status:** technical work complete. The human-judged fields are empty and await the student. An AI-assisted assessment of the same items, which is not a human judgement, is in `eval/review/ai_assessment/` and §6a. The reflections are AI-assisted drafts for the student to confirm (see `notes/M2_student_review_packet.md`).
 
 ## 1. What M2 adds
 
@@ -70,7 +70,7 @@ The hybrid routed 29/30 requests to the intended architecture. Its routing made 
 ## 3. Cross-cutting findings
 
 1. **Routing is now the main error source.** Stage 8's misses and Stage 10's single failure mode were classification decisions, not retrieval or tool errors.
-2. **More architecture is not automatically better.** The planner and the hybrid cost more than the plain loop without a clear quality gain on these requests. These are negative results, honestly measured.
+2. **More architecture is not automatically better.** On the 30 Stage 10 requests the hybrid cost more than the plain loop without a clear quality gain. On the 8 long Stage 9 requests the AI-assisted assessment (§6a) found a gain for the planner (6/8 vs 4/8 complete) that the automatic check missed, at 2.2× the tokens. These are mixed results, reported as measured.
 3. **Missing tools produce confident wrong negatives.** With no category filter, every loop-based version missed critical alerts in C05 and C09 and then said no such alert existed.
 4. **Automatic checks need human review.** Citations can be present but unsupported (Stage 8), and substring checks produced at least one false positive and two false negatives (Stage 10).
 
@@ -83,7 +83,20 @@ The hybrid routed 29/30 requests to the intended architecture. Its routing made 
 
 ## 5. Limitations
 
-Single runs on small, self-authored sets; synthetic data; automatic scoring with known errors; human-judged fields pending; class labels and policy questions written by the system's author. Stage 13 (M3) adds repeated runs, an LLM judge validated against human grades, and a failure analysis.
+Single runs on small, self-authored sets; synthetic data; automatic scoring with known errors; human-judged fields pending (an AI-assisted assessment exists but is not a human judgement); class labels and policy questions written by the system's author. Stage 13 (M3) adds repeated runs, an LLM judge checked against a 20-item blind grading sheet, and a failure analysis.
+
+## 6a. AI-assisted assessment of the human-judged fields
+
+**Not a human judgement.** Claude Code read every answer against `data/alerts.json` and `data/policies/` and recorded a verdict and a reason per item in `eval/review/ai_assessment/stage08_groundedness_ai.json`, `stage09_plan_completion_ai.json` and `stage10_task_success_ai.json`. It marked uncertain items as such. The student's sheets are untouched.
+
+| Field | Version | Automatic | AI-assisted |
+|---|---|---:|---:|
+| S8 groundedness | Workflow RAG | 13/15 cited | 13/15 questions, 2/3 probes (N3 VPN answer ungrounded) |
+| | Agentic RAG | 14/15 cited | 14/15 questions, 3/3 probes (1 uncertain) |
+| S9 plan completion | ReAct loop / Planner | 4/8 / 4/8 | 4/8 / 6/8 |
+| S10 task success | Direct / Workflow / Agent / Hybrid | 11 / 26 / 27 / 28 of 30 | 10 / 26 / 27 / 28 of 30 |
+
+Disagreements with the automatic check: S9 planner L2 (the check looked for "prohibited" and missed "prohibits") and planner L8 (the check failed "alert facts"; the AI assessment counts it complete, uncertain, because the '11 failures' count is not stated); S10 direct P09 (false positive), agent S02 (false negative), agent C03 (passed automatically, failed by the AI assessment, uncertain). The Stage 10 ranking does not change.
 
 ## 6. AI assistance
 

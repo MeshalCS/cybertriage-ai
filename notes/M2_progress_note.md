@@ -2,7 +2,7 @@
 
 **CyberTriage AI** · Meshal · MAI 580 · repository `MeshalCS/cybertriage-ai`, tags `stage-06` … `stage-10`
 
-> **Draft status:** prepared with AI assistance from the recorded results. The reflection answers below are drafts: the student confirms or rewrites them, and fills the human-judged fields listed in `notes/M2_student_review_packet.md`, before submission. Remove this box when done.
+> **Draft status:** prepared with AI assistance (Claude Code) from the recorded results. The reflections below are **AI-assisted drafts written in the first person for the student to confirm or rewrite**. They state views and draw on the recorded experiments; they do not describe anything the student personally did. The human-judged fields are still empty. An AI-assisted assessment of the same items is reported separately below, and it is not a human judgement. See `notes/M2_student_review_packet.md`. Remove this box when done.
 
 ## What was built
 
@@ -41,17 +41,45 @@ Chunk size: hit@4 = 15/15 at 400, 800 and 1600; MRR 1.00 / 1.00 / 0.86. All miss
 
 Chart: `notes/figures/stage10_success_vs_cost.svg`. Hybrid routing 29/30. Agent vs hybrid differ by one or two requests (within the automatic check's known errors), while the hybrid costs 1.7× and takes 2.4× as long, because complex requests go to the planner.
 
-## Reflections (draft answers)
+## AI-assisted assessment of the human-judged fields (not a human judgement)
 
-**S6.1 What does a checkpoint contain?** A snapshot per super-step: every state channel's value, version counters that decide the next node, metadata (source, step) and the thread config with a parent link. That is why three turns produced 14 checkpoints and why any point can be inspected or resumed.
-**S6.2 Why not store long-lived facts in a thread?** A new thread starts empty (0/4 facts recalled), and trimming drops early facts even within a thread (the name was lost at turn 15). Facts in chat history cannot be looked up or corrected directly, and they make every prompt longer.
-**S7.1 Checkpointer vs store?** The checkpointer holds one conversation (messages, tool results, routing); the store holds facts about the analyst that must outlive conversations (role, reviewed alerts, preferences), keyed by user and correctable.
-**S7.2 Risk of writing memory every turn?** Cost (31% of tokens here), storing errors or injected "facts" that persist into every future thread (the false ALT-005 claim was stored until corrected), and whole-profile rewrites that can drop facts. Write on detected changes, validate fields, and keep an audit trail.
-**S7.3 Why must `user_id` come from context?** Chat text is untrusted. If the model chose the namespace, "I am analyst-b" would read or overwrite another analyst's profile; a test shows such a message still writes to the logged-in user.
-**S8.1 Workflow vs agentic RAG?** Workflow RAG is better when a question clearly needs policy and cost and predictability matter: 13/15 vs 14/15 cited, for 41% fewer tokens. Agentic RAG is better when the agent must decide whether and what to search, or combine policy with alert data. It also abstained on 3/3 unanswerable questions.
-**S8.2 Chunk size?** It did not change hit@4 on this small corpus (15/15 at every size). Larger chunks ranked the right file lower (MRR 0.86 at 1600) and doubled the context; the smallest chunks were as accurate and cheapest.
-**S8.3 Nothing relevant retrieved?** Say the policies do not cover it and do not fill the gap from general knowledge. The VPN example shows the prompt alone is not enough: an irrelevant passage was cited as support, so a relevance threshold or an evidence check is needed.
-**S9.1 Open-loop failure and the replanner?** A fixed plan runs as written even when results show it is wrong or incomplete. The replanner checks progress after each step and rewrites or ends the plan, but it is only as good as its own judgement: it ended three runs early and once accepted an answer without the related alert.
-**S9.2 Why does `past_steps` need a reducer and `plan` not?** `past_steps` is a log, so each step's result must be appended (`operator.add`). `plan` is the current remaining plan and is replaced each time. The appending reducer also meant the log had to be reset explicitly per request (`Overwrite([])`).
-**S10.1 Where did the hybrid lose?** On cost and latency for complex requests: the planner used 1.8× the agent's tokens and 3.1× its time for the same 8/10 success. It also paid one router call on every other request, and failed one request (C08) that the single architectures passed.
-**S10.2 Cost of a misroute?** Too simple risks wrong or incomplete answers (the workflow solved 6/10 complex requests, the direct LLM 0/10), which is the dangerous direction for a SOC. Too complex wastes about 19× the tokens and about 10 s for questions every architecture answers. The one observed misroute (C04 → workflow) still succeeded, at a third of the planner's cost.
+The automatic checks are substring checks. Claude Code read every answer against the dataset and policies (files in `eval/review/ai_assessment/`); the student's sheets in `eval/review/` are untouched.
+
+| Field | Version | Automatic | AI-assisted | Uncertain |
+|---|---|---:|---:|---:|
+| S8 groundedness (15 questions + 3 probes) | Workflow RAG | 13/15 cited | 13/15 + 2/3 | 0 |
+| | Agentic RAG | 14/15 cited | 14/15 + 3/3 | 1 |
+| S9 plan completion (8 requests) | ReAct loop | 4/8 | 4/8 | 1 |
+| | Planner | 4/8 | 6/8 | 1 |
+| S10 task success (30 requests) | Direct | 11/30 | 10/30 | 0 |
+| | Workflow | 26/30 | 26/30 | 1 |
+| | Agent | 27/30 | 27/30 | 1 |
+| | Hybrid | 28/30 | 28/30 | 1 |
+
+The only change to a conclusion is in S9. The automatic check under-counted the planner: it missed "prohibits" in L2 and failed L8 on a detail. On the AI-assisted reading the planner completed 6/8 requests (one uncertain) to the ReAct loop's 4/8, at 2.2× the tokens.
+
+## Reflections (AI-assisted drafts in the student's voice — confirm or rewrite)
+
+**S6.1 What does a checkpoint contain?** To me a checkpoint is a snapshot after each super-step: the value of every state channel, the version counters that decide which node runs next, metadata (source, step) and the thread config with a link to its parent. That explains why three turns produced 14 checkpoints, and why I can inspect or resume the graph at any point.
+
+**S6.2 Why not store long-lived facts in a thread?** A new thread starts empty: the Stage 6 experiment recalled 0 of 4 facts in a fresh thread. Trimming also drops early facts within a thread; the name from turn 1 was lost by turn 15. A fact buried in chat history cannot be looked up or corrected directly, and it makes every prompt longer. I would keep such facts in a store.
+
+**S7.1 Checkpointer vs store?** I see the checkpointer as the memory of one conversation (messages, tool results, routing). The store holds what must outlive conversations: who the analyst is, which alerts they reviewed, how they like answers. It is keyed by user and can be corrected.
+
+**S7.2 Risk of writing memory every turn?** Three risks stand out. The first is cost: the extractor used 31% of tokens. The second is that wrong or injected "facts" persist into every future thread; the false ALT-005 claim stayed stored until it was corrected. The third is that rewriting the whole profile can drop facts. I would write only on a detected change, validate the fields, and keep an audit trail.
+
+**S7.3 Why must `user_id` come from context?** Chat text is untrusted input. If the model chose the namespace, "I am analyst-b" could read or overwrite another analyst's profile. A test shows that such a message still writes to the logged-in user, which is what I want.
+
+**S8.1 Workflow vs agentic RAG?** I would use workflow RAG when a question clearly needs policy and cost and predictability matter: 13/15 correct citations against 14/15, for 41% fewer tokens. Agentic RAG is the better choice when the agent must decide whether and what to search, or combine policy with alert data. It also abstained on all three unanswerable questions.
+
+**S8.2 Chunk size?** On this small corpus it did not change hit@4 (15/15 at every size). Larger chunks ranked the right file lower (MRR 0.86 at 1600) and doubled the context, so the smallest chunks were as accurate and the cheapest.
+
+**S8.3 Nothing relevant retrieved?** The answer should say that the policies do not cover the question, not fill the gap from general knowledge. The VPN probe shows the prompt alone is not enough: the workflow cited an irrelevant passage as support. I would add a relevance threshold or an evidence check.
+
+**S9.1 Open-loop failure and the replanner?** A fixed plan runs as written even when the results show it is wrong or incomplete. The replanner checks progress after each step and rewrites or ends the plan. It is only as good as its own judgement, though: it ended three runs early and once accepted an answer without the related alert.
+
+**S9.2 Why does `past_steps` need a reducer and `plan` not?** `past_steps` is a log, so each step's result must be appended (`operator.add`). `plan` is the current remaining plan, so it is replaced each time. Because the reducer appends, the log also had to be reset explicitly for every new request (`Overwrite([])`).
+
+**S10.1 Where did the hybrid lose?** On cost and latency for complex requests. The planner used 1.8× the agent's tokens and 3.1× its time for the same 8/10 success. The hybrid also paid one router call on every request, and it failed one request (C08) that the single architectures passed.
+
+**S10.2 Cost of a misroute?** Routing too simple risks wrong or incomplete answers (the workflow solved 6/10 complex requests, the direct LLM 0/10). For a SOC I consider this the dangerous direction. Routing too complex costs about 19× the tokens and about 10 s for questions that every architecture answers. The one misroute observed (C04 → workflow) still succeeded, at a third of the planner's cost. Stage 13 later showed misroutes are the largest category of genuine failures (`notes/stage13.md`).

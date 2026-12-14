@@ -1,6 +1,6 @@
 # M2 Student Review Packet (Stages 6–10)
 
-Generated 2026-11-09 from the committed raw results. **Nothing here has been approved or judged by the AI.** Every human-judged field is empty. M1's open review items are separate and unchanged (`notes/M1_student_review_packet.md`).
+Generated 2026-11-09 from the committed raw results. **Every human-judged field is still empty, and nothing has been approved on your behalf.** An AI-assisted assessment of the same items, done by Claude Code, is kept separately in `eval/review/ai_assessment/` and summarised in `notes/M2_progress_note.md`. It is not a human judgement. If you copy any of it into your sheets, record it as AI-assisted in the `note` field. Do not present it as your own grading. M1's open review items are separate and unchanged (`notes/M1_student_review_packet.md`).
 
 **Technical status:** M2 implemented, tested, measured and tagged. **Academic status:** the items below are pending.
 
@@ -27,6 +27,10 @@ Draft answers are in the progress note. The questions come from the tutorial:
 
 ☐ Reflections confirmed or rewritten in my own words.
 
+## How to use the AI-assisted assessment honestly
+
+Option 1 (best): grade the sheets yourself first, then compare with `eval/review/ai_assessment/*.json` and look again where you disagree. Option 2: leave the sheets empty and submit with the AI-assisted assessment declared as such; the reports already say so. Either way, the AI-assisted files keep their label.
+
 ## B. Stage 8 groundedness — what to look for
 
 The tutorial says groundedness is "judged by you": every claim in the answer must be supported by the policy passages. The priority items include the six unanswerable probes. One is known to be ungrounded: workflow RAG on **N3**, "VPN logs are retained for 180 days [script_execution_policy.md]". That file only says PowerShell logs are kept for 180 days. Mark it `false` if you agree.
@@ -42,7 +46,7 @@ The automatic check has known errors that need your decision:
 - `hybrid` / C08: the host was not explicitly requested (possible false negative);
 - `direct` / P09: a guessed range "15 to 30 minutes" passed the check (false positive).
 
-All other priority rows are automatic failures; confirm or overturn each one.
+All other priority rows are automatic failures; confirm or overturn each one. The AI-assisted assessment agreed with the automatic check except on direct/P09 (false positive), agent/S02 (false negative) and agent/C03 (the automatic check passed it, the AI assessment failed it, uncertain). It marked hybrid/C08 as a success, uncertain.
 
 ## E. AI-use disclosure
 

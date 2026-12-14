@@ -10,6 +10,26 @@ All live experiments used OpenAI `gpt-4.1-mini` through the student's own API ke
 
 ### M2 and M3 (from 2026-11-09)
 
-**Claude Code** (Anthropic, model Claude Opus 5.5) continued the project under the student's direction. It read the official tutorial and course materials, wrote the requirements matrix, implemented Stages 6–10 (code, tests, diagrams), wrote the synthetic policy corpus in `data/policies/` and the experiment inputs in `eval/`, ran every M2 live experiment once with the student's OpenAI API key, analysed the raw results, and drafted the stage notes, M2 report, progress note, audit, architecture guide, defence Q&A and review packet. It also committed the work and created the `stage-06` … `stage-10` tags; the push to the private submission repository and its verification are recorded in `notes/M2_final_audit.md`. The reflection answers are AI drafts written from the recorded results; the student confirms or rewrites them. Groundedness, plan-completion and task-success review fields were left empty for the student. Measured API cost of the M2 experiments: USD 0.29 (`eval/results/cost_ledger.json`).
+**M2 (Stages 6–10).**
+
+**Claude Code** (Anthropic, model Claude Opus 5.5) continued the project under the student's direction. It read the official tutorial and course materials, wrote the requirements matrix, implemented Stages 6–10 (code, tests, diagrams), wrote the synthetic policy corpus in `data/policies/` and the experiment inputs in `eval/`, ran every M2 live experiment once with the student's OpenAI API key, analysed the raw results, and drafted the stage notes, M2 report, progress note, audit, architecture guide, defence Q&A and review packet. It also committed the work and created the `stage-06` … `stage-10` tags; the push to the private submission repository and its verification are recorded in `notes/M2_final_audit.md`. The reflection answers are AI drafts written from the recorded results; the student confirms or rewrites them. Groundedness, plan-completion and task-success review fields were left empty for the student (see the AI-assisted assessments below). Measured API cost of the M2 experiments: USD 0.29 (`eval/results/cost_ledger.json`).
+
+**M3 (Stages 11–13), same tool and model.** Claude Code:
+- implemented Stages 11–13 (approval interrupt, mocked write tools, tracing, the evaluation harness and the 45-case test set) with tests and diagrams;
+- ran every M3 live experiment with the student's OpenAI API key: Stage 11 (original and hardened), Stage 12, the Stage 13 evaluation (5 versions × 3 runs), and the held-out router check;
+- analysed the raw results and made the follow-up changes: the Stage 11 write guard and the Stage 13 router fix;
+- drafted the stage notes, M3 report, progress note, audits, defence guide, QA report and this disclosure;
+- committed, tagged and pushed the work to the private submission repository, as recorded in `notes/FINAL_M2_M3_SUBMISSION_AUDIT.md`.
+
+The first Stage 13 attempt lost the network during the Mac's sleep. Claude Code archived those runs unscored, as documented in `eval/results/stage13/invalid_infrastructure/README.md`, and re-ran them.
+
+**AI-assisted assessments (not human judgements).** Claude Code also graded every human-judged item, to give the student a checked starting point:
+- the Stage 8 groundedness sheet (36 answers), the Stage 9 plan-completion sheet (16) and the Stage 10 task-success sheet (120);
+- the 20-answer Stage 13 judge-validation sheet;
+- the judge-strictness analysis of the 40 "hallucination" failures.
+
+These assessments are in `eval/review/ai_assessment/`, each labelled "AI-ASSISTED ASSESSMENT, NOT A HUMAN JUDGEMENT", with a reason per item and uncertain items marked. The student's own sheets in `eval/review/` were not filled in. For the 20-answer sheet, 10 items were graded blind; for the other 10 the assessor had already seen the judge's verdicts, and this is recorded per item. Agreement between Claude Code and the `gpt-4.1-mini` judge is agreement between two AI systems, not a human validation of the judge. The tutorial's "grade 20 cases by hand" remains the student's task.
+
+**Reflections.** Every M2 and M3 reflection answer is an AI-assisted draft in the first person, written from the recorded results for the student to confirm or rewrite. The drafts state views; they do not claim that the student personally ran an experiment or graded an answer.
 
 The student should verify this disclosure against their actual use of AI tools, score the subjective fields, confirm the personal reflections, and ensure they can explain every submitted line. No examination work is included in this project assistance.

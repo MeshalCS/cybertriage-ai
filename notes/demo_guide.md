@@ -59,3 +59,21 @@ Use `--in-memory` during a demo so nothing is written to `memory.db`; drop it to
 ### Likely questions on M2
 
 See `notes/defence_qa_M2_M3.md` (20 questions with draft answers).
+
+## M3 additions (Stages 11–13)
+
+| Step | Command | What to show |
+|---|---|---|
+| 11. Reject once | `python run.py --stage 12 --in-memory --user analyst-a`, then `Set ALT-004 to investigating with the note 'port 8448 under review'.` → answer `reject` with a reason | The run pauses (`APPROVAL NEEDED>` with the exact tool call), the `[approval] node entered` line prints twice, and the agent reports the change was not made |
+| 11. Approve once | Same session: repeat the request → `approve` | The mock write runs (`MOCK: ALT-004 status set to investigating`); `var/mock_actions.jsonl` gets one line with the thread id |
+| 11. Edit | Repeat → `edit` → enter `{"alert_id": "ALT-004", "status": "contained", "note": "edited by approver"}` | The edited arguments are what runs |
+| 11. Restart | `python run.py --stage 12 --user analyst-a` (SQLite), make a write request, close the terminal at the approval prompt, then `python run.py --stage 12 --user analyst-a --thread <id>` | "this thread has a pending approval from an earlier session", then decide |
+| 12. Trace | Any request at `--stage 12` prints `trace> ok, … s, … tokens, USD …`; then `python eval/summary.py` | Error rate, p50/p95, cost, top tools, slowest node, most expensive request |
+| 12. Failure from a trace | `python eval/summary.py eval/traces/stage12_hybrid_20261109T101444Z.jsonl`, then open P08's line | Complexity `simple`, no retrieval event, so a misroute explains the wrong answer without re-running |
+| 11. Write guard (deterministic) | `python -m pytest tests/test_stage11_hardening.py -k regression -v` | W02 (status update instead of isolation), W06 (wrong host) and the two-step duplicate are blocked before approval; the control test shows the unchanged Stage 11 builder still writes twice |
+| 11. Write guard (live) | `python run.py --stage 13 --in-memory --user analyst-a`, then `Isolate host SYNTH-WS-001 from the network; malware execution is confirmed.` | The approval prompt shows the original request next to the proposed call; if the model proposes anything other than `isolate_host(SYNTH-WS-001)`, there is no approval prompt for it and the run's line in `eval/traces.jsonl` records a `write_blocked` event with the reason |
+| 13. Router fix | `python run.py --stage 13 --in-memory --user analyst-a --question "Explain ALT-011."` | `trace>` line shows complexity `predictable` (the Stage 12 router sent this to `simple`, the direct path, which cannot look up alerts) |
+| 13. Evaluation | `python eval/run_eval.py --report` (no model calls), open `eval/results/stage13/report.md` | Mean ± SD over 3 runs per version, failure categories, fix comparison stage12 → stage13 |
+| 13. Judge check | `python scripts/review.py agreement-stage13-ai` (no model calls) | AI-assisted grades vs the judge: 19/20, κ = 0.89; the one disagreement is the judge calling a record's own IP "invented". The student's own grading is still pending |
+
+Write actions are mocked; nothing outside `var/mock_actions.jsonl` changes. Delete `var/` after a demo if you want a clean log.
