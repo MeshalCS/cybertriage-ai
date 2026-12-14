@@ -1,17 +1,17 @@
 {
-  "timestamp_utc": "2026-12-14T18:45:39+00:00",
-  "git_head": "61f5fed",
+  "timestamp_utc": "2026-12-14T21:24:16+00:00",
+  "git_head": "bd1d845",
   "all_ok": true,
   "gates": {
     "pytest": {
       "ok": true,
       "exit": 0,
-      "tests": 223,
+      "tests": 228,
       "failures": 0,
       "errors": 0,
       "skipped": 4,
-      "passed": 219,
-      "tail": "219 passed, 4 skipped in 9.70s"
+      "passed": 224,
+      "tail": "224 passed, 4 skipped in 12.91s"
     },
     "validate_m1": {
       "ok": true,
@@ -53,7 +53,7 @@
     },
     "secret_scan": {
       "ok": true,
-      "files_scanned": 340,
+      "files_scanned": 345,
       "hits": [],
       "env_ignored": true,
       "env_tracked": false

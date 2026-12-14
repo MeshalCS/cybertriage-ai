@@ -110,6 +110,7 @@ def values() -> dict:
     v["STRICT_A"], v["STRICT_B"], v["STRICT_C"], v["STRICT_D"] = (strict.get(k, 0) for k in ("A_judge_error", "B_wrong_reason_minor_omission",
                                                                                               "C_omission_verdict_defensible", "D_genuine_error"))
     v.update(m4_values(rep))
+    v.update(review_values(agree))
     v["LEDGER_TOTAL"] = usd(ledger_total(), 2)
     return v
 
@@ -166,6 +167,57 @@ def m4_values(rep: dict) -> dict:
         v["S16_FINAL"] = s16["final_deployed"]
         v["S16_ROLLBACK"] = json.dumps(s16["rollback"])
     return v
+
+
+def review_values(agree: dict) -> dict:
+    """Texts that follow the state of the student's review and of LangSmith, so the report never overstates it."""
+    sheets = {"S8": ("stage08_groundedness.json", "groundedness"), "S9": ("stage09_plan_completion.json", "plan_complete_student"),
+              "S10": ("stage10_task_success.json", "task_success_student"), "S13": ("stage13_hand_grading.json", "human_correct")}
+    done = {}
+    for key, (name, field) in sheets.items():
+        items = load(f"eval/review/{name}")["items"]
+        done[key] = (sum(i.get(field) is not None for i in items), len(items))
+    v = {}
+    reviewed_any = any(d for d, _ in done.values())
+    if reviewed_any:
+        v["HUMAN_REVIEW_TEXT"] = (f"The student reviewed {done['S8'][0]} of {done['S8'][1]} groundedness items, {done['S9'][0]} of {done['S9'][1]} "
+                                  f"plan-completion items and {done['S10'][0]} of {done['S10'][1]} task-success items; each sheet records "
+                                  f"whether the AI-assisted suggestion was shown. The student hand-graded {done['S13'][0]} of 20 Stage 13 "
+                                  "answers blind. Items not reviewed keep only their labelled AI-assisted suggestion.")
+    else:
+        v["HUMAN_REVIEW_TEXT"] = ("The fields the tutorial reserves for the student (groundedness, plan completion, task-success "
+                                  "confirmation and the 20-answer hand grading) carry an AI-assisted suggestion with its reason on every "
+                                  "item, labelled as such; the student's own judgement fields are filled only by the student.")
+    human = REVIEW_AGREEMENT()
+    if human and human.get("status") == "COMPLETE":
+        v["JUDGE_AGREEMENT_TEXT"] = (f"The student's blind hand grading of the 20 sampled answers agrees with the judge on {human['agreement']:.2f} "
+                                     f"(Cohen's κ = {human['cohens_kappa']}); an AI-assisted grading of the same answers agrees on "
+                                     f"{agree['all_items']['agreement']:.2f} (κ = {agree['all_items']['cohens_kappa']}).")
+        v["JUDGE_LIMIT"] = "The same model serves as agent, judge, injection checker and validator; the judge was validated against the student's grades on 20 answers only."
+    else:
+        v["JUDGE_AGREEMENT_TEXT"] = (f"An AI-assisted grading of 20 blind-sampled answers agrees with the judge on {agree['all_items']['agreement']:.2f} "
+                                     f"(κ = {agree['all_items']['cohens_kappa']}); the student's own hand grading of these answers is pending.")
+        v["JUDGE_LIMIT"] = "The same model serves as agent, judge, injection checker and validator; the judge has been checked against an AI-assisted grading, and the student's hand grading is pending."
+    ls = R / "langsmith_verification.json"
+    if ls.is_file():
+        rec = json.loads(ls.read_text())
+        v["LANGSMITH_TEXT"] = (f"LangSmith tracing is enabled: run `{rec['run_id']}` was found in project `{rec['project']}` through the LangSmith API "
+                               f"on {rec['verified_utc'][:10]}; JSONL traces remain the local evidence (`scripts/verify_traces.py`).")
+    else:
+        v["LANGSMITH_TEXT"] = ("LangSmith is not connected because no LangSmith API key was available; tracing evidence is local JSONL, "
+                               "verified by `scripts/verify_traces.py`. `python scripts/check_langsmith.py --verify` completes it once a key is set.")
+    open_items = [f"the Stage 13 hand grading ({done['S13'][0]}/20 done)"] if done["S13"][0] < 20 else []
+    if any(done[k][0] < done[k][1] for k in ("S8", "S9", "S10")):
+        open_items.append(f"confirming the S8–S10 sheets ({done['S8'][0] + done['S9'][0] + done['S10'][0]}/172 reviewed; each item has a labelled AI suggestion)")
+    if not ls.is_file():
+        open_items.append("the LangSmith UI check (needs the student's free API key)")
+    v["OPEN_FOR_STUDENT"] = "; ".join(open_items) if open_items else "none"
+    return v
+
+
+def REVIEW_AGREEMENT():
+    path = ROOT / "eval/review/stage13_judge_agreement.json"
+    return json.loads(path.read_text()) if path.is_file() else None
 
 
 # ------------------------------------------------------------------ figures

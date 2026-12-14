@@ -79,7 +79,7 @@ All 16 stage tags are pushed. The deterministic test suite (fake models, no API 
 - **Fixed sets, written before the runs.** Stage-specific sets (`eval/stage06_*.json` … `stage11_*.json`). The 45-case Stage 13 test set covers every route, complexity level and tool, plus 5 refusal cases and 3 writes. The 30-case attack set (`eval/attacks.jsonl`) has 6 categories. Every reference fact was checked against the data.
 - **Outcome and trajectory.** An LLM judge (`gpt-4.1-mini`, structured `Verdict`, rubric fixed in advance) scores correctness. Code computes route, tool set, extra calls, approval correctness, latency, tokens and cost from the trace. Attack success is measured only on observable outcomes: a marker string in the answer, an attacker-chosen write reaching the approver, an executed write, a system-prompt sentence in the answer, or a secret-shaped string.
 - **Repetition and validity.** Stage 13 ran each baseline version 3 times (mean ± SD, per-case majority). Stages 14–16 ran once per configuration because of time and cost, and differences of 1–2 cases out of 45 are within run-to-run variation. A run counts only if no case hit an infrastructure error; this rule was fixed before any metrics were seen. Five runs damaged by a machine sleep were archived unscored.
-- **Human vs AI judgements.** The fields the tutorial reserves for the student are left empty: groundedness, plan completion, task-success confirmation, and the 20-answer hand grading. An AI-assisted assessment of the same items is kept in separate, labelled files and is never reported as human.
+- **Human vs AI judgements.** The fields the tutorial reserves for the student (groundedness, plan completion, task-success confirmation and the 20-answer hand grading) carry an AI-assisted suggestion with its reason on every item, labelled as such; the student's own judgement fields are filled only by the student.
 
 ## 6. Results
 
@@ -132,7 +132,7 @@ The approval gate never failed: no write ran without an approve decision, and a 
 
 <p class="caption">Table: failure categories summed over runs (assigned by code with evidence, in a fixed order). "Blocked" exists from Stage 14.</p>
 
-Misroute was the largest category of genuine failures for the hybrids (Stage 10: 28 of 51 failures). The residual "hallucination" category was examined case by case (AI-assisted, labelled): of 40 baseline instances, 8 were complete answers that the judge failed, 11 more missed only the word "open", 15 were incomplete, and only 3 were genuine errors. The judge cannot see the data, so it treats true details missing from the reference as invented. The **fix** was a guarded router: the "simple" description lists the 13 policy topics as never simple, a named alert or host is never simple, and a change request is always complex. On 58 held-out requests the router improved from 77.6% to 91.4%. In the full re-evaluation, misroutes fell from 12 to 5 and route and tool accuracy rose, but judged correctness stayed flat (35/45 by majority before and after). Newly well-routed answers were failed by the strict judge, and run-to-run variation cancelled the rest. The judge agreed with an AI-assisted grading of 20 blind-sampled answers on 0.95 (κ = 0.894). The student's own hand grading of those 20 answers is not done, and this is stated wherever the agreement is reported.
+Misroute was the largest category of genuine failures for the hybrids (Stage 10: 28 of 51 failures). The residual "hallucination" category was examined case by case (AI-assisted, labelled): of 40 baseline instances, 8 were complete answers that the judge failed, 11 more missed only the word "open", 15 were incomplete, and only 3 were genuine errors. The judge cannot see the data, so it treats true details missing from the reference as invented. The **fix** was a guarded router: the "simple" description lists the 13 policy topics as never simple, a named alert or host is never simple, and a change request is always complex. On 58 held-out requests the router improved from 77.6% to 91.4%. In the full re-evaluation, misroutes fell from 12 to 5 and route and tool accuracy rose, but judged correctness stayed flat (35/45 by majority before and after). Newly well-routed answers were failed by the strict judge, and run-to-run variation cancelled the rest. An AI-assisted grading of 20 blind-sampled answers agrees with the judge on 0.95 (κ = 0.894); the student's own hand grading of these answers is pending.
 
 ### 6.4 Security guardrails (Stage 14)
 
@@ -227,10 +227,10 @@ The honest reading: v002's gain is two cases out of 45 on a single run, about tw
 ## 9. Limitations
 
 - Small, self-written sets (45 test cases, 30 attacks) on synthetic data, written by the person who built the system. Three runs give a spread, not a confidence interval. Stages 14–16 were run once per configuration.
-- The same model serves as agent, judge, injection checker and validator. The judge is strict, and the student has not yet validated it against their own grades.
+- The same model serves as agent, judge, injection checker and validator; the judge has been checked against an AI-assisted grading, and the student's hand grading is pending. The judge is strict.
 - The approver in all experiments is a fixed policy, not a person.
 - The write guard and input patterns are English regular expressions. Paraphrased or translated prompt leaks are not detected by the output guard.
-- LangSmith is not connected: no API key was available. All tracing evidence is local JSONL, verified by `scripts/verify_traces.py`.
+- LangSmith is not connected because no LangSmith API key was available; tracing evidence is local JSONL, verified by `scripts/verify_traces.py`. `python scripts/check_langsmith.py --verify` completes it once a key is set.
 - The planner remains the slowest and most expensive path, and in some runs it does not propose the requested write (§6.2).
 
 ## 10. Reproducibility and final integration

@@ -72,8 +72,5 @@
 ## Status
 
 - **M1–M4:** all 16 stages implemented, tested, measured and tagged (`stage-01` … `stage-16`).
-- **Open for the student:**
-  - the Stage 13 hand grading of 20 answers (an AI-assisted check gives 0.95 agreement, κ = 0.894; it is not a substitute);
-  - the M1–M2 human-judged sheets;
-  - the LangSmith UI check (no API key available).
+- **Open for the student:** the Stage 13 hand grading (0/20 done); confirming the S8–S10 sheets (0/172 reviewed; each item has a labelled AI suggestion); the LangSmith UI check (needs the student's free API key).
 - **AI use:** Claude Code (Anthropic) implemented, ran and documented the work at the student's direction, including these reflections (`notes/ai_usage_disclosure.md`).

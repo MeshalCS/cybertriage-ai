@@ -15,6 +15,19 @@ Generated 2026-11-09 from the committed raw results. **Every human-judged field 
 
 Open each review file in VS Code and replace `null` with `true` or `false` (and optionally write a `note`). The summarize commands only count what you entered; they never fill anything in. The sheets can be rebuilt from the raw results at any time with `python scripts/review.py build-sheets`, which keeps your answers.
 
+
+## Fastest way to finish the review (about 1 hour in total)
+
+```bash
+python scripts/student_review.py stage13            # 20 answers, blind (about 15 min) - do this first
+python scripts/student_review.py stage08            # 36 items; each shows a labelled AI suggestion (about 15 min)
+python scripts/student_review.py stage09            # 16 items (about 10 min)
+python scripts/student_review.py stage10 --priority # 29 priority items (about 10 min); drop --priority for all 120
+python scripts/review.py finish                     # summaries, judge agreement, report and progress-note PDFs
+```
+
+Keys: `y` true, `n` false, `a` accept the AI suggestion after reading it (not offered for Stage 13), `s` skip, `q` save and quit. Each decision is saved at once with a timestamp and whether you saw the AI suggestion.
+
 ## A. Reflections (12)
 
 Draft answers are in the progress note. The questions come from the tutorial:

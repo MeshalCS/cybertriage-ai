@@ -12,6 +12,19 @@
 | D | Confirm the AI-use disclosure covers M3 | `notes/ai_usage_disclosure.md` | 5 min |
 | E | Practise the M3 demo | `notes/demo_guide.md` (M3 section) | 20 min |
 
+
+## Fastest way to finish the review (about 1 hour in total)
+
+```bash
+python scripts/student_review.py stage13            # 20 answers, blind (about 15 min) - do this first
+python scripts/student_review.py stage08            # 36 items; each shows a labelled AI suggestion (about 15 min)
+python scripts/student_review.py stage09            # 16 items (about 10 min)
+python scripts/student_review.py stage10 --priority # 29 priority items (about 10 min); drop --priority for all 120
+python scripts/review.py finish                     # summaries, judge agreement, report and progress-note PDFs
+```
+
+Keys: `y` true, `n` false, `a` accept the AI suggestion after reading it (not offered for Stage 13), `s` skip, `q` save and quit. Each decision is saved at once with a timestamp and whether you saw the AI suggestion.
+
 ## A. Reflections (8)
 
 - S11: Why must the node be safe to re-run? · Which of your tools need approval, and who decides that list? · What does the agent do after a rejection?

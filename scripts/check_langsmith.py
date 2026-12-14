@@ -7,9 +7,12 @@ configuration and, if a key is present, checks it by listing one project.
 To enable (student action, free developer account):
   1. Sign in at https://smith.langchain.com and create an API key (Settings -> API Keys).
   2. In .env set LANGSMITH_TRACING=true and LANGSMITH_API_KEY=<the key> (never commit .env).
-  3. Run one request, e.g. python run.py --stage 12 --in-memory --user analyst-a --question "Explain ALT-001",
-     then open the project named by LANGSMITH_PROJECT (default mai580-agent) in the LangSmith UI.
+  3. Run `python scripts/check_langsmith.py --verify`. It sends one traced request (about USD 0.003), confirms
+     through the LangSmith API that the run exists in the project, writes eval/results/langsmith_verification.json,
+     and prints the run's URL. Open that URL in the LangSmith UI: that is the tutorial's "find one run" step.
 """
+import json
+from datetime import datetime, timezone
 import os
 import sys
 from pathlib import Path
@@ -43,6 +46,45 @@ def main() -> int:
         print("NOTE: set LANGSMITH_TRACING=true to send runs.")
         return 2
     print("READY: runs will be sent to LangSmith. Find them under the project above.")
+    return verify(project) if "--verify" in sys.argv else 0
+
+
+def verify(project: str) -> int:
+    """Send one traced request and confirm through the LangSmith API that the run arrived."""
+    import uuid
+
+    from langchain_core.messages import HumanMessage
+    from langchain_core.tracers.langchain import wait_for_all_tracers
+    from langsmith import Client
+
+    sys.path.insert(0, str(ROOT))
+    from app.graph import build_stage16_graph
+    from app.state import Context
+
+    tag = f"stage12-verification-{uuid.uuid4().hex[:8]}"
+    config = {"configurable": {"thread_id": tag}, "run_name": "stage12-langsmith-verification", "tags": [tag]}
+    out = build_stage16_graph().invoke({"messages": [HumanMessage("Explain ALT-001.")]}, config, context=Context("analyst-a"))
+    wait_for_all_tracers()
+    client = Client()
+    runs = []
+    for _ in range(10):  # ingestion is asynchronous; wait up to about 30 s
+        runs = list(client.list_runs(project_name=project, filter=f'has(tags, "{tag}")', is_root=True, limit=1))
+        if runs:
+            break
+        import time
+
+        time.sleep(3)
+    if not runs:
+        print("FAIL: the traced run did not appear in LangSmith within 30 s.")
+        return 1
+    run = runs[0]
+    url = client.get_run_url(run=run, project_name=project)
+    record = {"verified_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "project": project,
+              "run_id": str(run.id), "run_name": run.name, "tag": tag, "status": run.status, "url": url,
+              "answer_start": str(out["messages"][-1].content)[:200],
+              "note": "Run found through the LangSmith API. The UI check is the student opening this URL."}
+    (ROOT / "eval/results/langsmith_verification.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    print(f"PASS: run {run.id} is in LangSmith project '{project}'. Open it: {url}")
     return 0
 
 

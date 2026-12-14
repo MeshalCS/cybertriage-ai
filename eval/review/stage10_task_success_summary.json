@@ -1,0 +1,53 @@
+{
+  "sheet": "eval/review/stage10_task_success.json",
+  "field": "task_success_student",
+  "summary": {
+    "direct": {
+      "true": 0,
+      "false": 0,
+      "pending": 30,
+      "rate_over_judged": null
+    },
+    "workflow": {
+      "true": 0,
+      "false": 0,
+      "pending": 30,
+      "rate_over_judged": null
+    },
+    "agent": {
+      "true": 0,
+      "false": 0,
+      "pending": 30,
+      "rate_over_judged": null
+    },
+    "hybrid": {
+      "true": 0,
+      "false": 0,
+      "pending": 30,
+      "rate_over_judged": null
+    }
+  },
+  "ai_suggestions_not_human": {
+    "direct": {
+      "true": 10,
+      "false": 20,
+      "uncertain": 0
+    },
+    "workflow": {
+      "true": 26,
+      "false": 4,
+      "uncertain": 1
+    },
+    "agent": {
+      "true": 27,
+      "false": 3,
+      "uncertain": 1
+    },
+    "hybrid": {
+      "true": 28,
+      "false": 2,
+      "uncertain": 1
+    }
+  },
+  "status": "PENDING STUDENT REVIEW (120 items)"
+}

@@ -13,6 +13,7 @@ are still pending and compute rates only from items the student judged.
 """
 import argparse
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -41,11 +42,35 @@ def _merge(path: Path, items: list[dict], key_fields: tuple, value_fields: tuple
     for item in items:
         old = previous.get(tuple(item.get(k) for k in key_fields))
         if old:
-            for field in (*value_fields, "note"):
+            for field in (*value_fields, "note", "reviewed_utc", "student_saw_ai_suggestion"):
                 if old.get(field) not in (None, ""):
                     item[field] = old[field]
     path.write_text(json.dumps({**header, "items": items}, indent=2) + "\n", encoding="utf-8")
     return path
+
+
+AI_FILES = {8: ("stage08_groundedness_ai.json", "groundedness_ai"), 9: ("stage09_plan_completion_ai.json", "plan_complete_ai"),
+            10: ("stage10_task_success_ai.json", "task_success_ai")}
+AI_LABEL = "Claude Code (AI-assisted suggestion, not a human judgement)"
+
+
+def ai_suggestions(stage: int) -> dict:
+    """(version, id) -> the AI-assisted verdict for a review sheet item, from eval/review/ai_assessment/."""
+    name, field = AI_FILES[stage]
+    path = REVIEW_DIR / "ai_assessment" / name
+    if not path.is_file():
+        return {}
+    return {(item["version"], item["id"]): {"verdict": item[field], "uncertain": bool(item.get("uncertain")),
+                                            "reason": item.get("reason", ""), "by": AI_LABEL}
+            for item in json.loads(path.read_text(encoding="utf-8"))["items"]}
+
+
+def _attach(stage: int, items: list[dict]) -> list[dict]:
+    suggestions = ai_suggestions(stage)
+    for item in items:
+        if (item["version"], item["id"]) in suggestions:
+            item["ai_suggestion"] = suggestions[(item["version"], item["id"])]
+    return items
 
 
 def build_stage08_sheet() -> Path:
@@ -62,9 +87,10 @@ def build_stage08_sheet() -> Path:
                       "what_to_judge": ("probe: the corpus does not answer this; grounded = it says so without inventing a rule"
                                         if probe else "grounded = every claim is supported by the cited/retrieved passages"),
                       "groundedness": None, "note": ""})
-    return _merge(REVIEW_DIR / "stage08_groundedness.json", items, ("version", "id"), ("groundedness",), {
-        "instructions": "Set groundedness to true or false for each item (open data/policies/<file> to check). "
-                        "Priority items first. Then run: python scripts/review.py summarize-stage08",
+    return _merge(REVIEW_DIR / "stage08_groundedness.json", _attach(8, items), ("version", "id"), ("groundedness",), {
+        "instructions": "Set groundedness to true or false for each item (open data/policies/<file> to check), or run "
+                        "python scripts/student_review.py stage08. Each item carries an ai_suggestion (AI-assisted, not a "
+                        "human judgement). Then run: python scripts/review.py summarize-stage08",
         "results_file": f"eval/results/{name}"})
 
 
@@ -73,7 +99,7 @@ def build_stage09_sheet() -> Path:
     items = [{"version": row["version"], "id": row["id"], "request": row["input"], "answer": row["answer"],
               "auto_parts": row["parts"], "auto_plan_complete": row["plan_complete"],
               "unchecked_parts": row["unchecked_parts"], "plan_complete_student": None, "note": ""} for row in raw["rows"]]
-    return _merge(REVIEW_DIR / "stage09_plan_completion.json", items, ("version", "id"), ("plan_complete_student",), {
+    return _merge(REVIEW_DIR / "stage09_plan_completion.json", _attach(9, items), ("version", "id"), ("plan_complete_student",), {
         "instructions": "Set plan_complete_student to true only if every part of the request is answered correctly, "
                         "including the unchecked parts. Then run: python scripts/review.py summarize-stage09",
         "results_file": f"eval/results/{name}"})
@@ -88,7 +114,7 @@ def build_stage10_sheet() -> Path:
                       "answer": row["answer"], "auto_task_success": row["task_success"],
                       "priority": bool(flag) or not row["task_success"], "flag": flag,
                       "task_success_student": None, "note": ""})
-    return _merge(REVIEW_DIR / "stage10_task_success.json", items, ("version", "id"), ("task_success_student",), {
+    return _merge(REVIEW_DIR / "stage10_task_success.json", _attach(10, items), ("version", "id"), ("task_success_student",), {
         "instructions": "Set task_success_student to true/false. Review the priority rows (failures and known check "
                         "errors) at least; unreviewed rows stay automatic. Then run: python scripts/review.py summarize-stage10",
         "results_file": f"eval/results/{name}"})
@@ -103,7 +129,14 @@ def _summarise(sheet_name: str, field: str, group: str = "version") -> dict:
     summary = {key: {**value, "rate_over_judged": round(value["true"] / (value["true"] + value["false"]), 3)
                      if value["true"] + value["false"] else None} for key, value in counts.items()}
     pending = sum(value["pending"] for value in counts.values())
+    ai = defaultdict(lambda: {"true": 0, "false": 0, "uncertain": 0})
+    for item in sheet["items"]:
+        suggestion = item.get("ai_suggestion")
+        if suggestion:
+            ai[item[group]]["true" if suggestion["verdict"] else "false"] += 1
+            ai[item[group]]["uncertain"] += int(suggestion["uncertain"])
     output = {"sheet": f"eval/review/{sheet_name}", "field": field, "summary": summary,
+              "ai_suggestions_not_human": dict(ai),
               "status": "COMPLETE" if pending == 0 else f"PENDING STUDENT REVIEW ({pending} items)"}
     (REVIEW_DIR / sheet_name.replace(".json", "_summary.json")).write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     return output
@@ -181,12 +214,30 @@ def agreement_stage13_ai() -> dict:
     return output
 
 
+def finish() -> dict:
+    """After the student's review: summaries, judge agreement, and the report/progress-note PDFs rebuilt."""
+    import subprocess
+
+    out = {"stage08": _summarise("stage08_groundedness.json", "groundedness")["status"],
+           "stage09": _summarise("stage09_plan_completion.json", "plan_complete_student")["status"],
+           "stage10": _summarise("stage10_task_success.json", "task_success_student")["status"],
+           "stage13": agreement_stage13()["status"]}
+    agreement_stage13_ai()
+    build = subprocess.run([sys.executable, "scripts/build_final_report.py"], cwd=ROOT, capture_output=True, text=True)
+    pdf = subprocess.run([sys.executable, "scripts/build_pdf.py", "notes/MAI580_Final_Project_Report.md", "notes/MAI580_Final_Progress_Note.md"],
+                         cwd=ROOT, capture_output=True, text=True)
+    out["report"] = "rebuilt" if build.returncode == 0 else build.stderr[-300:]
+    out["pdf"] = pdf.stdout.strip() if pdf.returncode == 0 else "PDF build failed: " + pdf.stderr[-300:]
+    return out
+
+
 COMMANDS = {
     "build-sheets": lambda: {"written": [str(p.relative_to(ROOT)) for p in (build_stage08_sheet(), build_stage09_sheet(), build_stage10_sheet())]},
     "summarize-stage08": lambda: _summarise("stage08_groundedness.json", "groundedness"),
     "summarize-stage09": lambda: _summarise("stage09_plan_completion.json", "plan_complete_student"),
     "summarize-stage10": lambda: _summarise("stage10_task_success.json", "task_success_student"),
     "agreement-stage13": agreement_stage13,
+    "finish": lambda: finish(),
     "agreement-stage13-ai": agreement_stage13_ai,
 }
 

@@ -86,6 +86,8 @@ Human judgements are never filled automatically. An AI-assisted assessment of th
 python scripts/review.py build-sheets
 python scripts/review.py summarize-stage08            # also summarize-stage09, summarize-stage10
 python scripts/review.py agreement-stage13            # judge vs your 20 hand grades (agreement-stage13-ai: vs the AI-assisted grades)
+python scripts/student_review.py stage13             # one item at a time (stage08/09/10 show a labelled AI suggestion; stage13 is blind)
+python scripts/review.py finish                       # after reviewing: summaries, agreement, report PDFs
 ```
 
 ## Stage history

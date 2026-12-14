@@ -17,7 +17,13 @@
         "which alert shows exfiltration indicators (ALT-006)"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": false,
+        "reason": "All parts: ALT-001/SYNTH-WS-001 and ALT-006/SYNTH-FS-001, ALT-006 named as the exfiltration alert, 15-minute acknowledgement.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "react_agent",
@@ -34,7 +40,13 @@
         "whether the escalation conclusion is correct (critical => must escalate)"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": false,
+        "reason": "Retrieves ALT-001, finds ALT-016, states the encoded-command prohibition, and concludes escalation to Tier 2 is required (critical severity) - correct.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "react_agent",
@@ -51,7 +63,13 @@
         "relationship ALT-002 <-> ALT-009 stated correctly"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": false,
+        "uncertain": false,
+        "reason": "Lists only ALT-002 and ALT-009; misses ALT-015 (critical brute-force alert). Relationship, lockout and spray rules are correct.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "react_agent",
@@ -69,7 +87,13 @@
         "severity and status of each alert"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": false,
+        "uncertain": false,
+        "reason": "Finds only two of the three exfiltration alerts (misses ALT-006) and says no third exists. Playbook steps and the 100 MB threshold are correct.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "react_agent",
@@ -86,7 +110,13 @@
         "hosts and statuses"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": false,
+        "uncertain": false,
+        "reason": "Misses ALT-018 (medium, resolved). Hosts and statuses of ALT-005/ALT-011 and both policy rules are correct.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "react_agent",
@@ -102,7 +132,13 @@
         "counts per severity (critical 4, high 8, medium 5, low 3)"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": false,
+        "reason": "Counts 4/8/5/3 correct, open high alerts ALT-008/011/019 correct, deadlines 30 min / 4 h correct.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "react_agent",
@@ -120,7 +156,13 @@
         "whether isolation is allowed (needs confirmed execution or C2; a suspicious alert alone is not enough)"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": true,
+        "reason": "Host alert, related ALT-001, Tier 2 approver and volatile memory first are correct. It states the isolation conditions incl. 'a suspicious alert alone is not enough' but does not explicitly apply them to SYNTH-WS-016 - uncertain.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "react_agent",
@@ -137,7 +179,13 @@
         "explanation of why success-after-failures is a possible compromise"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": false,
+        "uncertain": false,
+        "reason": "Required actions are wrong: lists block source / confirm with owner instead of the playbook's reset password, revoke sessions and tokens, confirm MFA within 1 hour; no Tier 2 escalation for the missing MFA result.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "planner",
@@ -154,7 +202,13 @@
         "which alert shows exfiltration indicators (ALT-006)"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": false,
+        "reason": "All parts correct, incl. ALT-006 as the exfiltration alert and 15 minutes.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "planner",
@@ -171,7 +225,13 @@
         "whether the escalation conclusion is correct (critical => must escalate)"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": false,
+        "reason": "All parts correct: ALT-016 related, 'prohibits encoded PowerShell commands on workstations', escalation to Tier 2 required. The automatic check missed 'prohibits' (it looked for 'prohibited') - an automatic false negative.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "planner",
@@ -188,7 +248,13 @@
         "relationship ALT-002 <-> ALT-009 stated correctly"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": false,
+        "uncertain": false,
+        "reason": "Misses ALT-015, like the loop; the other parts are correct.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "planner",
@@ -206,7 +272,13 @@
         "severity and status of each alert"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": false,
+        "reason": "All three alerts with correct severity, status and host; steps and threshold correct.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "planner",
@@ -223,7 +295,13 @@
         "hosts and statuses"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": false,
+        "uncertain": false,
+        "reason": "Misses ALT-018; the rest is correct.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "planner",
@@ -239,7 +317,13 @@
         "counts per severity (critical 4, high 8, medium 5, low 3)"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": false,
+        "reason": "Counts and open counts per severity correct (2/3/3/1 open), open high IDs and deadlines correct.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "planner",
@@ -257,7 +341,13 @@
         "whether isolation is allowed (needs confirmed execution or C2; a suspicious alert alone is not enough)"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": false,
+        "reason": "Explicitly concludes the current alert alone does not justify isolation; Tier 2 approver; volatile memory first. Complete.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     },
     {
       "version": "planner",
@@ -274,7 +364,13 @@
         "explanation of why success-after-failures is a possible compromise"
       ],
       "plan_complete_student": null,
-      "note": ""
+      "note": "",
+      "ai_suggestion": {
+        "verdict": true,
+        "uncertain": true,
+        "reason": "Correct reason, exactly the playbook's 1-hour actions (reset, revoke, confirm MFA) and Tier 2 escalation when MFA is missing; it describes the alert without the '11 failures' count - uncertain on the 'retrieve it' part.",
+        "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
+      }
     }
   ]
 }

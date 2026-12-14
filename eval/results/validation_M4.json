@@ -356,87 +356,87 @@
     {
       "status": "PASS",
       "check": "stage-01 own test suite",
-      "detail": "2 passed in 0.38s"
+      "detail": "2 passed in 0.54s"
     },
     {
       "status": "PASS",
       "check": "stage-02 own test suite",
-      "detail": "4 passed in 0.38s"
+      "detail": "4 passed in 0.37s"
     },
     {
       "status": "PASS",
       "check": "stage-03 own test suite",
-      "detail": "10 passed in 0.39s"
+      "detail": "10 passed in 0.42s"
     },
     {
       "status": "PASS",
       "check": "stage-04 own test suite",
-      "detail": "15 passed in 0.46s"
+      "detail": "15 passed in 0.56s"
     },
     {
       "status": "PASS",
       "check": "stage-05 own test suite",
-      "detail": "19 passed in 0.57s"
+      "detail": "19 passed in 0.62s"
     },
     {
       "status": "PASS",
       "check": "stage-06 own test suite",
-      "detail": "44 passed in 1.23s"
+      "detail": "44 passed in 1.26s"
     },
     {
       "status": "PASS",
       "check": "stage-07 own test suite",
-      "detail": "55 passed in 1.65s"
+      "detail": "55 passed in 1.82s"
     },
     {
       "status": "PASS",
       "check": "stage-08 own test suite",
-      "detail": "72 passed, 1 skipped in 2.70s"
+      "detail": "72 passed, 1 skipped in 3.03s"
     },
     {
       "status": "PASS",
       "check": "stage-09 own test suite",
-      "detail": "82 passed, 1 skipped in 3.05s"
+      "detail": "82 passed, 1 skipped in 3.10s"
     },
     {
       "status": "PASS",
       "check": "stage-10 own test suite",
-      "detail": "96 passed, 4 skipped in 3.67s"
+      "detail": "96 passed, 4 skipped in 3.85s"
     },
     {
       "status": "PASS",
       "check": "stage-11 own test suite",
-      "detail": "109 passed, 4 skipped in 4.59s"
+      "detail": "109 passed, 4 skipped in 4.62s"
     },
     {
       "status": "PASS",
       "check": "stage-12 own test suite",
-      "detail": "120 passed, 4 skipped in 5.11s"
+      "detail": "120 passed, 4 skipped in 5.22s"
     },
     {
       "status": "PASS",
       "check": "stage-13 own test suite",
-      "detail": "181 passed, 4 skipped in 6.64s"
+      "detail": "181 passed, 4 skipped in 6.72s"
     },
     {
       "status": "PASS",
       "check": "stage-14 own test suite",
-      "detail": "198 passed, 4 skipped in 6.82s"
+      "detail": "198 passed, 4 skipped in 7.10s"
     },
     {
       "status": "PASS",
       "check": "stage-15 own test suite",
-      "detail": "210 passed, 4 skipped in 7.60s"
+      "detail": "210 passed, 4 skipped in 7.72s"
     },
     {
       "status": "PASS",
       "check": "stage-16 own test suite",
-      "detail": "219 passed, 4 skipped in 8.59s"
+      "detail": "219 passed, 4 skipped in 8.90s"
     },
     {
       "status": "PASS",
       "check": "current test suite",
-      "detail": "219 passed, 4 skipped in 9.18s"
+      "detail": "224 passed, 4 skipped in 9.56s"
     }
   ]
 }

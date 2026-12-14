@@ -1,0 +1,31 @@
+{
+  "sheet": "eval/review/stage09_plan_completion.json",
+  "field": "plan_complete_student",
+  "summary": {
+    "react_agent": {
+      "true": 0,
+      "false": 0,
+      "pending": 8,
+      "rate_over_judged": null
+    },
+    "planner": {
+      "true": 0,
+      "false": 0,
+      "pending": 8,
+      "rate_over_judged": null
+    }
+  },
+  "ai_suggestions_not_human": {
+    "react_agent": {
+      "true": 4,
+      "false": 4,
+      "uncertain": 1
+    },
+    "planner": {
+      "true": 6,
+      "false": 2,
+      "uncertain": 1
+    }
+  },
+  "status": "PENDING STUDENT REVIEW (16 items)"
+}
