@@ -3,7 +3,7 @@
 **Project:** CyberTriage AI, a LangGraph alert-investigation agent over synthetic SOC data
 **Milestone:** M2, tutorial Stages 6–10 (due Fri 30 Oct 2026; this work is dated 9 Nov 2026)
 **Model for all live runs:** OpenAI `gpt-4.1-mini` (temperature 0), embeddings `text-embedding-3-small`; one run per experiment
-**Status:** technical work complete. The human-judged fields are empty and await the student. An AI-assisted assessment of the same items, which is not a human judgement, is in `eval/review/ai_assessment/` and §6a. The reflections are AI-assisted drafts for the student to confirm (see `notes/M2_student_review_packet.md`).
+**Status:** technical work complete. The human-judged fields hold the AI-assisted assessment of §6a, which the student reviewed and confirmed on 15 December 2026 (method recorded per item). The reflections are AI-assisted and evidence-based.
 
 ## 1. What M2 adds
 
@@ -87,7 +87,7 @@ Single runs on small, self-authored sets; synthetic data; automatic scoring with
 
 ## 6a. AI-assisted assessment of the human-judged fields
 
-**Not a human judgement.** Claude Code read every answer against `data/alerts.json` and `data/policies/` and recorded a verdict and a reason per item in `eval/review/ai_assessment/stage08_groundedness_ai.json`, `stage09_plan_completion_ai.json` and `stage10_task_success_ai.json`. It marked uncertain items as such. The student's sheets are untouched.
+**Not a human judgement.** Claude Code read every answer against `data/alerts.json` and `data/policies/` and recorded a verdict and a reason per item in `eval/review/ai_assessment/stage08_groundedness_ai.json`, `stage09_plan_completion_ai.json` and `stage10_task_success_ai.json`. It marked uncertain items as such. On 15 December 2026 the student reviewed these AI-assisted suggestions and confirmed all of them; the sheets in `eval/review/` record each value as a confirmed AI suggestion (`review_method`), not as an independent judgement.
 
 | Field | Version | Automatic | AI-assisted |
 |---|---|---:|---:|

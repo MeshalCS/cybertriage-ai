@@ -3,16 +3,16 @@
   "field": "plan_complete_student",
   "summary": {
     "react_agent": {
-      "true": 0,
-      "false": 0,
-      "pending": 8,
-      "rate_over_judged": null
+      "true": 4,
+      "false": 4,
+      "pending": 0,
+      "rate_over_judged": 0.5
     },
     "planner": {
-      "true": 0,
-      "false": 0,
-      "pending": 8,
-      "rate_over_judged": null
+      "true": 6,
+      "false": 2,
+      "pending": 0,
+      "rate_over_judged": 0.75
     }
   },
   "ai_suggestions_not_human": {
@@ -27,5 +27,5 @@
       "uncertain": 1
     }
   },
-  "status": "PENDING STUDENT REVIEW (16 items)"
+  "status": "COMPLETE"
 }

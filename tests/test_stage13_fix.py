@@ -124,7 +124,10 @@ def test_ai_assessment_files_are_labelled_and_separate_from_student_sheets():
         data = json.load(open(f"eval/review/ai_assessment/{name}"))
         assert "NOT A HUMAN JUDGEMENT" in data["assessor"]
     sheet = json.load(open("eval/review/stage13_hand_grading.json"))
-    assert all(item["human_correct"] is None for item in sheet["items"])  # the student's sheet stays empty
+    # a grade is never filled silently: every filled item records when and how it was made
+    assert all(item.get("reviewed_utc") and item.get("review_method", "blind") for item in sheet["items"] if item["human_correct"] is not None)
+    if any(item.get("student_saw_ai_suggestion") for item in sheet["items"]):
+        assert "not a blind" in sheet["review_method"]
 
 
 def test_trace_verifier_flags_bad_lines_secrets_and_raw_user_ids(tmp_path):

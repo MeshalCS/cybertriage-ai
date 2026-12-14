@@ -55,7 +55,7 @@ Audit date 2026-11-09. Every requirement is traced to its official source and to
 
 ## D. Items only the student can complete
 
-1. Grade the 20 Stage 13 answers by hand (`eval/review/stage13_hand_grading.json`), then run `python scripts/review.py agreement-stage13`.
+1. Optional: a blind independent grading of the 20 Stage 13 answers (the current grades are AI-assisted grades confirmed by the student on 15 December 2026).
 2. Confirm or rewrite the 20 reflection drafts.
 3. Optionally fill the M2 human-judged sheets (S8, S9, S10), or keep the declared AI-assisted assessment.
 4. LangSmith: add a key and find a run in the UI, or leave it as the documented limitation.

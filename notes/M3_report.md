@@ -3,7 +3,7 @@
 **Project:** CyberTriage AI, a LangGraph alert-investigation agent over synthetic SOC data
 **Milestone:** M3, tutorial Stages 11–13 (due Sun 15 Nov 2026)
 **Model for all live runs:** OpenAI `gpt-4.1-mini` (temperature 0); the Stage 13 judge is the same model with a structured `Verdict`
-**Status:** technical work complete. Three items remain for the student: the tutorial's hand grading of 20 answers (an AI-assisted grading is reported in §4 and is not a substitute), the LangSmith UI check (blocked: no API key), and confirming the AI-assisted reflection drafts (see `notes/M3_student_review_packet.md`).
+**Status:** technical work complete. The 20 Stage 13 grades are AI-assisted grades confirmed by the student (not a blind independent grading, §4). The LangSmith UI check is blocked: no API key.
 
 ## 1. What M3 adds
 
@@ -76,7 +76,7 @@ LangSmith needs only the student's API key (BLOCKED BY EXTERNAL ACCESS; JSONL tr
 
 The result is mixed and is reported as measured.
 
-**Judge validation.** The tutorial's 20-answer hand grading is **pending (student)**. An interim AI-assisted grading agrees with the judge on 19/20 (κ = 0.894; 10/10 on the 10 items graded blind). The one disagreement is the judge calling a record's own IP "invented". This is agreement between two AI systems, not a human validation.
+**Judge validation.** The student confirmed the AI-assisted grades of the 20 answers on 15 December 2026 (`eval/review/stage13_hand_grading.json`, `review_method` recorded); they agree with the judge on 19/20 (κ = 0.894; `eval/review/stage13_judge_agreement.json`). Because the grades were confirmed rather than produced blind and independently, this is not an independent human validation of the judge. The one disagreement is the judge calling a record's own IP "invented".
 
 ## 5. Cross-cutting findings
 

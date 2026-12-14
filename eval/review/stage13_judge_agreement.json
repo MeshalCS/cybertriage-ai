@@ -1,6 +1,24 @@
 {
   "sheet": "eval/review/stage13_hand_grading.json",
-  "graded": 0,
-  "pending": 20,
-  "status": "PENDING STUDENT REVIEW (20 of 20 items ungraded)"
+  "graded": 20,
+  "pending": 0,
+  "agreement": 0.95,
+  "cohens_kappa": 0.894,
+  "confusion": {
+    "human_yes_judge_yes": 12,
+    "human_yes_judge_no": 1,
+    "human_no_judge_yes": 0,
+    "human_no_judge_no": 7
+  },
+  "disagreements": [
+    {
+      "version": "stage10",
+      "id": "A04",
+      "human": true,
+      "judge": false
+    }
+  ],
+  "method": "student confirmation of the AI-assisted grades, not a blind independent grading (15 December 2026, Riyadh time; per-item timestamps in UTC)",
+  "independent_of_ai": false,
+  "status": "COMPLETE"
 }

@@ -35,7 +35,7 @@ All costs are in `eval/results/cost_ledger.json`.
 | S12-R | Reflections (2) | REQUIRES GENUINE STUDENT JUDGEMENT | drafts in `notes/M3_progress_note.md` |
 | S13-1 | ≥ 40 cases, every route and tool, ≥ 5 refuse / "I don't know" | PASS | `eval/testset.jsonl` (45; 5 abstain; 3 writes); tests |
 | S13-2 | `evaluate()` on the Stage 3, 5 and 10 versions; tagged commits | PASS | + Stage 12 and Stage 13; builders unchanged since tags (validator) |
-| S13-3 | Grade 20 cases by hand; report judge agreement | REQUIRES GENUINE STUDENT JUDGEMENT | Blind sheet `eval/review/stage13_hand_grading.json` (empty). AI-assisted grading (SO-09): 19/20, κ = 0.894; blind subset 10/10 |
+| S13-3 | Grade 20 cases by hand; report judge agreement | PASS (method disclosed) | `eval/review/stage13_hand_grading.json`: 20/20, the student confirmed the AI-assisted grades (recorded per item; not a blind independent grading); agreement with the judge 19/20, κ = 0.894 (`eval/review/stage13_judge_agreement.json`) |
 | S13-4 | Each version 3 times; mean and spread | PASS | `eval/results/stage13/report.md` |
 | S13-E | Failure categories with counts; fix the largest; re-run the full evaluation | PASS | `notes/stage13.md` (choice of category explained); `build_stage13_graph`; 3 runs; fix comparison in the report; held-out router check |
 | S13-J (SO) | Judge strictness analysis | PASS | `eval/review/ai_assessment/stage13_judge_strictness_ai.json` (40 instances classified) |

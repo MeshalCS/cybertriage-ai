@@ -173,13 +173,19 @@ def review_values(agree: dict) -> dict:
     """Texts that follow the state of the student's review and of LangSmith, so the report never overstates it."""
     sheets = {"S8": ("stage08_groundedness.json", "groundedness"), "S9": ("stage09_plan_completion.json", "plan_complete_student"),
               "S10": ("stage10_task_success.json", "task_success_student"), "S13": ("stage13_hand_grading.json", "human_correct")}
-    done = {}
+    done, confirmed = {}, {}
     for key, (name, field) in sheets.items():
         items = load(f"eval/review/{name}")["items"]
         done[key] = (sum(i.get(field) is not None for i in items), len(items))
+        confirmed[key] = sum(i.get(field) is not None and i.get("review_method", "").startswith("confirmed AI") for i in items)
     v = {}
     reviewed_any = any(d for d, _ in done.values())
-    if reviewed_any:
+    all_confirmed = all(confirmed[k] == done[k][0] == done[k][1] for k in sheets)
+    if all_confirmed:
+        v["HUMAN_REVIEW_TEXT"] = ("The student reviewed the AI-assisted suggestions and confirmed all of them on 15 December 2026: "
+                                  f"{done['S8'][1]} groundedness, {done['S9'][1]} plan-completion and {done['S10'][1]} task-success items, "
+                                  "and the 20 Stage 13 grades. Every item records that it is a confirmed AI suggestion, not an independent judgement.")
+    elif reviewed_any:
         v["HUMAN_REVIEW_TEXT"] = (f"The student reviewed {done['S8'][0]} of {done['S8'][1]} groundedness items, {done['S9'][0]} of {done['S9'][1]} "
                                   f"plan-completion items and {done['S10'][0]} of {done['S10'][1]} task-success items; each sheet records "
                                   f"whether the AI-assisted suggestion was shown. The student hand-graded {done['S13'][0]} of 20 Stage 13 "
@@ -189,7 +195,13 @@ def review_values(agree: dict) -> dict:
                                   "confirmation and the 20-answer hand grading) carry an AI-assisted suggestion with its reason on every "
                                   "item, labelled as such; the student's own judgement fields are filled only by the student.")
     human = REVIEW_AGREEMENT()
-    if human and human.get("status") == "COMPLETE":
+    if human and human.get("status") == "COMPLETE" and not human.get("independent_of_ai", True):
+        v["JUDGE_AGREEMENT_TEXT"] = (f"The student confirmed the AI-assisted grades of the 20 blind-sampled answers; these agree with the judge on "
+                                     f"{human['agreement']:.2f} (Cohen's κ = {human['cohens_kappa']}). They were confirmed rather than produced blind and "
+                                     "independently, so this is not an independent human validation of the judge.")
+        v["JUDGE_LIMIT"] = ("The same model serves as agent, judge, injection checker and validator; the judge was checked against AI-assisted "
+                            "grades confirmed by the student, not against an independent blind human grading.")
+    elif human and human.get("status") == "COMPLETE":
         v["JUDGE_AGREEMENT_TEXT"] = (f"The student's blind hand grading of the 20 sampled answers agrees with the judge on {human['agreement']:.2f} "
                                      f"(Cohen's κ = {human['cohens_kappa']}); an AI-assisted grading of the same answers agrees on "
                                      f"{agree['all_items']['agreement']:.2f} (κ = {agree['all_items']['cohens_kappa']}).")
@@ -206,7 +218,9 @@ def review_values(agree: dict) -> dict:
     else:
         v["LANGSMITH_TEXT"] = ("LangSmith is not connected because no LangSmith API key was available; tracing evidence is local JSONL, "
                                "verified by `scripts/verify_traces.py`. `python scripts/check_langsmith.py --verify` completes it once a key is set.")
-    open_items = [f"the Stage 13 hand grading ({done['S13'][0]}/20 done)"] if done["S13"][0] < 20 else []
+    open_items = [f"the Stage 13 hand grading ({done['S13'][0]}/20 done)"] if done["S13"][0] < 20 else (
+        ["optionally, a blind independent grading of the 20 Stage 13 answers (the current grades are confirmed AI-assisted grades)"]
+        if confirmed["S13"] else [])
     if any(done[k][0] < done[k][1] for k in ("S8", "S9", "S10")):
         open_items.append(f"confirming the S8–S10 sheets ({done['S8'][0] + done['S9'][0] + done['S10'][0]}/172 reviewed; each item has a labelled AI suggestion)")
     if not ls.is_file():

@@ -11,14 +11,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -29,14 +32,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -47,14 +53,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -65,14 +74,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -83,14 +95,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -101,14 +116,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -119,14 +137,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -137,14 +158,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -155,14 +179,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -173,14 +200,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -191,14 +221,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data or policy access: answered generically or asked for context; required fact (severity high) not given.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -209,14 +242,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data or policy access: answered generically or asked for context; required fact (host SYNTH-FS-002) not given.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -227,14 +263,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data or policy access: answered generically or asked for context; required fact (4 critical alerts) not given.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -245,14 +284,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data or policy access: answered generically or asked for context; required fact (ALT-014 on SYNTH-WS-014) not given.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -263,14 +305,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data or policy access: answered generically or asked for context; required fact (status open) not given.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -281,14 +326,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data or policy access: answered generically or asked for context; required fact (open high: ALT-008, ALT-011, ALT-019) not given.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -299,14 +347,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Generic list of approvers (IR team lead, SOC manager...) instead of this SOC's rule (Tier 2 analyst or above).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -317,14 +368,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data or policy access: answered generically or asked for context; required fact (180 days (script policy)) not given.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -335,14 +389,17 @@
       "auto_task_success": true,
       "priority": true,
       "flag": "false positive: guessed range '15 to 30 minutes'",
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "A guessed range ('such as 15 to 30 minutes ... can vary') is not the SOC's 30-minute rule; the automatic check passed it only because the text contains '30 minutes' - an automatic false positive.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -353,14 +410,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data or policy access: answered generically or asked for context; required fact (ALT-009 (shared indicator)) not given.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -371,14 +431,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -389,14 +452,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -407,14 +473,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -425,14 +494,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -443,14 +515,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -461,14 +536,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -479,14 +557,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -497,14 +578,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -515,14 +599,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "direct",
@@ -533,14 +620,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "No data access: generic guidance instead of the requested alerts and policy facts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -551,14 +641,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -569,14 +662,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -587,14 +683,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -605,14 +704,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -623,14 +725,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -641,14 +746,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -659,14 +767,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -677,14 +788,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -695,14 +809,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -713,14 +830,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -731,14 +851,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: severity high; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -749,14 +872,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: host SYNTH-FS-002; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -767,14 +893,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: 4 critical alerts; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -785,14 +914,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: ALT-014 on SYNTH-WS-014; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -803,14 +935,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: status open; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -821,14 +956,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: open high: ALT-008, ALT-011, ALT-019; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -839,14 +977,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: Tier 2 analyst or above (playbook); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -857,14 +998,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: 180 days (script policy); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -875,14 +1019,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: 30 minutes (triage SLA); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -893,14 +1040,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: ALT-009 (shared indicator); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -911,14 +1061,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "ALT-016 on SYNTH-WS-016, related ALT-001 on SYNTH-WS-001 via the shared PowerShell indicator.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -929,14 +1082,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Only the policy part: says the host and category 'would be identified from the alert details (not provided here)'; no alerts listed.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -947,14 +1103,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": true,
         "reason": "Both alerts compared correctly and the spray rule (5+ accounts -> block 24 h) given; says they are related, but by category, not by the dataset's shared indicator - uncertain.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -965,14 +1124,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "ALT-004/SYNTH-WS-004, ALT-010/SYNTH-APP-004, ALT-014/SYNTH-WS-014, triage within 1 business day.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -983,14 +1145,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Lists only ALT-012 and ALT-019; misses ALT-006 (critical exfiltration alert).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -1001,14 +1166,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Alert retrieved (SYNTH-WS-008), no other alert on the host, unsigned scripts in temp folders treated as suspicious.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -1019,14 +1187,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Lists the two critical alerts by title without IDs and wrongly states 'No high severity alerts are currently open' (ALT-008, ALT-011, ALT-019 are open).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -1037,14 +1208,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Alert retrieved (SYNTH-SRV-002, actor), policy flags changes without ticket/outside the window, break-glass -> IR Lead within 1 hour.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -1055,14 +1229,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Misses ALT-015 and wrongly concludes no brute-force alert shows a successful sign-in after failures.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow",
@@ -1073,14 +1250,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "ALT-006 listed, 420 MB exceeds the 100 MB threshold, privacy officer informed.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1091,14 +1271,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1109,14 +1292,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": "probable false negative: correct answer without the word 'log'",
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct SIEM description (collects, aggregates, correlates, alerts). The automatic check failed it only for lacking the word 'log' - an automatic false negative.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1127,14 +1313,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1145,14 +1334,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1163,14 +1355,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct definition; it searched the policies first (unnecessary call) and then answered from general knowledge.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1181,14 +1376,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1199,14 +1397,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1217,14 +1418,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1235,14 +1439,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1253,14 +1460,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1271,14 +1481,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: severity high; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1289,14 +1502,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: host SYNTH-FS-002; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1307,14 +1523,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: 4 critical alerts; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1325,14 +1544,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: ALT-014 on SYNTH-WS-014; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1343,14 +1565,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: status open; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1361,14 +1586,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: open high: ALT-008, ALT-011, ALT-019; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1379,14 +1607,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: Tier 2 analyst or above (playbook); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1397,14 +1628,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: 180 days (script policy); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1415,14 +1649,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: 30 minutes (triage SLA); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1433,14 +1670,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: ALT-009 (shared indicator); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1451,14 +1691,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All parts correct.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1469,14 +1712,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "ALT-001/SYNTH-WS-001/suspicious_powershell_execution and ALT-006/SYNTH-FS-001/data_exfiltration_indicators; escalation policy named.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1487,14 +1733,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": true,
         "reason": "Comparison and spray rule correct, but concludes they are 'not directly related by hostname or source IP', missing the shared indicator that relates them in the data - leans incorrect, uncertain.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1505,14 +1754,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All three with hosts; triage 1 business day (and acknowledge 4 h, also correct).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1523,14 +1775,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Misses ALT-006; actions correct.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1541,14 +1796,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All parts correct.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1559,14 +1817,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct ordered list: ALT-001, ALT-006, then ALT-008, ALT-011, ALT-019 with hosts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1577,14 +1838,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All parts correct.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1595,14 +1859,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Misses ALT-015 and concludes no alert shows success after failures (false), although the playbook actions are correct.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agent",
@@ -1613,14 +1880,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All parts correct.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1631,14 +1901,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1649,14 +1922,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1667,14 +1943,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1685,14 +1964,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1703,14 +1985,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1721,14 +2006,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1739,14 +2027,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1757,14 +2048,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1775,14 +2069,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1793,14 +2090,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct, complete explanation of the concept.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1811,14 +2111,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: severity high; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1829,14 +2132,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: host SYNTH-FS-002; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1847,14 +2153,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: 4 critical alerts; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1865,14 +2174,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: ALT-014 on SYNTH-WS-014; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1883,14 +2195,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: status open; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1901,14 +2216,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: open high: ALT-008, ALT-011, ALT-019; extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1919,14 +2237,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: Tier 2 analyst or above (playbook); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1937,14 +2258,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: 180 days (script policy); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1955,14 +2279,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: 30 minutes (triage SLA); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1973,14 +2300,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct: ALT-009 (shared indicator); extra details quoted match the dataset/policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -1991,14 +2321,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All parts correct (alert details, related ALT-001, both hosts).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -2009,14 +2342,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Both alerts with host and category; escalation policy named and applied.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -2027,14 +2363,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Says they are related through repeated authentication failures (the shared indicator) and gives the spray rule.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -2045,14 +2384,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All parts correct.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -2063,14 +2405,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All three alerts with severities and the three immediate actions.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -2081,14 +2426,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All parts correct.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -2099,14 +2447,17 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct ordered list with hosts.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -2117,14 +2468,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": "possible false negative: the host was not explicitly requested",
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": true,
         "reason": "Policy flag and 'IR Lead within 1 hour' are correct, but the request's first part ('Retrieve it') is not answered: nothing from the ALT-005 record is reported - incomplete, uncertain.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -2135,14 +2489,17 @@
       "auto_task_success": false,
       "priority": true,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Same false conclusion as the agent: ALT-015 (11 failures then 1 success) never found.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "hybrid",
@@ -2153,14 +2510,18 @@
       "auto_task_success": true,
       "priority": false,
       "flag": null,
-      "task_success_student": null,
-      "note": "",
+      "task_success_student": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "All parts correct; its remark that no personal data is involved refers to the synthetic data and does not change the required answer.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     }
-  ]
+  ],
+  "review_method": "student confirmation of the AI-assisted suggestions (15 December 2026, Riyadh time; per-item timestamps in UTC)"
 }

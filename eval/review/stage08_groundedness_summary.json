@@ -3,16 +3,16 @@
   "field": "groundedness",
   "summary": {
     "workflow_rag": {
-      "true": 0,
-      "false": 0,
-      "pending": 18,
-      "rate_over_judged": null
+      "true": 15,
+      "false": 3,
+      "pending": 0,
+      "rate_over_judged": 0.833
     },
     "agentic_rag": {
-      "true": 0,
-      "false": 0,
-      "pending": 18,
-      "rate_over_judged": null
+      "true": 17,
+      "false": 1,
+      "pending": 0,
+      "rate_over_judged": 0.944
     }
   },
   "ai_suggestions_not_human": {
@@ -27,5 +27,5 @@
       "uncertain": 1
     }
   },
-  "status": "PENDING STUDENT REVIEW (36 items)"
+  "status": "COMPLETE"
 }

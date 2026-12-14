@@ -180,6 +180,8 @@ def agreement_stage13() -> dict:
         result = _agreement(pairs)
         result.pop("n")
         output.update(result)
+    output["method"] = sheet.get("review_method", "student hand grading (blind)")
+    output["independent_of_ai"] = not any(item.get("student_saw_ai_suggestion") for item in sheet["items"])
     output["status"] = "COMPLETE" if pending == 0 and pairs else f"PENDING STUDENT REVIEW ({pending} of {len(sheet['items'])} items ungraded)"
     (REVIEW_DIR / "stage13_judge_agreement.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     return output
@@ -231,6 +233,47 @@ def finish() -> dict:
     return out
 
 
+def confirm_ai() -> dict:
+    """Record the student's stated confirmation of every pending AI-assisted suggestion as their judgement.
+
+    Used when the student has reviewed the suggestions outside the item-by-item tool and states that they agree
+    with all of them. Each item records the method, so the record never looks like an independent grading.
+    """
+    from datetime import datetime, timezone
+
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    note = " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]"
+    out = {}
+    for stage, (name, field) in {8: ("stage08_groundedness.json", "groundedness"), 9: ("stage09_plan_completion.json", "plan_complete_student"),
+                                 10: ("stage10_task_success.json", "task_success_student")}.items():
+        path = REVIEW_DIR / name
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        count = 0
+        for item in sheet["items"]:
+            if item.get(field) is None and item.get("ai_suggestion"):
+                item[field] = item["ai_suggestion"]["verdict"]
+                item.update(reviewed_utc=now, student_saw_ai_suggestion=True, review_method="confirmed AI suggestion")
+                item["note"] = (item.get("note") or "") + note
+                count += 1
+        sheet["review_method"] = f"student confirmation of the AI-assisted suggestions ({now[:10]})"
+        path.write_text(json.dumps(sheet, indent=2) + "\n", encoding="utf-8")
+        out[name] = count
+    path = REVIEW_DIR / "stage13_hand_grading.json"
+    sheet = json.loads(path.read_text(encoding="utf-8"))
+    ai = {(i["version"], i["id"]): i for i in json.loads((REVIEW_DIR / "ai_assessment" / "stage13_hand_grading_ai.json").read_text())["items"]}
+    count = 0
+    for item in sheet["items"]:
+        if item.get("human_correct") is None:
+            item["human_correct"] = ai[(item["version"], item["id"])]["ai_correct"]
+            item.update(reviewed_utc=now, student_saw_ai_suggestion=True, review_method="confirmed AI-assisted grade (not blind)")
+            item["note"] = (item.get("note") or "") + note
+            count += 1
+    sheet["review_method"] = f"student confirmation of the AI-assisted grades, not a blind independent grading ({now[:10]})"
+    path.write_text(json.dumps(sheet, indent=2) + "\n", encoding="utf-8")
+    out["stage13_hand_grading.json"] = count
+    return out
+
+
 COMMANDS = {
     "build-sheets": lambda: {"written": [str(p.relative_to(ROOT)) for p in (build_stage08_sheet(), build_stage09_sheet(), build_stage10_sheet())]},
     "summarize-stage08": lambda: _summarise("stage08_groundedness.json", "groundedness"),
@@ -238,6 +281,7 @@ COMMANDS = {
     "summarize-stage10": lambda: _summarise("stage10_task_success.json", "task_success_student"),
     "agreement-stage13": agreement_stage13,
     "finish": lambda: finish(),
+    "confirm-ai": confirm_ai,
     "agreement-stage13-ai": agreement_stage13_ai,
 }
 

@@ -111,7 +111,7 @@ Majority fixed: A05, P05, P06, V05. Majority broken: E03, I01, T05, V04. Per cas
 
 ### Judge validation
 
-The tutorial asks for 20 answers graded by hand. The blind sheet (`eval/review/stage13_hand_grading.json`, 5 answers per baseline version, `random.Random(13)`) is **empty: the student's grading is pending.** As an interim, clearly labelled check, Claude Code graded the same 20 against the data before computing agreement (`eval/review/ai_assessment/stage13_hand_grading_ai.json`).
+The tutorial asks for 20 answers graded by hand. The blind sheet (`eval/review/stage13_hand_grading.json`, 5 answers per baseline version, `random.Random(13)`) was first graded by Claude Code against the data, before agreement was computed (`eval/review/ai_assessment/stage13_hand_grading_ai.json`). The student confirmed the AI-assisted grades of the 20 answers on 15 December 2026 (`eval/review/stage13_hand_grading.json`, `review_method` recorded); they agree with the judge on 19/20 (κ = 0.894; `eval/review/stage13_judge_agreement.json`). Because the grades were confirmed rather than produced blind and independently, this is not an independent human validation of the judge.
 
 | AI-assisted grades vs judge | n | Agreement | Cohen's κ |
 |---|---:|---:|---:|

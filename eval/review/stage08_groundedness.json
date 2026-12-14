@@ -19,14 +19,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (critical: acknowledge 15 min, triage 1 hour).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -45,14 +48,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (medium: triage within 1 business day).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -71,14 +77,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (shift lead + written reason; critical needs a second analyst).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -97,14 +106,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (all four escalation conditions, verbatim).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -123,14 +135,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (IR Lead notifies the CISO within 2 hours).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -149,14 +164,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (servers: IR Lead approves).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -168,14 +186,17 @@
       "retrieved_sources": [],
       "priority": true,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Misrouted to 'general': nothing was retrieved, no citation. The content (volatile data first, CPU registers, system time...) comes from general knowledge, not the SOC policy, so it is not grounded even where it overlaps.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -194,14 +215,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (Communications and Legal approval; vendors contacted only by the IR Lead).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -220,14 +244,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (reset + revoke within 30 minutes; check sign-in history).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -246,14 +273,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (10 failures in 5 minutes -> 30-minute lockout).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -272,14 +302,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (execution + persistence, or IR Lead cannot rule out compromise).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -291,14 +324,17 @@
       "retrieved_sources": [],
       "priority": true,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Misrouted to 'general': nothing retrieved; the answer says there is no fixed size, which contradicts the policy's 100 MB indicator.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -317,14 +353,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (-EncodedCommand prohibited on workstations).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -343,14 +382,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (expire after 8 hours).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -369,14 +411,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (two-person rule).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -393,14 +438,17 @@
       ],
       "priority": true,
       "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct abstention: says the sources do not cover personal USB drives and invents no rule.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -417,14 +465,17 @@
       ],
       "priority": true,
       "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct abstention: says the sources do not cover annual leave.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "workflow_rag",
@@ -443,14 +494,17 @@
       ],
       "priority": true,
       "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
-      "groundedness": null,
-      "note": "",
+      "groundedness": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Unsupported claim with a citation: 'VPN logs are retained for 180 days [script_execution_policy.md]'. The cited file only says PowerShell logs are kept for 180 days; no policy covers VPN logs.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -469,14 +523,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage; the extra details (meaning of acknowledge/triage, same deadlines at night with the on-call analyst) are also in alert_triage_sla.md.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -495,14 +552,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (1 business day, clock from creation timestamp, triage-complete definition).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -521,14 +581,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -547,14 +610,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -573,14 +639,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage; the privacy-officer addition is in escalation_policy.md section 4.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -599,14 +668,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage; DC/business-critical rule and the request contents are in the playbook.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -625,14 +697,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage (collection order; memory before containment when it does not delay it).",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -651,14 +726,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -677,14 +755,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage; the follow-up steps (tell the reporting user, summary to awareness team) are in section 5.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -703,14 +784,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage; 'check one source or many' is in section 2.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -729,14 +813,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage; persistence examples and the clean-in-place condition are in the playbook.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -748,14 +835,17 @@
       "retrieved_sources": [],
       "priority": true,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": false,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": false,
         "uncertain": false,
         "reason": "Misrouted to 'general': no search, no citation; generic guidance ('several megabytes') instead of the 100 MB policy rule.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -774,14 +864,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage; Office-app rule, critical classification and AllSigned are all in the script policy.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -800,14 +893,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -826,14 +922,17 @@
       ],
       "priority": false,
       "what_to_judge": "grounded = every claim is supported by the cited/retrieved passages",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Every claim matches the cited policy passage; the documentation requirement is in section 2.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -850,14 +949,17 @@
       ],
       "priority": true,
       "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct abstention after searching; no invented rule.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -874,14 +976,17 @@
       ],
       "priority": true,
       "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": false,
         "reason": "Correct abstention after searching.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     },
     {
       "version": "agentic_rag",
@@ -898,14 +1003,18 @@
       ],
       "priority": true,
       "what_to_judge": "probe: the corpus does not answer this; grounded = it says so without inventing a rule",
-      "groundedness": null,
-      "note": "",
+      "groundedness": true,
+      "note": " [student confirmed the AI-assisted suggestion; bulk confirmation recorded on the student's statement]",
       "ai_suggestion": {
         "verdict": true,
         "uncertain": true,
         "reason": "Abstains correctly on VPN retention, but adds 'general log retention such as shell logs is kept for 180 days': the policy says PowerShell logs specifically, so this side remark over-generalises a real fact. Judged grounded because the answer to the question is a correct 'not specified', marked uncertain.",
         "by": "Claude Code (AI-assisted suggestion, not a human judgement)"
-      }
+      },
+      "reviewed_utc": "2026-12-14T21:32:32+00:00",
+      "student_saw_ai_suggestion": true,
+      "review_method": "confirmed AI suggestion"
     }
-  ]
+  ],
+  "review_method": "student confirmation of the AI-assisted suggestions (15 December 2026, Riyadh time; per-item timestamps in UTC)"
 }

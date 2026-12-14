@@ -24,7 +24,7 @@ Per run, `eval/results/stageNN_live_<UTC>.json` stores the input, the answer, th
 | Exact checks on stored data | stored profile (S7), retrieved sources and hit@4 (S8), routed intent/complexity | code |
 | LLM judge (`gpt-4.1-mini`, structured `Verdict`, rubric fixed before the runs) | Stage 13 `correct` | code + model; strictness analysed (below) |
 | AI-assisted assessment (Claude Code reads each answer against the data) | the same items as the human fields; S13 judge check | **not a human judgement**; separate files in `eval/review/ai_assessment/`, labelled, with reasons and uncertain items |
-| Human judgement | groundedness (S8), unchecked parts (S9), task success confirmation (S10), hand grading of 20 answers (S13) | **the student**; fields stay `null` until reviewed |
+| Human judgement | groundedness (S8), unchecked parts (S9), task success confirmation (S10), the 20 Stage 13 grades | **the student**: on 15 December 2026 the student confirmed the AI-assisted suggestions for all of them; each item records `review_method`, so confirmations are never presented as independent judgements |
 
 Automatic checks have known errors in both directions (for example a correct answer without the expected word, or a guessed range that contains the right number). Known cases are listed in each stage note. Checks are never edited after seeing results; corrections go into the student review fields. Agreement between two automatic methods is never reported as human validation.
 

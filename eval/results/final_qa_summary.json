@@ -1,17 +1,17 @@
 {
-  "timestamp_utc": "2026-12-14T21:24:16+00:00",
-  "git_head": "bd1d845",
+  "timestamp_utc": "2026-12-14T21:36:31+00:00",
+  "git_head": "9403669",
   "all_ok": true,
   "gates": {
     "pytest": {
       "ok": true,
       "exit": 0,
-      "tests": 228,
+      "tests": 229,
       "failures": 0,
       "errors": 0,
       "skipped": 4,
-      "passed": 224,
-      "tail": "224 passed, 4 skipped in 12.91s"
+      "passed": 225,
+      "tail": "225 passed, 4 skipped in 10.19s"
     },
     "validate_m1": {
       "ok": true,
@@ -31,15 +31,10 @@
       "exit": 0,
       "name": "M4 validator",
       "status_counts": {
-        "PASS": 81,
-        "NEEDS": 4,
+        "PASS": 85,
         "BLOCKED": 1
       },
       "non_pass": [
-        "NEEDS STUDENT REVIEW  Stage 8 review sheet stage08_groundedness.json - 36 of 36 pending",
-        "NEEDS STUDENT REVIEW  Stage 9 review sheet stage09_plan_completion.json - 16 of 16 pending",
-        "NEEDS STUDENT REVIEW  Stage 10 review sheet stage10_task_success.json - 120 of 120 pending",
-        "NEEDS STUDENT REVIEW  Stage 13 judge validation (hand grading of 20 answers) - 20 of 20 pending",
         "BLOCKED               Stage 12 LangSmith tracing - BLOCKED: no LangSmith API key. JSONL tracing (app/monitor.py) works without it. See this script's docstring f"
       ]
     },
@@ -53,7 +48,7 @@
     },
     "secret_scan": {
       "ok": true,
-      "files_scanned": 345,
+      "files_scanned": 346,
       "hits": [],
       "env_ignored": true,
       "env_tracked": false

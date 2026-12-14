@@ -190,8 +190,11 @@ def check_results(last: int) -> None:
                 continue
             items = json.loads(sheet_path.read_text(encoding="utf-8"))["items"]
             pending = sum(item.get(field) is None for item in items)
-            report("NEEDS STUDENT REVIEW" if pending else "PASS", f"Stage {n} review sheet {sheet_path.name}",
-                   f"{pending} of {len(items)} pending")
+            unrecorded = sum(item.get(field) is not None and not item.get("reviewed_utc") for item in items)
+            methods = sorted({item.get("review_method", "student judgement") for item in items if item.get(field) is not None})
+            status = "FAIL" if unrecorded else ("NEEDS STUDENT REVIEW" if pending else "PASS")
+            report(status, f"Stage {n} review sheet {sheet_path.name}",
+                   f"{pending} of {len(items)} pending; {unrecorded} filled without a review record; method: {', '.join(methods) or 'none'}")
 
 
 def check_stage13(last: int) -> None:
@@ -208,8 +211,9 @@ def check_stage13(last: int) -> None:
     report("PASS" if data.get("fix_comparison") else "FAIL", "Stage 13: fix re-evaluated against the previous version")
     sheet = json.loads((ROOT / "eval/review/stage13_hand_grading.json").read_text(encoding="utf-8"))
     pending = sum(item.get("human_correct") is None for item in sheet["items"])
-    report("NEEDS STUDENT REVIEW" if pending else "PASS", "Stage 13 judge validation (hand grading of 20 answers)",
-           f"{pending} of {len(sheet['items'])} pending")
+    method = sheet.get("review_method", "student hand grading (blind)")
+    report("NEEDS STUDENT REVIEW" if pending else "PASS", "Stage 13 judge validation (20 graded answers)",
+           f"{pending} of {len(sheet['items'])} pending; method: {method}")
     labelled = []
     for name in AI_ASSESSMENTS:
         path = ROOT / "eval/review/ai_assessment" / name

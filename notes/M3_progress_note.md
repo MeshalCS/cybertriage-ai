@@ -2,7 +2,7 @@
 
 **CyberTriage AI** · Meshal · MAI 580 · repository `MeshalCS/cybertriage-ai`, tags `stage-11` … `stage-13`
 
-> **AI-use note.** Prepared with AI assistance (Claude Code) from the recorded results. The reflection answers are AI-assisted and evidence-based (see `notes/ai_usage_disclosure.md`). The tutorial's 20-answer hand grading has not been done by the student; the agreement figures below come from an AI-assisted grading, which is not a substitute for it.
+> **AI-use note.** Prepared with AI assistance (Claude Code) from the recorded results. The reflection answers are AI-assisted and evidence-based (see `notes/ai_usage_disclosure.md`). For the 20-answer judge check, the student confirmed the AI-assisted grades (a confirmation, not a blind independent grading).
 
 ## What was built
 
@@ -40,7 +40,7 @@ The fix targeted misroutes, the largest category of genuine failures (Stage 10: 
 - Executed writes beyond the requested one fell from 4 to 0.
 - Judged correctness did not measurably improve (35/45 by majority in both versions): the strict judge failed newly well-routed answers for true extra details, and run-to-run variation cancelled the rest.
 
-Judge check: the student's hand grading is pending. The AI-assisted grading agrees with the judge on 19/20 (κ = 0.894; blind subset 10/10).
+Judge check: the student-confirmed AI-assisted grades agree with the judge on 19/20 (κ = 0.894; on the 10 items the AI graded blind, 10/10). This is not an independent human validation of the judge.
 
 ## Reflections (AI-assisted, evidence-based)
 

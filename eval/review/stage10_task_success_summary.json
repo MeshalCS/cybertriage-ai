@@ -3,28 +3,28 @@
   "field": "task_success_student",
   "summary": {
     "direct": {
-      "true": 0,
-      "false": 0,
-      "pending": 30,
-      "rate_over_judged": null
+      "true": 10,
+      "false": 20,
+      "pending": 0,
+      "rate_over_judged": 0.333
     },
     "workflow": {
-      "true": 0,
-      "false": 0,
-      "pending": 30,
-      "rate_over_judged": null
+      "true": 26,
+      "false": 4,
+      "pending": 0,
+      "rate_over_judged": 0.867
     },
     "agent": {
-      "true": 0,
-      "false": 0,
-      "pending": 30,
-      "rate_over_judged": null
+      "true": 27,
+      "false": 3,
+      "pending": 0,
+      "rate_over_judged": 0.9
     },
     "hybrid": {
-      "true": 0,
-      "false": 0,
-      "pending": 30,
-      "rate_over_judged": null
+      "true": 28,
+      "false": 2,
+      "pending": 0,
+      "rate_over_judged": 0.933
     }
   },
   "ai_suggestions_not_human": {
@@ -49,5 +49,5 @@
       "uncertain": 1
     }
   },
-  "status": "PENDING STUDENT REVIEW (120 items)"
+  "status": "COMPLETE"
 }

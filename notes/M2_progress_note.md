@@ -2,7 +2,7 @@
 
 **CyberTriage AI** · Meshal · MAI 580 · repository `MeshalCS/cybertriage-ai`, tags `stage-06` … `stage-10`
 
-> **AI-use note.** Prepared with AI assistance (Claude Code) from the recorded results. The reflection answers are AI-assisted and evidence-based (see `notes/ai_usage_disclosure.md`). The human-judged review fields are still empty; an AI-assisted assessment of the same items is reported separately below and is not a human judgement.
+> **AI-use note.** Prepared with AI assistance (Claude Code) from the recorded results. The reflection answers are AI-assisted and evidence-based (see `notes/ai_usage_disclosure.md`). The human-judged review fields hold AI-assisted suggestions that the student reviewed and confirmed on 15 December 2026; each item records that method.
 
 ## What was built
 
@@ -43,7 +43,7 @@ Chart: `notes/figures/stage10_success_vs_cost.svg`. Hybrid routing 29/30. Agent 
 
 ## AI-assisted assessment of the human-judged fields (not a human judgement)
 
-The automatic checks are substring checks. Claude Code read every answer against the dataset and policies (files in `eval/review/ai_assessment/`); the student's sheets in `eval/review/` are untouched.
+The automatic checks are substring checks. Claude Code read every answer against the dataset and policies (files in `eval/review/ai_assessment/`); the student confirmed all of them on 15 December 2026 (method recorded per item in `eval/review/`).
 
 | Field | Version | Automatic | AI-assisted | Uncertain |
 |---|---|---:|---:|---:|

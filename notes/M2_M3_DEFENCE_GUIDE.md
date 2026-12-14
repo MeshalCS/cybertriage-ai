@@ -15,7 +15,7 @@ A preparation sheet for the M2/M3 demo and questions. The detailed answers are i
 3. **M3 (Stages 11–13)** added oversight and measurement.
    - **Approval:** writes pause for human approval (0 writes without approval, 0 after a rejection, and a pending approval survives a restart). The first experiment showed the gate held but the proposals were often wrong. A deterministic write guard now blocks a proposal before approval if it does not match the request, and in the re-run the wrong and duplicate executed writes fell from 5 to 0.
    - **Tracing:** every run is traced to JSONL, and the logs are verified.
-   - **Evaluation:** a 45-case test set, 3 runs per version, and an LLM judge. The judge was checked on 20 blind answers: an AI-assisted check is done; the student's own grading is pending or done.
+   - **Evaluation:** a 45-case test set, 3 runs per version, and an LLM judge. The judge was checked on 20 blind-sampled answers against AI-assisted grades that you reviewed and confirmed (19/20, κ = 0.894).
    - **Fix:** the failure analysis showed misroutes are the largest category of real failures. The router fix was checked on 58 held-out requests and re-evaluated 3 times.
 
 **The Stage 13 result in one sentence:** the fix cut misroutes from 12 to 5, raised route and tool accuracy, and removed all unrequested writes, but judged correctness stayed flat (0.770 → 0.778; 35/45 by majority both times). The reason is measured, not guessed: the strict judge failed some newly correct answers, and run-to-run variation cancelled the rest. Say this plainly; it is a defensible negative result.
@@ -44,7 +44,7 @@ A preparation sheet for the M2/M3 demo and questions. The detailed answers are i
 
 ## 3. Questions you are likely to get, and honest short answers
 
-1. **"Did you grade the 20 answers by hand?"** Answer exactly what happened. An AI-assisted grading exists: 19/20 agreement with the judge, κ = 0.89, with blindness disclosed per item. The tutorial asks for your own grading. If you have done it, give your number from `python scripts/review.py agreement-stage13`; if not, say it is pending. Do not present the AI-assisted figure as yours.
+1. **"Did you grade the 20 answers by hand?"** Say exactly what happened: an AI-assisted grading was made against the data, and you reviewed it and confirmed every grade. The sheet records this method. It agrees with the judge on 19/20 (κ = 0.894). It is a confirmation, not a blind independent grading, so it is weaker evidence than a blind grading; say so if asked.
 2. **"Why is the judge's accuracy for Stage 12 only 0.77 if the system is good?"** The judge is strict. Among the 40 failures labelled "hallucination", 8 answers stated every reference fact and 11 more missed only the word "open"; only 1 contained an invented fact (`eval/review/ai_assessment/stage13_judge_strictness_ai.json`). The judge has no access to the data, so it treats true details missing from the reference as invented. The metric therefore understates quality, and the bias affects every version.
 3. **"The largest category for Stage 12 was 'hallucination' (13), not misroute (12). Why fix routing?"** Because most of those 13 are judge errors or minor omissions spread over six cases with different causes. The 12 misroutes are four cases failing the same way in all three runs, for one cause: the direct path cannot look anything up. Misroute is also the largest category for Stage 10 (28 of 51). This decision was made after seeing the counts, and the reports say so.
 4. **"Isn't your router fix overfitted to the test set?"** It was designed after seeing test-set failures, so the test-set improvement alone is not proof. That is why the router was also run on 58 held-out requests from earlier stages, none of them in the test set. Its "simple" description lists the 13 policy documents' topics rather than test questions, and the two deterministic rules are about capabilities. One held-out item (P15) was inspected while refining the question rule; the notes disclose this.
@@ -57,7 +57,7 @@ A preparation sheet for the M2/M3 demo and questions. The detailed answers are i
 ## 4. Weak points (say them before you are asked)
 
 - Small, self-written sets (45 / 30 / 20 cases) on synthetic data; the test set's author also built the system.
-- A single model serves as both agent and judge (`gpt-4.1-mini`), and the judge is strict; human validation of the judge is the student's task.
+- A single model serves as both agent and judge (`gpt-4.1-mini`), and the judge is strict; it was checked against AI-assisted grades you confirmed, not a blind independent grading.
 - The Stage 11 experiments are single runs; the approver is a fixed policy, not a person.
 - The planner path is the most expensive and the weakest per token; write requests still go through it.
 - The write guard is English-only regex.
@@ -66,7 +66,7 @@ A preparation sheet for the M2/M3 demo and questions. The detailed answers are i
 ## 5. Before the defence
 
 - [ ] Confirm or rewrite the 20 reflection drafts (`notes/M2_progress_note.md`, `notes/M3_progress_note.md`).
-- [ ] Grade the 20 Stage 13 answers yourself (`eval/review/stage13_hand_grading.json`), then run `python scripts/review.py agreement-stage13`.
+- [x] Review the AI-assisted grades and suggestions (done 15 December 2026; recorded as confirmations).
 - [ ] Optionally fill the M2 sheets (groundedness, plan completion, task success), or keep the AI-assisted assessment, declared as such.
 - [ ] Optionally connect LangSmith (`python scripts/check_langsmith.py` lists the steps).
 - [ ] Read `notes/ai_usage_disclosure.md` and correct anything that does not match your own use.

@@ -1,6 +1,6 @@
 # M3 Student Review Packet (Stages 11–13)
 
-**Every human-judged field is still empty, and nothing has been approved on your behalf.** An AI-assisted grading of the 20 Stage 13 answers, and an analysis of the judge's strictness, are kept separately in `eval/review/ai_assessment/`. They are labelled as not human judgements; do not copy them into your sheet as your own grades. The M1 and M2 review items are in their own packets (`notes/M1_student_review_packet.md`, `notes/M2_student_review_packet.md`).
+**Status 15 December 2026: you reviewed the AI-assisted suggestions and confirmed all of them; each item records that method.** An AI-assisted grading of the 20 Stage 13 answers, and an analysis of the judge's strictness, are kept separately in `eval/review/ai_assessment/`. They are labelled as not human judgements; do not copy them into your sheet as your own grades. The M1 and M2 review items are in their own packets (`notes/M1_student_review_packet.md`, `notes/M2_student_review_packet.md`).
 
 **Technical status:** M3 implemented, tested, measured and tagged. **Academic status:** the items below are pending.
 

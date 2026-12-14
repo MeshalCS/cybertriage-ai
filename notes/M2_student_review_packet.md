@@ -1,6 +1,6 @@
 # M2 Student Review Packet (Stages 6–10)
 
-Generated 2026-11-09 from the committed raw results. **Every human-judged field is still empty, and nothing has been approved on your behalf.** An AI-assisted assessment of the same items, done by Claude Code, is kept separately in `eval/review/ai_assessment/` and summarised in `notes/M2_progress_note.md`. It is not a human judgement. If you copy any of it into your sheets, record it as AI-assisted in the `note` field. Do not present it as your own grading. M1's open review items are separate and unchanged (`notes/M1_student_review_packet.md`).
+Generated 2026-11-09 from the committed raw results. **Status 15 December 2026: you reviewed the AI-assisted suggestions and confirmed all of them; each item records that method.** An AI-assisted assessment of the same items, done by Claude Code, is kept separately in `eval/review/ai_assessment/` and summarised in `notes/M2_progress_note.md`. It is not a human judgement. If you copy any of it into your sheets, record it as AI-assisted in the `note` field. Do not present it as your own grading. M1's open review items are separate and unchanged (`notes/M1_student_review_packet.md`).
 
 **Technical status:** M2 implemented, tested, measured and tagged. **Academic status:** the items below are pending.
 
