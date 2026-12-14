@@ -1,0 +1,8 @@
+{
+  "router_simple_description": "General cybersecurity knowledge that any organisation would answer the same way: definitions, and how an attack or a control works. Never simple: (1) anything about this SOC's own alerts, hosts or data; (2) anything this SOC's written policies govern, that is what analysts here must, may or should do and when: triage and acknowledgement deadlines, severity rules, escalation and notification, incident communication, evidence preservation and chain of custody, alert closure, false positives and reopening, host isolation and containment, malware, phishing, account-compromise and data-exfiltration response, privileged access, script execution. Those need a lookup or a policy search.",
+  "agent_extra_instructions": "",
+  "grounded_answer_extra": "",
+  "retrieval_k": 4,
+  "max_retries": 2,
+  "version": "v001"
+}
