@@ -18,7 +18,7 @@ Audit date 2026-11-09. Every requirement is traced to its official source and to
 | G-08 | Honestly measured negative results are acceptable | T | Reports keep negative results (hybrid not better than the loop; judge strictness; W06 in the re-run) | PASS | — |
 | G-09 | Grading weights: milestones 20, evaluation rigour 25, technical depth 20, security and oversight 15, report 10, demo 10 | T, PP | Evidence mapped in `notes/FINAL_M2_M3_SUBMISSION_AUDIT.md` §B | PASS (mapping) | The demo itself is delivered by the student |
 | G-10 | Reflection answers (12 for M2, 8 for M3) | T (each stage) | AI-assisted first-person drafts, labelled, in the progress notes | REQUIRES GENUINE STUDENT JUDGEMENT | Student confirms or rewrites them in their own words |
-| G-11 | Private repository shared with the instructor | course practice (M1 record) | `submission` = `MeshalCS/cybertriage-ai` (anonymous API: HTTP 404, consistent with private) | BLOCKED BY EXTERNAL ACCESS | Whether the instructor accepted the invitation can only be seen with the owner's GitHub login |
+| G-11 | Repository readable by the instructor | tutorial rules; instructor e-mail (public, or private with a token) | `MeshalCS/cybertriage-ai` made public on 14 December 2026 after the security audit; verified without login (`notes/FINAL_SUBMISSION_AUDIT.md` §C) | PASS | — |
 
 ## B. Stage requirements (summary; detail in the stage matrix and audits)
 

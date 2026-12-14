@@ -135,6 +135,6 @@ All stage builders remain in `app/graph.py` (`build_graph` for Stage 1, then `bu
 
   See `notes/MAI580_Final_Project_Report.pdf`.
 - Automatic checks are substring checks with known errors. The human-judged fields are still empty: S8 groundedness, S9 plan completion, S10 task success, and the S13 hand grading of 20 answers. AI-assisted assessments of the same items exist in `eval/review/ai_assessment/` and are not human judgements. M1's subjective fields, the reflections (AI-assisted drafts) and the AI-use disclosure also await the student. LangSmith is not connected (no key).
-- `origin` is the public tutorial repository and is never pushed to. The private submission repository is `https://github.com/MeshalCS/cybertriage-ai` (remote `submission`).
+- `origin` is the instructor's public tutorial repository and is never pushed to. The submission repository is `https://github.com/MeshalCS/cybertriage-ai` (remote `submission`, public since 14 December 2026).
 
 The official stage instructions are in `tutorial/index.html`; course sources and requirement conflicts are recorded in `notes/requirements_audit.md` (M1) and `notes/M2_M3_requirements_matrix.md`.
